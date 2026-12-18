@@ -1,7 +1,16 @@
 node_modules/
 dist/
 .astro/
-.env
-.env.local
+.claude/worktrees/
+
+# Hemligheter: API-nycklar och service account-filer
+.env*
+!.env.example
+*.json
+!package.json
+!package-lock.json
+!tsconfig.json
+!.vscode/*.json
+
 .DS_Store
 *.log
