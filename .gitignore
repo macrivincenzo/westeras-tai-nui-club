@@ -11,6 +11,7 @@ dist/
 !package-lock.json
 !tsconfig.json
 !.vscode/*.json
+!/public/.well-known/*.json
 
 .DS_Store
 *.log

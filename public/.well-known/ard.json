@@ -1,0 +1,33 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Westeras Tai-Nui Club",
+    "documentationUrl": "https://www.kungfu.nu/llms.txt",
+    "logoUrl": "https://www.kungfu.nu/logo.svg"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:kungfu.nu:site-guide",
+      "displayName": "Westeras Tai-Nui Club – guide för AI-agenter",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+      "url": "https://www.kungfu.nu/llms.txt",
+      "description": "Översikt över Westeras Tai-Nui Club, kampsportsklubb i Västerås sedan 1976: Wushu Sanda, MMA, Submission Wrestling och traditionell Kung-Fu för barn och vuxna, schema, provträning och kontakt.",
+      "tags": [
+        "kampsport",
+        "wushu-sanda",
+        "mma",
+        "submission-wrestling",
+        "kung-fu",
+        "vasteras"
+      ],
+      "representativeQueries": [
+        "Var kan jag träna kampsport i Västerås?",
+        "Vilken klubb har MMA-träning i Västerås?",
+        "Finns det kampsport för barn i Västerås?",
+        "Var kan jag träna kung-fu eller sanda i Västerås?",
+        "Kan jag prova på kampsport gratis i Västerås?"
+      ],
+      "updatedAt": "2026-12-18T00:00:00Z"
+    }
+  ]
+}

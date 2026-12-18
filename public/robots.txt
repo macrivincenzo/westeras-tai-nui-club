@@ -1,0 +1,4 @@
+# Westeras Tai-Nui Club, https://www.kungfu.nu/
+# Alla sökmotorer och AI-tjänster är välkomna.
+User-agent: *
+Allow: /
