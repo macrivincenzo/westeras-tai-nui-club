@@ -9,10 +9,13 @@
     "astro": "astro",
     "convert-images": "node scripts/convert-images.js",
     "create-mobile-images": "node scripts/create-mobile-images.js",
-    "optimize": "npm run convert-images && npm run create-mobile-images && npm run build"
+    "optimize": "npm run convert-images && npm run create-mobile-images && npm run build",
+    "seo:verify": "node scripts/seo/verify-apis.mjs"
   },
   "dependencies": {
-    "astro": "^5.14.4"
+    "astro": "^5.14.4",
+    "dotenv": "^18.0.10",
+    "googleapis": "^191.0.0"
   },
   "devDependencies": {
     "sharp": "^0.34.5"
