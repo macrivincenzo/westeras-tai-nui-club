@@ -9,6 +9,7 @@
     "astro": "astro",
     "convert-images": "node scripts/convert-images.js",
     "create-mobile-images": "node scripts/create-mobile-images.js",
+    "latta-bilder": "node scripts/latta-bilder.mjs",
     "optimize": "npm run convert-images && npm run create-mobile-images && npm run build",
     "seo:verify": "node scripts/seo/verify-apis.mjs"
   },

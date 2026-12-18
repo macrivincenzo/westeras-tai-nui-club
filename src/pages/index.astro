@@ -1,4 +1,5 @@
 ---
+import Bild from '../components/Bild.astro';
 import '../styles/global.css';
 // CSS laddas automatiskt optimerat av Astro
 ---
@@ -6,7 +7,7 @@ import '../styles/global.css';
 <html lang="sv">
 	<head>
 		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" type="image/png" sizes="192x192" href="/bilder/favicon-192.png" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content="Träna Wushu Sanda, MMA & Submission Wrestling i Västerås. Westeras Tai-Nui Club är Västerås äldsta kampsportsklubb sedan 1976. Kinesisk full-contact kampsport, MMA och submission wrestling på Jakobsgatan 97, Västerås. Boka provlektion idag!" />
@@ -38,10 +39,10 @@ import '../styles/global.css';
 		<link rel="dns-prefetch" href="https://maps.google.com" />
 		<!-- Preconnect bara när det behövs (lazy load) -->
 		<!-- Mobile-optimized preloads - bara första hero-bilden för mobil -->
-		<link rel="preload" as="image" href="/hero/Mohammedfrontpage-mobile.webp" media="(max-width: 768px)" fetchpriority="high" />
-		<link rel="preload" as="image" href="/hero/Submissionfrontpage.webp" media="(min-width: 769px)" fetchpriority="high" />
+		<link rel="preload" as="image" type="image/avif" href="/bilder/mohammedfrontpage-d936d252-1200.avif" media="(max-width: 768px)" fetchpriority="high" />
+		<link rel="preload" as="image" type="image/avif" href="/bilder/submissionfrontpage-40a5ea6e-1920.avif" media="(min-width: 769px)" fetchpriority="high" />
 		<!-- Preload logo for faster header render -->
-		<link rel="preload" as="image" href="/logo.svg" fetchpriority="high" />
+		<link rel="preload" as="image" type="image/avif" href="/bilder/logga-320.avif" fetchpriority="high" />
 		<script is:inline>
 			// Register Service Worker asynchronously för offline-caching (non-blocking)
 			if ('serviceWorker' in navigator) {
@@ -62,7 +63,7 @@ import '../styles/global.css';
 		<header class="header">
 			<div class="nav-container">
 				<a href="/" class="logo" aria-label="Westeras Tai-Nui Club startsida">
-					<img src="/logo.svg" alt="Westeras Tai-Nui Club logotyp - Västerås äldsta kampsportsklubb sedan 1976" width="80" height="80" decoding="async" fetchpriority="high" loading="eager" />
+					<Bild src="/logo.svg" alt="Westeras Tai-Nui Club logotyp - Västerås äldsta kampsportsklubb sedan 1976" width="80" height="80" decoding="async" fetchpriority="high" loading="eager" />
 					<span class="logo-text">WESTERAS TAI-NUI CLUB</span>
 				</a>
 				<button class="mobile-menu-toggle" aria-label="Toggle menu">
@@ -104,35 +105,47 @@ import '../styles/global.css';
 					data-bg-mobile="/hero/Mohammedfrontpage-mobile.webp" 
 					data-bg="/hero/Mohammedfrontpage.webp" 
 					data-fallback="/hero/Mohammedfrontpage.JPG" 
+					data-avif-mobile="/bilder/mohammedfrontpage-d936d252-1200.avif" 
+					data-avif="/bilder/mohammedfrontpage-d936d252-1277.avif" 
 					role="img" 
 					aria-label="Mohammed frontpage"></div>
 				<div class="hero-slide hero-slide-mobile" 
 					data-bg-mobile="/hero/Submissionfrontpagemobile-mobile.webp" 
 					data-bg="/hero/Submissionfrontpagemobile.webp" 
 					data-fallback="/hero/Submissionfrontpagemobile.JPG" 
+					data-avif-mobile="/bilder/submissionfrontpagemobile-d338e8a5-1200.avif" 
+					data-avif="/bilder/submissionfrontpagemobile-d338e8a5-1277.avif" 
 					loading="lazy" 
 					role="img" 
 					aria-label="Submission frontpage mobile"></div>
 				<div class="hero-slide hero-slide-desktop" 
 					data-bg="/hero/Submissionfrontpage.webp" 
 					data-fallback="/hero/Submissionfrontpage.JPG" 
+					data-avif-mobile="/bilder/submissionfrontpage-40a5ea6e-1200.avif" 
+					data-avif="/bilder/submissionfrontpage-40a5ea6e-1920.avif" 
 					role="img" 
 					aria-label="Submission frontpage"></div>
 				<div class="hero-slide" 
 					data-bg="/hero/Sandafrontpage.webp" 
 					data-fallback="/hero/Sandafrontpage.jpg" 
+					data-avif-mobile="/bilder/sandafrontpage-4305022e-1200.avif" 
+					data-avif="/bilder/sandafrontpage-4305022e-1920.avif" 
 					loading="lazy" 
 					role="img" 
 					aria-label="Sanda frontpage"></div>
 				<div class="hero-slide" 
 					data-bg="/hero/MMAfrontpage.webp" 
 					data-fallback="/hero/MMAfrontpage.JPG" 
+					data-avif-mobile="/bilder/mmafrontpage-a3353f33-1200.avif" 
+					data-avif="/bilder/mmafrontpage-a3353f33-1594.avif" 
 					loading="lazy" 
 					role="img" 
 					aria-label="MMA frontpage"></div>
 				<div class="hero-slide" 
 					data-bg="/hero/Mohammedfrontpage2.webp" 
 					data-fallback="/hero/Mohammedfrontpage2.JPG" 
+					data-avif-mobile="/bilder/mohammedfrontpage2-c186eb9d-1200.avif" 
+					data-avif="/bilder/mohammedfrontpage2-c186eb9d-1920.avif" 
 					loading="lazy" 
 					role="img" 
 					aria-label="Mohammed frontpage 2"></div>
@@ -156,22 +169,14 @@ import '../styles/global.css';
 			<div class="container">
 				<div class="intro-content">
 					<h2>Westeras Tai-Nui Club</h2>
-					<picture>
-						<source type="image/webp" srcset="/LucianoColloseum-mobile.webp" media="(max-width: 768px)" />
-						<source type="image/webp" srcset="/LucianoColloseum.webp" media="(min-width: 769px)" />
-						<img src="/LucianoColloseum.JPG" alt="Luciano Macri vid Colosseum i Rom - huvudtränare och grundare av Westeras Tai-Nui Club" width="800" height="600" sizes="(max-width: 768px) 100vw, 800px" loading="lazy" decoding="async" fetchpriority="low" style="width: 100%; max-width: 800px; height: auto; margin: 2rem auto; display: block; border-radius: 8px;" />
-					</picture>
+					<Bild src="/LucianoColloseum.JPG" alt="Luciano Macri vid Colosseum i Rom - huvudtränare och grundare av Westeras Tai-Nui Club" width="800" height="600" sizes="(max-width: 768px) 100vw, 800px" loading="lazy" decoding="async" fetchpriority="low" style="width: 100%; max-width: 800px; height: auto; margin: 2rem auto; display: block; border-radius: 8px;" />
 					<p>Hos oss tränar du Wushu Sanda, MMA och submission wrestling - en komplett kampsportsutbildning som kombinerar slag, sparkar, brottning och markstrid. Effektiv träning som ger resultat, oavsett om du vill bli starkare eller lära dig självförsvar.</p>
 					<p>Alla nivåer välkomna. Ingen erfarenhet krävs.</p>
 					<div class="rating" role="img" aria-label="5 stjärnor på Google">
 						<span class="stars" aria-hidden="true">⭐⭐⭐⭐⭐</span>
 						<span>5,0 stjärnor på Google - Westeras äldsta kampsportsklubb</span>
 					</div>
-					<picture>
-						<source type="image/webp" srcset="/Google5stjärnigreview-mobile.webp" media="(max-width: 768px)" />
-						<source type="image/webp" srcset="/Google5stjärnigreview.webp" media="(min-width: 769px)" />
-						<img src="/Google5stjärnigreview.jpg" alt="Google recension med 5 stjärnor för Westeras Tai-Nui Club - Västerås bästa kampsportsklubb" width="600" height="400" sizes="(max-width: 768px) 100vw, 600px" loading="lazy" decoding="async" fetchpriority="low" style="width: 100%; max-width: 600px; height: auto; margin: 1.5rem auto; display: block; border-radius: 8px;" />
-					</picture>
+					<Bild src="/Google5stjärnigreview.jpg" alt="Google recension med 5 stjärnor för Westeras Tai-Nui Club - Västerås bästa kampsportsklubb" width="600" height="400" sizes="(max-width: 768px) 100vw, 600px" loading="lazy" decoding="async" fetchpriority="low" style="width: 100%; max-width: 600px; height: auto; margin: 1.5rem auto; display: block; border-radius: 8px;" />
 				</div>
 			</div>
 		</section>
@@ -316,7 +321,7 @@ import '../styles/global.css';
 		<footer class="footer">
 			<div class="container">
 				<div class="footer-logo">
-					<img src="/logo.svg" alt="Westeras Tai-Nui Club logotyp" width="100" height="100" decoding="async" style="width: 100px; height: 100px; object-fit: contain; margin: 0 auto 1rem; display: block;" />
+					<Bild src="/logo.svg" alt="Westeras Tai-Nui Club logotyp" width="100" height="100" decoding="async" style="width: 100px; height: 100px; object-fit: contain; margin: 0 auto 1rem; display: block;" />
 					<h3 style="text-align: center; margin-bottom: 2rem; color: #dc2626;">WESTERAS TAI-NUI CLUB</h3>
 				</div>
 				<div class="footer-content">
@@ -405,7 +410,14 @@ import '../styles/global.css';
 				return true;
 			}
 			
+			// Webbläsare som förstår type() i image-set klarar även AVIF
+			const avifOk = !!(window.CSS && CSS.supports("background-image", "image-set(url('a.avif') type('image/avif'))"));
+			
 			function getImageUrl(slide) {
+				if (avifOk && slide.dataset.avif) {
+					return window.innerWidth <= 768 ? slide.dataset.avifMobile : slide.dataset.avif;
+				}
+				
 				const isMobile = window.innerWidth <= 768;
 				const mobileUrl = slide.dataset.bgMobile;
 				const desktopUrl = slide.dataset.bg;

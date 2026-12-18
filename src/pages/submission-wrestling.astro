@@ -1,10 +1,11 @@
 ---
+import Bild from '../components/Bild.astro';
 ---
 
 <html lang="sv">
 	<head>
 		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" type="image/png" sizes="192x192" href="/bilder/favicon-192.png" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content="Träna Submission Wrestling i Västerås hos Westeras Tai-Nui Club. Grappling, no-gi BJJ, nedtagningar och submissions. Jakobsgatan 97, Västerås." />
@@ -30,6 +31,7 @@
 		<meta name="twitter:description" content="Träna Submission Wrestling i Västerås hos Westeras Tai-Nui Club. Grappling och BJJ." />
 		<meta name="twitter:image" content="https://www.kungfu.nu/logo.svg" />
 		<link rel="dns-prefetch" href="https://www.facebook.com" />
+		<link rel="preload" as="image" type="image/avif" href="/bilder/submissionfrontpagemobile-d338e8a5-1200.avif" media="(max-width: 768px)" fetchpriority="high" />
 		<style>
 			* {
 				margin: 0;
@@ -174,7 +176,7 @@
 			/* Hero Section */
 			.hero {
 				position: relative;
-				background: linear-gradient(135deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.4) 100%), url('/hero/Submissionfrontpage.JPG');
+				background: linear-gradient(135deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.4) 100%);
 				background-size: cover;
 				background-position: center 5%;
 				background-repeat: no-repeat;
@@ -195,7 +197,8 @@
 			/* Mobile: Use mobile-specific image */
 			@media (max-width: 768px) {
 				.hero {
-					background-image: linear-gradient(135deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.4) 100%), url('/hero/Submissionfrontpagemobile.JPG');
+					background-image: linear-gradient(135deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.4) 100%), url('/bilder/submissionfrontpagemobile-d338e8a5-1200.webp');
+					background-image: linear-gradient(135deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.4) 100%), image-set(url('/bilder/submissionfrontpagemobile-d338e8a5-1200.avif') type('image/avif'), url('/bilder/submissionfrontpagemobile-d338e8a5-1200.webp') type('image/webp'));
 				}
 			}
 			
@@ -590,7 +593,7 @@
 		<header class="header">
 			<div class="nav-container">
 				<a href="/" class="logo">
-					<img src="/logo.svg" alt="Westeras Tai-Nui Club Logo" />
+					<Bild src="/logo.svg" alt="Westeras Tai-Nui Club Logo" />
 					<span class="logo-text">WESTERAS TAI-NUI CLUB</span>
 				</a>
 								<button class="mobile-menu-toggle" aria-label="Toggle menu">
@@ -637,7 +640,7 @@
 		<section class="content-section">
 			<div class="container">
 				<div class="submission-image">
-					<img src="/hero/Submissionfrontpage.JPG" alt="Submission Wrestling träning hos Westeras Tai-Nui Club" />
+					<Bild src="/hero/Submissionfrontpage.JPG" alt="Submission Wrestling träning hos Westeras Tai-Nui Club" loading="lazy" sizes="(min-width: 1200px) 1160px, 100vw" />
 				</div>
 				<div class="content-info">
 				<h2>Submission Wrestling i Västerås</h2>
@@ -721,7 +724,7 @@
 		<footer class="footer">
 			<div class="container">
 				<div class="footer-logo">
-					<img src="/logo.svg" alt="Västerås Tai-Nui Club Logo" style="width: 100px; height: 100px; object-fit: contain; margin: 0 auto 1rem; display: block;" />
+					<Bild src="/logo.svg" alt="Västerås Tai-Nui Club Logo" style="width: 100px; height: 100px; object-fit: contain; margin: 0 auto 1rem; display: block;" />
 					<h3 style="text-align: center; margin-bottom: 2rem; color: #dc2626;">WESTERAS TAI-NUI CLUB</h3>
 				</div>
 				<div class="footer-content">

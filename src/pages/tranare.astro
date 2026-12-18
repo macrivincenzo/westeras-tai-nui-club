@@ -1,4 +1,5 @@
 ---
+import Bild from '../components/Bild.astro';
 const trainerImages = {
 	luciano: "/Tränar bilder/tranar-bild-1-luciano-macri.jpg.JPG",
 	besim: "/Tränar bilder/tranar-bild-2-besim-sedjiu.jpg.JPG",
@@ -12,7 +13,7 @@ const trainerImages = {
 <html lang="sv">
 	<head>
 		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" type="image/png" sizes="192x192" href="/bilder/favicon-192.png" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content="Tränare på Westeras Tai-Nui Club i Västerås. Erfarna instruktörer i Wushu Sanda, MMA & Submission Wrestling. Jakobsgatan 97, Västerås." />
@@ -522,7 +523,7 @@ const trainerImages = {
 		<header class="header">
 			<div class="nav-container">
 				<a href="/" class="logo" aria-label="Westeras Tai-Nui Club startsida">
-					<img src="/logo.svg" alt="Westeras Tai-Nui Club logotyp - Västerås äldsta kampsportsklubb sedan 1976" width="80" height="80" decoding="async" />
+					<Bild src="/logo.svg" alt="Westeras Tai-Nui Club logotyp - Västerås äldsta kampsportsklubb sedan 1976" width="80" height="80" decoding="async" />
 					<span class="logo-text">WESTERAS TAI-NUI CLUB</span>
 				</a>
 								<button class="mobile-menu-toggle" aria-label="Toggle menu">
@@ -579,7 +580,7 @@ const trainerImages = {
 			<div class="container">
 				<!-- Trainer 1: Luciano Macri -->
 				<div class="trainer-item">
-					<img src={trainerImages.luciano} alt="Luciano Macri - SIFU/Huvudtränare vid Westeras Tai-Nui Club i Västerås" width="400" height="500" loading="lazy" decoding="async" class="trainer-image" />
+					<Bild src={trainerImages.luciano} alt="Luciano Macri - SIFU/Huvudtränare vid Westeras Tai-Nui Club i Västerås" width="400" height="500" loading="lazy" decoding="async" class="trainer-image" sizes="(max-width: 768px) 100vw, 500px" />
 					<div class="trainer-title">SIFU/Huvudtränare</div>
 					<div class="trainer-name">Luciano Macri</div>
 					<div class="trainer-info">
@@ -593,7 +594,7 @@ const trainerImages = {
 
 				<!-- Trainer 2: Besim Sedjiu -->
 				<div class="trainer-item">
-					<img src={trainerImages.besim} alt="Besim Sedjiu - Huvudtränare vid Westeras Tai-Nui Club i Västerås" width="400" height="500" loading="lazy" decoding="async" class="trainer-image" />
+					<Bild src={trainerImages.besim} alt="Besim Sedjiu - Huvudtränare vid Westeras Tai-Nui Club i Västerås" width="400" height="500" loading="lazy" decoding="async" class="trainer-image" sizes="(max-width: 768px) 100vw, 500px" />
 					<div class="trainer-title">Huvudtränare</div>
 					<div class="trainer-name">Besim Sedjiu</div>
 					<div class="trainer-info">
@@ -606,7 +607,7 @@ const trainerImages = {
 
 				<!-- Trainer 3: Vincenzo Macri -->
 				<div class="trainer-item">
-					<img src={trainerImages.vincenzo} alt="Vincenzo Macri - Huvudtränare vid Westeras Tai-Nui Club i Västerås" width="400" height="500" loading="lazy" decoding="async" class="trainer-image" />
+					<Bild src={trainerImages.vincenzo} alt="Vincenzo Macri - Huvudtränare vid Westeras Tai-Nui Club i Västerås" width="400" height="500" loading="lazy" decoding="async" class="trainer-image" sizes="(max-width: 768px) 100vw, 500px" />
 					<div class="trainer-title">Huvudtränare</div>
 					<div class="trainer-name">Vincenzo Macri</div>
 					<div class="trainer-info">
@@ -619,7 +620,7 @@ const trainerImages = {
 
 				<!-- Trainer 4: Elham Shamal -->
 				<div class="trainer-item">
-					<img src={trainerImages.elham} alt="Elham Shamal - Huvudtränare vid Westeras Tai-Nui Club i Västerås" width="400" height="500" loading="lazy" decoding="async" class="trainer-image" />
+					<Bild src={trainerImages.elham} alt="Elham Shamal - Huvudtränare vid Westeras Tai-Nui Club i Västerås" width="400" height="500" loading="lazy" decoding="async" class="trainer-image" sizes="(max-width: 768px) 100vw, 500px" />
 					<div class="trainer-title">Huvudtränare</div>
 					<div class="trainer-name">Elham Shamal</div>
 					<div class="trainer-info">
@@ -631,7 +632,7 @@ const trainerImages = {
 
 				<!-- Trainer 5: Anwar Dehkani -->
 				<div class="trainer-item">
-					<img src={trainerImages.anwar} alt="Anwar Dehkani - Internationell Domare vid Westeras Tai-Nui Club i Västerås" width="400" height="500" loading="lazy" decoding="async" class="trainer-image" />
+					<Bild src={trainerImages.anwar} alt="Anwar Dehkani - Internationell Domare vid Westeras Tai-Nui Club i Västerås" width="400" height="500" loading="lazy" decoding="async" class="trainer-image" sizes="(max-width: 768px) 100vw, 500px" />
 					<div class="trainer-title">Internationell Domare</div>
 					<div class="trainer-name">Anwar Dehkani</div>
 					<div class="trainer-info">
@@ -642,7 +643,7 @@ const trainerImages = {
 
 				<!-- Trainer 6: Paolo Pasguariello -->
 				<div class="trainer-item">
-					<img src={trainerImages.paolo} alt="Paolo Pasguariello - Ledare/Tränare vid Westeras Tai-Nui Club i Västerås" width="400" height="500" loading="lazy" decoding="async" class="trainer-image" />
+					<Bild src={trainerImages.paolo} alt="Paolo Pasguariello - Ledare/Tränare vid Westeras Tai-Nui Club i Västerås" width="400" height="500" loading="lazy" decoding="async" class="trainer-image" sizes="(max-width: 768px) 100vw, 500px" />
 					<div class="trainer-title">Ledare/Tränare</div>
 					<div class="trainer-name">Paolo Pasguariello</div>
 					<div class="trainer-info">
@@ -670,7 +671,7 @@ const trainerImages = {
 		<footer class="footer">
 			<div class="container">
 				<div class="footer-logo">
-					<img src="/logo.svg" alt="Westeras Tai-Nui Club logotyp" width="100" height="100" decoding="async" style="width: 100px; height: 100px; object-fit: contain; margin: 0 auto 1rem; display: block;" />
+					<Bild src="/logo.svg" alt="Westeras Tai-Nui Club logotyp" width="100" height="100" decoding="async" style="width: 100px; height: 100px; object-fit: contain; margin: 0 auto 1rem; display: block;" />
 					<h3 style="text-align: center; margin-bottom: 2rem; color: #dc2626;">WESTERAS TAI-NUI CLUB</h3>
 				</div>
 				<div class="footer-content">

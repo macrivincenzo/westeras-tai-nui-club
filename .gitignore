@@ -12,6 +12,7 @@ dist/
 !tsconfig.json
 !.vscode/*.json
 !/public/.well-known/*.json
+!/src/data/*.json
 
 .DS_Store
 *.log

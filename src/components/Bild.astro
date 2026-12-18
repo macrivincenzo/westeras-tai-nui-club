@@ -1,0 +1,34 @@
+---
+/**
+ * Visar en lätt kopia av en bild från public/: AVIF, med WebP som reserv.
+ * Kopiorna skapas med "npm run latta-bilder". Finns ingen kopia visas originalet.
+ * Övriga attribut (class, alt, loading ...) skickas vidare till <img>.
+ */
+import lattaBilder from '../data/latta-bilder.json';
+
+interface Props {
+	src: string;
+	alt: string;
+	/** Ungefär hur bred bilden visas, så att webbläsaren väljer rätt storlek. */
+	sizes?: string;
+	/** Lägg till adressen till den största kopian, för bildfönstret i gallerierna. */
+	stor?: boolean;
+	[attribut: string]: unknown;
+}
+
+type Kopior = { avif: [string, number][]; webp: string };
+
+const { src, alt, sizes, stor = false, ...resten } = Astro.props;
+const k = (lattaBilder as unknown as Record<string, Kopior>)[src];
+const flera = k && sizes && k.avif.length > 1;
+const storst = k?.avif[k.avif.length - 1][0];
+---
+
+{k ? (
+	<picture style="display:contents">
+		<source style="display:none" type="image/avif" srcset={flera ? k.avif.map(([fil, b]) => `${fil} ${b}w`).join(', ') : storst} sizes={flera ? sizes : undefined} />
+		<img src={k.webp} alt={alt} data-stor={stor ? storst : undefined} {...resten} />
+	</picture>
+) : (
+	<img src={src} alt={alt} sizes={sizes} {...resten} />
+)}
