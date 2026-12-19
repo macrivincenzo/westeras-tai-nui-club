@@ -2,3 +2,5 @@
 # Alla sökmotorer och AI-tjänster är välkomna.
 User-agent: *
 Allow: /
+
+Sitemap: https://www.kungfu.nu/sitemap.xml
