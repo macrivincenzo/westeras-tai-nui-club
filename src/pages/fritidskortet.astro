@@ -6,8 +6,8 @@ import Meny from '../components/Meny.astro';
 const steg = [
 	['Boka en gratis provträning', 'Ring oss på 070-565 35 88 så bestämmer vi en dag.'],
 	['Anmäl barnet till en grupp', 'Vi hjälper dig att välja rätt grupp efter ålder.'],
-	['Betala med Fritidskortet', 'Logga in med e-legitimation och sök på vårt organisationsnummer, 878000\u20117798.'],
-	['Betala det som är kvar', 'Använd bankgiro 350-7399. Skriv barnets namn och "Fritidskortet", så ser vi att hela avgiften är betald.'],
+	['Betala med Fritidskortet', 'Logga in med e-legitimation och sök på vårt organisationsnummer, <span class="nr">878000-7798</span>.'],
+	['Betala det som är kvar', 'Använd bankgiro <span class="nr">350-7399</span>. Skriv barnets namn och "Fritidskortet", så ser vi att hela avgiften är betald.'],
 ];
 
 // Terminsavgift + medlemsavgift 100 kr, minus 550 kr från Fritidskortet
@@ -103,7 +103,7 @@ const smulor = {
 			.exempel-rubrik { font-size: 1.4rem; margin: 3.25rem 0 0.75rem; }
 			table { width: 100%; max-width: 800px; border-collapse: collapse; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
 			th, td { text-align: left; padding: 0.8rem 1rem 0.8rem 0; border-bottom: 1px solid #ddd; vertical-align: bottom; }
-			tbody th, td { white-space: nowrap; }
+			tbody th, td, .steg :global(.nr) { white-space: nowrap; }
 			thead th { font-size: 0.95rem; color: #555; border-bottom: 2px solid #1a1a1a; }
 			.gra { background: #f5f5f3; scroll-margin-top: 60px; }
 			.steg { list-style: none; counter-reset: steg; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 3rem; margin: 2rem 0 2.5rem; }
@@ -170,7 +170,7 @@ const smulor = {
 				<div class="container">
 					<h2>Så gör du</h2>
 					<ol class="steg">
-						{steg.map(([r, t]) => <li><h3>{r}</h3><p>{t}</p></li>)}
+						{steg.map(([r, t]) => <li><h3>{r}</h3><p set:html={t} /></li>)}
 					</ol>
 					<a href="https://fritidskortet.ehalsomyndigheten.se/" target="_blank" rel="noopener noreferrer" class="btn btn-kort">Logga in på Fritidskortet</a>
 				</div>
