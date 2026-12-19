@@ -1,5 +1,6 @@
 ---
 import Bild from '../components/Bild.astro';
+import Meny from '../components/Meny.astro';
 ---
 
 <html lang="sv">
@@ -470,42 +471,7 @@ import Bild from '../components/Bild.astro';
 	</head>
 	<body>
 		<!-- Header -->
-		<header class="header">
-			<div class="nav-container">
-				<a href="/" class="logo">
-					<Bild src="/logo.svg" alt="Westeras Tai-Nui Club Logo" />
-					<span class="logo-text">WESTERAS TAI-NUI CLUB</span>
-				</a>
-				<button class="mobile-menu-toggle" aria-label="Toggle menu">
-					<span></span>
-					<span></span>
-					<span></span>
-				</button>
-				<nav class="nav-menu">
-					<ul class="nav-links">
-						<li class="dropdown">
-							<a href="#" class="dropdown-toggle">Träning <span class="arrow">▼</span></a>
-							<ul class="dropdown-menu">
-								<li><a href="/wushu-sanda">Wushu Sanda</a></li>
-								<li><a href="/submission-wrestling">Submission Wrestling</a></li>
-								<li><a href="/mma">MMA</a></li>
-								<li><a href="/traditionell-kungfu">Traditionell Kung-Fu</a></li>
-							</ul>
-						</li>
-						<li><a href="/aktuellt-tavling">Aktuellt/Tävling</a></li>
-						<li><a href="/historik-media">Historik & Media</a></li>
-						<li><a href="/videos">Videor</a></li>
-						<li><a href="/tranare">Tränare</a></li>
-						<li><a href="/contact">Kontakt</a></li>
-						<li><a href="/schedule">Schema</a></li>
-						<li><a href="/fritidskortet">Fritidskortet</a></li>
-						<li><a href="tel:070-565-35-88">Ring Oss</a></li>
-						<li><a href="/forbunds-medlem">Förbunds Medlem</a></li>
-						<li><a href="/samarbete-med">Samarbete med</a></li>
-					</ul>
-				</nav>
-			</div>
-		</header>
+		<Meny />
 
 		<main>
 		<!-- Hero Section -->
