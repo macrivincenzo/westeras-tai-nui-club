@@ -397,6 +397,7 @@ import '../styles/global.css';
 			let currentSlide = 0;
 			let carouselInterval = null;
 			let lastTime = 0;
+			let isScrolling = false;
 			
 			function slideAllowed(slide) {
 				const isMobileSlide = slide.classList.contains('hero-slide-mobile');
@@ -536,7 +537,6 @@ import '../styles/global.css';
 			// Use requestAnimationFrame for better performance (pausa på mobil för bättre prestanda)
 			let animationId;
 			let isCarouselVisible = true;
-			let isScrolling = false;
 			let scrollTimeout;
 			
 			// Pausa carousel när användaren scrollar (mobil-optimering)
