@@ -1,0 +1,305 @@
+---
+import Bild from '../components/Bild.astro';
+import Meny from '../components/Meny.astro';
+
+const grupper = [
+	{
+		id: 'barn-6-9',
+		namn: 'Barn 6–9 år',
+		text: 'Kung fu, lätt Sanda och gymnastik. Två pass i veckan.',
+		bild: '/aktuellt-tavling-images 2/20151203_164549.jpg',
+		alt: 'Barngrupp på mattan i träningslokalen hos Westeras Tai-Nui Club i Västerås',
+		tider: [['Onsdag', '17:00–18:00'], ['Lördag', '11:00–12:30']],
+		termin: '500 kr',
+		ar: '1 000 kr',
+	},
+	{
+		id: 'barn-10-13',
+		namn: 'Barn 10–13 år',
+		text: 'Kung fu, lätt Sanda och brottning. För nybörjare och avancerade, fyra pass i veckan.',
+		bild: '/aktuellt-tavling-images 2/20141220_133333.jpg',
+		alt: 'Barn och ungdomar med medaljer i träningslokalen hos Westeras Tai-Nui Club',
+		tider: [['Måndag', '17:00–18:30'], ['Onsdag', '17:00–18:30'], ['Torsdag', '17:00–18:30'], ['Lördag', '12:30–14:00']],
+		termin: '800 kr',
+		ar: '1 500 kr',
+	},
+];
+
+const fragor = [
+	['Från vilken ålder kan barn börja?', 'Från 6 år. Barn 6–9 år och 10–13 år tränar i varsin grupp. Från 14 år tränar man med ungdomar och vuxna.'],
+	['Måste mitt barn ha tränat förut?', 'Nej, det behövs inga förkunskaper.'],
+	['Kostar det något att prova?', 'Nej, en provträning är gratis. Ring oss först så bestämmer vi en dag.'],
+	['Behöver vi köpa utrustning?', 'Träningsutrustning finns att låna. Tandskydd, suspensoar och handlindor är obligatoriska för medlemmar och finns att köpa i klubben.'],
+	['Är barnen försäkrade?', 'Ja, alla medlemmar är försäkrade genom Folksam.'],
+	['Får syskon rabatt?', 'Familjer får 10 % rabatt.'],
+];
+const faq = {
+	'@context': 'https://schema.org',
+	'@type': 'FAQPage',
+	mainEntity: fragor.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })),
+};
+const smulor = {
+	'@context': 'https://schema.org',
+	'@type': 'BreadcrumbList',
+	itemListElement: [
+		{ '@type': 'ListItem', position: 1, name: 'Hem', item: 'https://www.kungfu.nu/' },
+		{ '@type': 'ListItem', position: 2, name: 'Kampsport för barn', item: 'https://www.kungfu.nu/kampsport-barn' },
+	],
+};
+---
+<html lang="sv">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/png" sizes="192x192" href="/bilder/favicon-192.png" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Kampsport för barn i Västerås, 6–13 år | Westeras Tai-Nui Club</title>
+		<meta name="description" content="Kung fu, lätt Sanda, gymnastik och brottning för barn 6–13 år i Västerås. Se tider och priser, betala med Fritidskortet och prova på gratis." />
+		<link rel="canonical" href="https://www.kungfu.nu/kampsport-barn" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content="Kampsport för barn i Västerås, 6–13 år" />
+		<meta property="og:description" content="Kung fu, lätt Sanda, gymnastik och brottning för barn på Jakobsgatan 97. Prova på gratis." />
+		<meta property="og:url" content="https://www.kungfu.nu/kampsport-barn" />
+		<meta property="og:image" content="https://www.kungfu.nu/bilder/mohammedfrontpage2-c186eb9d-1200.webp" />
+		<meta property="og:locale" content="sv_SE" />
+		<meta property="og:site_name" content="Westeras Tai-Nui Club" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<style>
+			* { margin: 0; padding: 0; box-sizing: border-box; }
+			body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background-color: #fff; }
+			.container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+			h1, h2, h3 { color: #1a1a1a; line-height: 1.15; text-wrap: balance; }
+			h2 { font-size: clamp(1.75rem, 3.2vw, 2.4rem); font-weight: 800; }
+
+			.hero { position: relative; background: #000; color: white; overflow: hidden; }
+			.hero-bild { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+			.hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.62) 42%, rgba(0,0,0,0) 72%); }
+			.hero .container { position: relative; z-index: 1; min-height: min(640px, 78vh); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-top: 64px; padding-bottom: 64px; }
+			.hero h1 { color: white; font-size: clamp(2.3rem, 5.2vw, 4rem); font-weight: 800; max-width: 11ch; }
+			.hero p { font-size: 1.2rem; max-width: 33ch; margin: 1.25rem 0 2rem; }
+			/* Samma färger som ringen på klubbens matta */
+			.matta { height: 12px; background: linear-gradient(#1d3fa8 0 4px, #dc2626 4px 8px, #f2c500 8px 12px); }
+
+			.btn { padding: 14px 28px; border-radius: 5px; font-size: 1.05rem; font-weight: 600; text-decoration: none; display: inline-block; text-align: center; border: 2px solid transparent; transition: background 0.2s ease, color 0.2s ease; }
+			.btn-primary { background: #dc2626; color: white; }
+			.btn-primary:hover { background: #b91c1c; }
+			.btn-secondary { border-color: white; color: white; }
+			.btn-secondary:hover { background: white; color: black; }
+			.knappar { display: flex; gap: 1rem; flex-wrap: wrap; }
+			a:focus-visible, summary:focus-visible { outline: 3px solid #f2c500; outline-offset: 3px; }
+
+			.del { padding: 80px 0; }
+			.inledning { max-width: 62ch; margin-bottom: 3rem; }
+			.inledning p { font-size: 1.15rem; margin-top: 1rem; color: #444; }
+			.grupper { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+			.grupp { display: flex; flex-direction: column; border: 1px solid #ddd; border-radius: 8px; overflow: hidden; background: white; scroll-margin-top: 80px; }
+			.grupp-bild { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 70%; display: block; }
+			.grupp-text { padding: 1.75rem; display: flex; flex-direction: column; flex: 1; }
+			.grupp h3 { font-size: 1.6rem; font-weight: 800; }
+			.grupp-text > p { margin: 0.6rem 0 1.25rem; color: #444; }
+			.tider { margin-bottom: 1.5rem; }
+			.tider div { display: flex; justify-content: space-between; padding: 0.6rem 0; border-top: 1px solid #e5e5e5; font-size: 1.05rem; }
+			.tider dt { font-weight: 600; }
+			.tider dd { font-variant-numeric: tabular-nums; }
+			.pris { margin-top: auto !important; margin-bottom: 0 !important; padding-top: 1rem; border-top: 2px solid #1a1a1a; font-size: 1.05rem; }
+			.pris strong { color: #1a1a1a; font-size: 1.25rem; }
+			.efter { margin-top: 1.75rem; color: #444; }
+			.efter a { color: #b91c1c; font-weight: 600; }
+
+			.tranar { background: #f5f5f3; }
+			.tranar-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 3.5rem; align-items: center; }
+			.tranar-bild { width: 100%; height: auto; max-height: 560px; object-fit: cover; object-position: 50% 20%; border-radius: 8px; display: block; }
+			.tranar dl { margin-top: 1.5rem; }
+			.tranar dt { font-weight: 700; font-size: 1.15rem; color: #1a1a1a; margin-top: 1.1rem; }
+			.tranar dd { color: #444; max-width: 56ch; }
+
+			.kort-grid { display: grid; grid-template-columns: 260px 1fr; gap: 3rem; align-items: center; border: 2px solid #5b1fd6; border-radius: 8px; padding: 2.25rem; }
+			.kort-bild { width: 100%; height: auto; display: block; }
+			.kort-grid p { font-size: 1.1rem; margin: 0.8rem 0 1.4rem; max-width: 56ch; color: #444; }
+			.btn-kort { background: #5b1fd6; color: white; }
+			.btn-kort:hover { background: #4615aa; }
+
+			.fragor { padding-top: 0; }
+			.fragor h2 { margin-bottom: 1.25rem; }
+			.fragor details { border-top: 1px solid #ddd; max-width: 800px; }
+			.fragor details:last-child { border-bottom: 1px solid #ddd; }
+			.fragor summary { padding: 1.1rem 0; font-size: 1.1rem; font-weight: 600; cursor: pointer; color: #1a1a1a; }
+			.fragor details p { padding-bottom: 1.2rem; color: #444; max-width: 62ch; }
+
+			.prova { background: #1a1a1a; color: white; padding: 72px 0; }
+			.prova h2 { color: white; }
+			.prova p { font-size: 1.15rem; margin: 1rem 0 1.75rem; max-width: 52ch; }
+
+			.footer { background: #000; color: white; padding: 3rem 0; text-align: center; }
+			.footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 2rem; }
+			.footer h4 { margin-bottom: 1rem; color: #dc2626; }
+			.footer a { color: #e0e0e0; text-decoration: none; }
+			.footer a:hover { color: white; }
+
+			@media (max-width: 768px) {
+				.hero-bild { object-position: 50% 0; }
+				.hero::after { background: linear-gradient(0deg, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.75) 45%, rgba(0,0,0,0) 78%); }
+				.hero .container { min-height: 86vh; justify-content: flex-end; padding-bottom: 36px; }
+				.hero p { font-size: 1.1rem; margin: 0.8rem 0 1.4rem; }
+				.knappar { width: 100%; }
+				.btn { width: 100%; }
+				.del { padding: 56px 0; }
+				.fragor { padding-top: 0; }
+				.grupper, .tranar-grid, .kort-grid { grid-template-columns: 1fr; }
+				.tranar-bild { display: none; }
+				.kort-grid { gap: 1.25rem; padding: 1.5rem; }
+				.kort-bild { max-width: 200px; }
+			}
+		</style>
+	</head>
+	<body>
+		<Meny />
+
+		<main>
+			<section class="hero">
+				<picture>
+					<source media="(max-width: 768px)" type="image/avif" srcset="/bilder/mohammedfrontpage-d936d252-640.avif 640w, /bilder/mohammedfrontpage-d936d252-1200.avif 1200w" sizes="100vw" />
+					<source media="(max-width: 768px)" type="image/webp" srcset="/bilder/mohammedfrontpage-d936d252-1200.webp" />
+					<source type="image/avif" srcset="/bilder/mohammedfrontpage2-c186eb9d-1200.avif 1200w, /bilder/mohammedfrontpage2-c186eb9d-1920.avif 1920w" sizes="100vw" />
+					<img class="hero-bild" src="/bilder/mohammedfrontpage2-c186eb9d-1200.webp" alt="Två barn tränar kast på mattan hos Westeras Tai-Nui Club i Västerås" width="1200" height="798" fetchpriority="high" />
+				</picture>
+				<div class="container">
+					<h1>Kampsport för barn i Västerås</h1>
+					<p>Kung fu, lätt Sanda, gymnastik och brottning för barn 6–13 år. Första träningen är gratis.</p>
+					<div class="knappar">
+						<a href="tel:070-565-35-88" class="btn btn-primary">Ring och boka: 070-565 35 88</a>
+						<a href="#grupper" class="btn btn-secondary">Se tider och priser</a>
+					</div>
+				</div>
+			</section>
+			<div class="matta" aria-hidden="true"></div>
+
+			<section class="del" id="grupper">
+				<div class="container">
+					<div class="inledning">
+						<h2>Välj grupp efter ålder</h2>
+						<p>Ditt barn behöver inte ha tränat förut. Vi tränar på Jakobsgatan 97 i Västerås, i klubben som har hållit på med kampsport sedan 1976.</p>
+					</div>
+					<div class="grupper">
+						{grupper.map((g) => (
+							<article class="grupp" id={g.id}>
+								<Bild src={g.bild} alt={g.alt} class="grupp-bild" width="640" height="480" loading="lazy" decoding="async" sizes="(max-width: 768px) 100vw, 560px" />
+								<div class="grupp-text">
+									<h3>{g.namn}</h3>
+									<p>{g.text}</p>
+									<dl class="tider">
+										{g.tider.map(([dag, tid]) => <div><dt>{dag}</dt><dd>{tid}</dd></div>)}
+									</dl>
+									<p class="pris"><strong>{g.termin}</strong> per termin eller <strong>{g.ar}</strong> per år</p>
+								</div>
+							</article>
+						))}
+					</div>
+					<p class="efter">Medlemsavgiften är 100 kr. Familjer får 10 % rabatt. Är ditt barn 14 år eller äldre? <a href="/schedule">Se tiderna för ungdomar och vuxna</a>.</p>
+				</div>
+			</section>
+
+			<section class="del tranar">
+				<div class="container tranar-grid">
+					<Bild src="/hero/Mohammedfrontpage.JPG" alt="Två barn övar brottning på mattan" class="tranar-bild" width="1200" height="1804" loading="lazy" decoding="async" sizes="(max-width: 768px) 100vw, 440px" />
+					<div>
+						<h2>Det här tränar barnen</h2>
+						<dl>
+							<dt>Kung fu</dt>
+							<dd>Kinesisk kampsport med ställningar, slag och sparkar.</dd>
+							<dt>Lätt Sanda</dt>
+							<dd>Slag, sparkar och kast i en lättare form, anpassad för barn.</dd>
+							<dt>Gymnastik, 6–9 år</dt>
+							<dd>Rörelse, balans och styrka med den egna kroppen.</dd>
+							<dt>Brottning, 10–13 år</dt>
+							<dd>Grepp och nedtagningar på mjuk matta.</dd>
+						</dl>
+					</div>
+				</div>
+			</section>
+
+			<section class="del" id="fritidskortet">
+				<div class="container">
+					<div class="kort-grid">
+						<Bild src="/Images/fritidskortet-1.jpeg" alt="Fritidskortet" class="kort-bild" width="600" height="400" loading="lazy" decoding="async" sizes="260px" />
+						<div>
+							<h2>Betala med Fritidskortet</h2>
+							<p>Är ditt barn 7–16 år? Då kan du använda Fritidskortet till medlemsavgiften och terminsavgiften hos oss. Vi visar hur du gör, steg för steg.</p>
+							<a href="/fritidskortet" class="btn btn-kort">Så använder du Fritidskortet</a>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="del fragor">
+				<div class="container">
+					<h2>Vanliga frågor från föräldrar</h2>
+					{fragor.map(([f, s]) => <details><summary>{f}</summary><p>{s}</p></details>)}
+				</div>
+			</section>
+
+			<section class="prova">
+				<div class="container">
+					<h2>Låt ditt barn prova gratis</h2>
+					<p>Ring så bestämmer vi en dag. Ni hittar oss på Jakobsgatan 97 i Västerås.</p>
+					<div class="knappar">
+						<a href="tel:070-565-35-88" class="btn btn-primary">Ring 070-565 35 88</a>
+						<a href="/contact" class="btn btn-secondary">Karta och kontakt</a>
+					</div>
+				</div>
+			</section>
+
+			<footer class="footer">
+				<div class="container">
+					<div class="footer-logo">
+						<Bild src="/logo.svg" alt="Westeras Tai-Nui Club Logo" style="width: 100px; height: 100px; object-fit: contain; margin: 0 auto 1rem; display: block;" />
+						<h3 style="text-align: center; margin-bottom: 2rem; color: #dc2626;">WESTERAS TAI-NUI CLUB</h3>
+					</div>
+					<div class="footer-content">
+						<div>
+							<h4>Adress</h4>
+							<p>Jakobsgatan 97<br>724 64 Västerås</p>
+						</div>
+						<div>
+							<h4>Kontakt</h4>
+							<p>Telefon: 070-565 35 88<br>E-post: luciano@kungfu.nu</p>
+						</div>
+						<div>
+							<h4>Sociala Medier</h4>
+							<p><a href="https://www.facebook.com/westeras.tainui" target="_blank" rel="noopener noreferrer" aria-label="Facebook">Facebook</a></p>
+						</div>
+						<div>
+							<h4>Träningstider</h4>
+							<p><a href="/schedule">Se Schema</a></p>
+						</div>
+					</div>
+					<div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #555; opacity: 0.9;">
+						<p style="margin-bottom: 1rem;">© 2027 Westeras Tai-Nui Club. Alla rättigheter förbehållna. <a href="/cookies">Cookies</a></p>
+						<p style="font-size: 0.9rem; line-height: 1.8; max-width: 900px; margin: 0 auto;">
+							<strong>Westeras Tai-Nui Club</strong> är Västerås äldsta kampsportsklubb, grundad 1976. Vi erbjuder professionell träning i <strong>Wushu Sanda</strong>, <strong>MMA</strong> och <strong>Submission Wrestling</strong> i hjärtat av Västerås. Vår klubb på Jakobsgatan 97 är lätt att nå från hela Västeråsområdet och erbjuder träning för alla nivåer - från nybörjare till tävlingsutövare. Vi är specialiserade på kinesisk kampsport, mixed martial arts och brottningstekniker. Välkommen att prova på gratis! Hitta oss i Västerås för bästa kampsportsträningen i Västmanland.
+						</p>
+					</div>
+				</div>
+			</footer>
+		</main>
+
+		<script defer>
+			const m = document.querySelector('.mobile-menu-toggle'), n = document.querySelector('.nav-menu');
+			m.addEventListener('click', () => { m.classList.toggle('active'); n.classList.toggle('active'); });
+			document.querySelectorAll('.dropdown-toggle').forEach(t => {
+				t.addEventListener('click', (e) => {
+					if (window.innerWidth <= 768) { e.preventDefault(); t.parentElement.classList.toggle('active'); }
+				});
+			});
+			document.addEventListener('click', (e) => {
+				if (!e.target.closest('.nav-container')) { m.classList.remove('active'); n.classList.remove('active'); }
+			});
+			document.querySelectorAll('.nav-links a:not(.dropdown-toggle)').forEach(l => {
+				l.addEventListener('click', () => { m.classList.remove('active'); n.classList.remove('active'); });
+			});
+		</script>
+
+		<script type="application/ld+json" set:html={JSON.stringify(faq)} />
+		<script type="application/ld+json" set:html={JSON.stringify(smulor)} />
+	</body>
+</html>
