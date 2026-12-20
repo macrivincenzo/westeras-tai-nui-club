@@ -15,11 +15,11 @@ const poang = [
 ];
 
 const jamfor = [
-	['Slag och sparkar', 'Ja', 'Ja', 'Ja'],
-	['Kasta motståndaren', 'Ja, ger 2 poäng', 'Nej', 'Delvis, från närkamp'],
-	['Knän', 'Nej', 'Beror på reglerna', 'Ja'],
-	['Armbågar', 'Nej', 'Nej', 'Ja'],
-	['Hålla i varandra', 'Högst 2 sekunder', 'Kort eller inte alls', 'Ja, en viktig del'],
+	['Slag och sparkar', 'Ja', 'Ja'],
+	['Kasta motståndaren', 'Ja, ger 2 poäng', 'Delvis, från närkamp'],
+	['Knän', 'Nej', 'Ja'],
+	['Armbågar', 'Nej', 'Ja'],
+	['Hålla i varandra', 'Högst 2 sekunder', 'Ja, en viktig del'],
 ];
 
 // Uppgifterna om Luciano och medaljerna kommer från VLT-artiklarna nedan, lästa 2026-12-20.
@@ -90,7 +90,6 @@ const medaljer = [
 	['2006', 'Riksmästerskap, Västerås', 'Guld till Alex Robsahm och silver till Stefan Sundel'],
 	['2007', 'Riksmästerskap, Västerås', '4 guld, 2 brons'],
 	['2008', 'Riksmästerskap, Västerås', '2 guld, 2 silver och 1 brons'],
-	['2009', 'VM i kickboxning, Italien', 'Silver till Caroline Ek'],
 	['2009', 'Riksmästerskap, Västerås', '5 guld'],
 	['2014', 'SM, Västerås', 'Guld till Jim Åberg'],
 	['2017', 'SM, Västerås', '6 guld, 5 silver och 1 brons. Elham Shamal vann herrarnas 70 kg i fullkontakt.'],
@@ -151,7 +150,7 @@ const luciano = {
 	image: 'https://www.kungfu.nu/bilder/traditionelllucianotainui-fa1299b3-1077.webp',
 	worksFor: { '@id': 'https://www.kungfu.nu/#klubben' },
 	memberOf: { '@type': 'SportsOrganization', name: 'Svenska Kung fu & Wushuförbundet', url: FORBUND },
-	knowsAbout: ['Wushu Sanda', 'Kung fu', 'Kickboxning'],
+	knowsAbout: ['Wushu Sanda', 'Kung fu'],
 	subjectOf: press.map(([headline, url]) => ({ '@type': 'NewsArticle', headline, url, publisher: { '@type': 'Organization', name: 'VLT' } })),
 };
 const data = {
@@ -610,14 +609,14 @@ const data = {
 
 			<section class="del">
 				<div class="container">
-					<h2>Sanda, kickboxning eller thaiboxning?</h2>
-					<div class="rulla" tabindex="0" role="region" aria-label="Jämförelse mellan Sanda, kickboxning och thaiboxning">
+					<h2>Sanda eller thaiboxning?</h2>
+					<div class="rulla" tabindex="0" role="region" aria-label="Jämförelse mellan Sanda och thaiboxning">
 						<table class="jamfor">
-							<thead><tr><th scope="col">På tävling</th><th scope="col">Wushu Sanda</th><th scope="col">Kickboxning</th><th scope="col">Thaiboxning</th></tr></thead>
+							<thead><tr><th scope="col">På tävling</th><th scope="col">Wushu Sanda</th><th scope="col">Thaiboxning</th></tr></thead>
 							<tbody>{jamfor.map(([a, ...r]) => <tr><th scope="row">{a}</th>{r.map((x) => <td>{x}</td>)}</tr>)}</tbody>
 						</table>
 					</div>
-					<p class="kalla">Reglerna i kickboxning och thaiboxning skiljer sig lite mellan olika förbund. Vill du kämpa på marken också? Titta på vår <a href="/mma">MMA</a> eller <a href="/submission-wrestling">submission wrestling</a>.</p>
+					<p class="kalla">Reglerna i thaiboxning skiljer sig lite mellan olika förbund. Vill du kämpa på marken också? Titta på vår <a href="/mma">MMA</a> eller <a href="/submission-wrestling">submission wrestling</a>.</p>
 				</div>
 			</section>
 
