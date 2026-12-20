@@ -7599,6 +7599,143 @@
 		"bredd": 1134,
 		"hojd": 2016
 	},
+	"/sanda-historia/aten.jpg": {
+		"avif": [
+			[
+				"/bilder/aten-2076894b-400.avif",
+				400
+			],
+			[
+				"/bilder/aten-2076894b-640.avif",
+				640
+			],
+			[
+				"/bilder/aten-2076894b-681.avif",
+				681
+			]
+		],
+		"webp": "/bilder/aten-2076894b-681.webp",
+		"bredd": 681,
+		"hojd": 980
+	},
+	"/sanda-historia/stav.jpg": {
+		"avif": [
+			[
+				"/bilder/stav-a79ebe54-400.avif",
+				400
+			],
+			[
+				"/bilder/stav-a79ebe54-436.avif",
+				436
+			]
+		],
+		"webp": "/bilder/stav-a79ebe54-436.webp",
+		"bredd": 436,
+		"hojd": 795
+	},
+	"/sanda-historia/klubbblad.jpg": {
+		"avif": [
+			[
+				"/bilder/klubbblad-a9170788-400.avif",
+				400
+			],
+			[
+				"/bilder/klubbblad-a9170788-640.avif",
+				640
+			],
+			[
+				"/bilder/klubbblad-a9170788-990.avif",
+				990
+			]
+		],
+		"webp": "/bilder/klubbblad-a9170788-990.webp",
+		"bredd": 990,
+		"hojd": 1400
+	},
+	"/sanda-historia/utetraning.jpg": {
+		"avif": [
+			[
+				"/bilder/utetraning-3246ab77-400.avif",
+				400
+			],
+			[
+				"/bilder/utetraning-3246ab77-640.avif",
+				640
+			],
+			[
+				"/bilder/utetraning-3246ab77-776.avif",
+				776
+			]
+		],
+		"webp": "/bilder/utetraning-3246ab77-776.webp",
+		"bredd": 776,
+		"hojd": 629
+	},
+	"/sanda-historia/gruppbild.jpg": {
+		"avif": [
+			[
+				"/bilder/gruppbild-db6199cf-400.avif",
+				400
+			],
+			[
+				"/bilder/gruppbild-db6199cf-640.avif",
+				640
+			],
+			[
+				"/bilder/gruppbild-db6199cf-1000.avif",
+				1000
+			],
+			[
+				"/bilder/gruppbild-db6199cf-1600.avif",
+				1600
+			]
+		],
+		"webp": "/bilder/gruppbild-db6199cf-1000.webp",
+		"bredd": 1600,
+		"hojd": 1083
+	},
+	"/sanda-historia/hoppspark.jpg": {
+		"avif": [
+			[
+				"/bilder/hoppspark-e9bac878-400.avif",
+				400
+			],
+			[
+				"/bilder/hoppspark-e9bac878-640.avif",
+				640
+			],
+			[
+				"/bilder/hoppspark-e9bac878-1000.avif",
+				1000
+			],
+			[
+				"/bilder/hoppspark-e9bac878-1160.avif",
+				1160
+			]
+		],
+		"webp": "/bilder/hoppspark-e9bac878-1000.webp",
+		"bredd": 1160,
+		"hojd": 784
+	},
+	"/sanda-historia/sm-2008.jpg": {
+		"avif": [
+			[
+				"/bilder/sm-2008-51c4ab61-400.avif",
+				400
+			],
+			[
+				"/bilder/sm-2008-51c4ab61-640.avif",
+				640
+			],
+			[
+				"/bilder/sm-2008-51c4ab61-940.avif",
+				940
+			]
+		],
+		"webp": "/bilder/sm-2008-51c4ab61-940.webp",
+		"bredd": 940,
+		"hojd": 1400
+	},
 	"/logo.svg": {
 		"avif": [
 			[

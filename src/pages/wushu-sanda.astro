@@ -32,16 +32,64 @@ const press = [
 	['Luciano lärde sig baka pizza på Etna', 'https://www.vlt.se/familj/luciano-larde-sig-baka-pizza-pa-etna/', 'Porträtt av Luciano, december 2014'],
 ];
 
-const historia = [
-	['1966', 'Luciano flyttar från Mammola i södra Italien till Pettersberg, strax innan han fyller tolv. I Västerås börjar han med boxning.'],
-	['1976', 'Westeras Tai-Nui Club startar. Vid den här tiden har kung fu blivit hans stora intresse. Han har också studerat kung fu i Aten i sex månader.'],
-	['1982', 'Klubben flyttar in i källaren på Jakobsgatan 97. Där tränar vi än i dag.'],
-	['2022', 'Younes Oukhti vinner guld på EM i Grekland.'],
-	['2023', 'Taha Alnuami, Paolo Pasquariello och Derman Irmak vinner SM-guld i Sanda.'],
-	['2024', 'Paolo Pasquariello och Darin Twana tar varsitt brons på EM i Stockholm, bland nästan 900 tävlande.'],
+// Uppdragen är kontrollerade 2026-12-20 mot förbundets egna sidor och tidningsurklippen i /historik-media.
+const FORBUND = 'https://svenskwushu.se/';
+const uppdrag = [
+	['Landslagschef för Sanda', 'Svenska Kung fu & Wushuförbundet, 2026', FORBUND + 'tavling/landslag/landslagsorganisation/'],
+	['Coach för Sandalandslaget på EM i Lyon', '2026', FORBUND + '2026/04/29/svenska-landslaget-till-em-i-lyon/'],
+	['Internationell domarutbildning', 'International Wushu Federation (IWUF)', FORBUND + '2016/03/14/verksamhetsaret-2015/'],
+	['Med och uppdaterade de svenska reglerna för Sanda', '2015', FORBUND + '2016/03/14/verksamhetsaret-2015/'],
+	['Vice ordförande i Svenska Kung fu & Wushuförbundet', '2015', FORBUND + '2016/03/14/verksamhetsaret-2015/'],
+	['Assisterande landslagscoach på VM i Kuala Lumpur och EM i Bukarest', '2013 och 2014', FORBUND + 'tidigare-landslag/'],
+];
+
+const start = [
+	['1966', 'Från Italien till Pettersberg', 'Luciano flyttar från Mammola i södra Italien till Västerås, strax innan han fyller tolv. Här börjar han med boxning.'],
+	['1976', 'Tai-Nui kommer till Västerås', 'Georges Bachiri tar med sig kung fu-stilen Tai-Nui till Sverige och Västerås. Klubben startar, och Luciano är med från början.'],
+	['1982', 'Till Aten för att lära sig mer', 'Luciano och klubbkamraten Rolf Gårdnäs reser till Aten och tränar för mästaren George Zackarias. Samma år får klubben sin källare på Jakobsgatan. Där tränar vi än i dag.'],
+];
+
+const vm = [
+	['/aktuellt-tavling-images 2/20151112_083800.jpg', 'Jakarta 2015', 'Välkomstskylten på VM i wushu i Jakarta 2015'],
+	['/aktuellt-tavling-images 2/20171002_073806.jpg', 'Kazan 2017', 'Två ledare vid tävlingsmattan på VM i wushu i Kazan 2017, en av dem i svensk landslagsjacka'],
+	['/aktuellt-tavling-images 2/20191019_112602.jpg', 'Shanghai 2019', 'Fyra ledare vid receptionen på VM i wushu i Shanghai 2019'],
+	['/aktuellt-tavling-images 2/20231116_090340.jpg', 'Fort Worth 2023', 'Svenska deltagare och ledare utanför arenan på VM i wushu i Fort Worth 2023'],
+];
+
+const medaljer = [
+	['1998', 'Riksmästerskap', 'Guld till Shorash Falahzadeh, som också blev tävlingens bästa fighter. Det var klubbens första stora titel.'],
+	['1999', 'Riksmästerskap, Västerås', '3 guld och 1 silver'],
+	['2000', 'Riksmästerskap, Malmö', '4 guld och 1 silver'],
+	['2000', 'SM, Stockholm', 'Guld till Shorash Falahzadeh'],
+	['2003', 'SM, Västerås', 'Guld till Besim Sejdiu'],
+	['2005', 'Riksmästerskap, Västerås', 'Flera guld och 1 silver'],
+	['2014', 'SM, Västerås', 'Guld till Jim Åberg'],
+	['2017', 'SM, Västerås', '6 guld, 6 silver och 2 brons. Elham Shamal vann herrarnas 70 kg i fullkontakt.'],
+	['2022', 'EM, Grekland', 'Guld till Younes Oukhti'],
+	['2023', 'SM', 'Guld till Taha Alnuami, Paolo Pasquariello och Derman Irmak'],
+	['2024', 'SM, Stockholm', 'Guld till Adriatik Gashi'],
+	['2024', 'EM, Stockholm', 'Brons till Paolo Pasquariello och Darin Twana'],
+];
+
+const tekniker = [
+	['Slag', 'Raka slag, krokar och uppercuts, som i boxning.'],
+	['Sparkar', 'Mot låren, kroppen och huvudet. Sidosparken används ofta för att hålla avståndet.'],
+	['Fånga sparken', 'Du griper motståndarens ben och fäller honom eller henne medan balansen är dålig.'],
+	['Svep och kast', 'Du tar bort benen eller kastar från närkamp. Kastet måste gå snabbt, för efter 2 sekunder bryter domaren.'],
+];
+
+const ord = [
+	['Sanda (散打)', 'Dagens namn på sporten.'],
+	['Sanshou (散手)', 'Det äldre namnet på samma sport.'],
+	['Wushu (武术)', 'Samlingsnamnet för kinesisk kampsport.'],
+	['Taolu', 'Wushu där man visar upp former, utan motståndare.'],
+	['Lei tai', 'Den upphöjda plattformen. Den är 8 × 8 meter, 80 cm hög och har inga rep.'],
+	['Sifu', 'Lärare och mästare.'],
 ];
 
 const fragor = [
+	['Vem är Luciano Macri?', 'Luciano Macri är sifu och huvudtränare i Westeras Tai-Nui Club i Västerås och landslagschef för Sanda i Sverige. Han har hållit på med kampsport i över 50 år.'],
+	['Finns det Sanda-tävlingar i Sverige?', 'Ja. Svenska Kung fu & Wushuförbundet ordnar SM. Vår klubb har arrangerat SM i Västerås 2003, 2005, 2008, 2015 och 2017.'],
 	['Vad är skillnaden mellan Sanda och Sanshou?', 'Det är samma sport. Sanshou är det äldre namnet. I dag heter den Wushu Sanda, både i Sverige och internationellt.'],
 	['Är Wushu Sanda samma sak som kung fu?', 'Sanda är den del av kinesisk kampsport där två personer möts i en match. I traditionell kung fu tränar man också former, ställningar och vapen. Hos oss kan du träna båda.'],
 	['Måste jag ha tränat förut?', 'Nej. Nybörjare är välkomna och första träningen är gratis. Du behöver träningskläder och en vattenflaska.'],
@@ -59,7 +107,7 @@ const klubb = {
 	telephone: '+46705653588',
 	email: 'luciano@kungfu.nu',
 	foundingDate: '1976',
-	founder: { '@id': id + '#luciano-macri' },
+	employee: { '@id': id + '#luciano-macri' },
 	address: { '@type': 'PostalAddress', streetAddress: 'Jakobsgatan 97', postalCode: '724 64', addressLocality: 'Västerås', addressRegion: 'Västmanland', addressCountry: 'SE' },
 	sport: ['Wushu Sanda', 'MMA', 'Submission Wrestling', 'Kung-Fu'],
 };
@@ -67,9 +115,10 @@ const luciano = {
 	'@type': 'Person',
 	'@id': id + '#luciano-macri',
 	name: 'Luciano Macri',
-	jobTitle: 'Sifu och huvudtränare',
+	jobTitle: ['Sifu och huvudtränare', 'Landslagschef för Sanda'],
 	image: 'https://www.kungfu.nu/bilder/traditionelllucianotainui-fa1299b3-1077.webp',
 	worksFor: { '@id': 'https://www.kungfu.nu/#klubben' },
+	memberOf: { '@type': 'SportsOrganization', name: 'Svenska Kung fu & Wushuförbundet', url: FORBUND },
 	knowsAbout: ['Wushu Sanda', 'Kung fu', 'Kickboxning'],
 	subjectOf: press.map(([headline, url]) => ({ '@type': 'NewsArticle', headline, url, publisher: { '@type': 'Organization', name: 'VLT' } })),
 };
@@ -93,7 +142,7 @@ const data = {
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta name="generator" content={Astro.generator} />
 		<title>Wushu Sanda: regler, poäng och träning i Västerås | Tai-Nui</title>
-		<meta name="description" content="Vad är Wushu Sanda? Regler, poäng och skillnaden mot kickboxning och thaiboxning. Träna i Västerås med Luciano Macri, i klubben som startade 1976." />
+		<meta name="description" content="Vad är Wushu Sanda? Regler, poäng, tekniker och historia. Träna i Västerås med Luciano Macri, landslagschef för Sanda med över 50 år i kampsporten." />
 		<link rel="canonical" href="https://www.kungfu.nu/wushu-sanda" />
 		<meta property="og:type" content="website" />
 		<meta property="og:title" content="Wushu Sanda: guide till reglerna, poängen och träningen" />
@@ -156,7 +205,43 @@ const data = {
 			.historia li { border-top: 4px solid #dc2626; padding-top: 0.9rem; }
 			.historia strong { font-size: 1.7rem; color: #1a1a1a; line-height: 1.2; }
 			.historia p { color: #444; font-size: 1.05rem; margin-top: 0.35rem; }
+			.historia h3 { font-size: 1.2rem; margin-top: 0.3rem; }
 			.topp { align-items: start; }
+			section[id] { scroll-margin-top: 60px; }
+			.hitta { border-bottom: 1px solid #ddd; }
+			.hitta .container { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
+			.hitta a { color: #1a1a1a; font-weight: 600; text-decoration: none; padding: 0.9rem 0; }
+			.hitta a:hover { color: #b91c1c; text-decoration: underline; text-underline-offset: 4px; }
+			.luciano .mindre { font-size: 1.4rem; margin-top: 2rem; }
+			.uppdrag { list-style: none; margin-top: 0.75rem; }
+			.uppdrag li { border-top: 1px solid #444; padding: 0.75rem 0; }
+			.uppdrag a { color: white; font-weight: 600; text-underline-offset: 4px; }
+			.uppdrag a:hover { color: #f2c500; }
+			.uppdrag span { display: block; color: #cfcfcf; font-size: 0.98rem; }
+			.press ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3.5rem; }
+			.album { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+			.album.bred { grid-template-columns: 1fr 1fr; margin-top: 1.5rem; }
+			.album :global(img) { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 8px; display: block; }
+			.album.bred :global(img) { aspect-ratio: 4 / 3; }
+			.ingress { font-size: 1.1rem; color: #444; margin-top: 0.9rem; max-width: 62ch; }
+			.vm { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem 1.5rem; margin-top: 2rem; }
+			.vm :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; display: block; }
+			.vm figcaption { font-size: 1.1rem; font-weight: 600; color: #1a1a1a; }
+			.par { display: grid; gap: 1.5rem; }
+			.par figure:last-child { max-width: 260px; }
+			.medalj-grid { display: grid; grid-template-columns: 8fr 4fr; gap: 3.5rem; align-items: start; }
+			.medaljer { margin-top: 1.5rem; }
+			.medaljer td:nth-child(2) { white-space: nowrap; }
+			.em { aspect-ratio: 4 / 5; object-fit: cover; object-position: 48% 50%; }
+			.tekniker { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 3.5rem; margin-top: 2rem; }
+			.tekniker div { border-top: 4px solid #dc2626; padding-top: 0.9rem; }
+			.tekniker h3 { font-size: 1.3rem; }
+			.tekniker p { color: #444; font-size: 1.08rem; margin-top: 0.35rem; max-width: 50ch; }
+			.ordlista { padding-top: 0; }
+			.ordlista dl { margin-top: 1.25rem; max-width: 800px; }
+			.ordlista dl div { display: grid; grid-template-columns: 12rem 1fr; gap: 1rem; border-top: 1px solid #ddd; padding: 0.8rem 0; }
+			.ordlista dt { font-weight: 600; color: #1a1a1a; }
+			.ordlista dd { color: #444; }
 			.press { margin-top: 2rem; }
 			.press h3 { font-size: 1.4rem; }
 			.press ul { list-style: none; margin-top: 0.75rem; }
@@ -187,12 +272,18 @@ const data = {
 			.tider dd { font-variant-numeric: tabular-nums; }
 			@media (max-width: 768px) {
 				.hero { padding: 40px 0; }
-				.hero .container, .tva, .luciano-grid, .regel-grid, .historia { grid-template-columns: 1fr; gap: 2rem; }
+				.hero .container, .tva, .luciano-grid, .regel-grid, .historia, .press ul, .vm, .medalj-grid, .tekniker, .album.bred { grid-template-columns: 1fr; gap: 2rem; }
 				.hero p { font-size: 1.1rem; margin: 0.9rem 0 1.5rem; }
 				.btn { width: 100%; }
 				.knappar { width: 100%; }
 				.del { padding: 56px 0; }
 				.fragor { padding-top: 0; }
+				.ordlista { padding-top: 0; }
+				.press ul { gap: 0; }
+				.album { grid-template-columns: 1fr 1fr; }
+				.album.bred, .vm { gap: 1.5rem; }
+				.medaljer td:nth-child(2) { white-space: normal; }
+				.ordlista dl div { grid-template-columns: 1fr; gap: 0.1rem; }
 			}
 		</style>
 	</head>
@@ -204,7 +295,7 @@ const data = {
 				<div class="container">
 					<div>
 						<h1>Wushu Sanda</h1>
-						<p>Kinesisk fullkontakt med slag, sparkar och kast. Här får du veta hur sporten fungerar. Hos oss i Västerås tränar du den med Luciano Macri, som har hållit på med kampsport i över 50 år.</p>
+						<p>Kinesisk fullkontakt med slag, sparkar och kast. Här får du veta hur sporten fungerar. Hos oss i Västerås tränar du den med Luciano Macri, landslagschef för Sanda med över 50 år i kampsporten.</p>
 						<div class="knappar">
 							<a href="tel:070-565-35-88" class="btn btn-primary">Prova gratis: 070-565 35 88</a>
 							<a href="#luciano" class="btn btn-secondary">Läs om Luciano</a>
@@ -217,8 +308,18 @@ const data = {
 				</div>
 			</section>
 			<div class="matta" aria-hidden="true"></div>
+			<nav class="hitta" aria-label="Innehåll på sidan">
+				<div class="container">
+					<a href="#vad-ar-sanda">Vad är Sanda?</a>
+					<a href="#luciano">Luciano Macri</a>
+					<a href="#historia">Historien</a>
+					<a href="#medaljer">Medaljer</a>
+					<a href="#regler">Regler och poäng</a>
+					<a href="#trana">Träna hos oss</a>
+				</div>
+			</nav>
 
-			<section class="del">
+			<section class="del" id="vad-ar-sanda">
 				<div class="container tva">
 					<div>
 						<h2>Vad är Wushu Sanda?</h2>
@@ -242,14 +343,21 @@ const data = {
 					<div>
 						<h2>Luciano Macri, över 50 år med kampsport</h2>
 						<p>Allt började framför en svartvit teve i Italien. Luciano var liten, såg ett program om karate och gick ut för att slå på gamla trädörrar. Sedan dess har kampsporten följt honom.</p>
-						<p>I dag är han klubbens sifu, det kinesiska ordet för lärare och mästare. Han är landslagschef och coach för Sandalandslaget och utbildad internationell domare, så han vet precis vad som ger poäng i en match.</p>
+						<p>I dag är han klubbens sifu, det kinesiska ordet för lärare och mästare. Han är också landslagschef för Sanda i Sverige, och han har själv varit med och skrivit om de svenska reglerna.</p>
 						<blockquote>
 							<p>”Vaddå flytta? Man kan bo kvar här och ändå vinna VM.”</p>
 							<footer>Luciano Macri i <a href={KALLARE} target="_blank" rel="noopener">VLT, mars 2023</a></footer>
 						</blockquote>
 						<p>När VLT frågade om framtiden jämförde han sig med ett olivträd. Det behöver inte mycket, men fortsätter att ge år efter år.</p>
+						<h3 class="mindre">Uppdrag för svensk Sanda</h3>
+						<ul class="uppdrag">
+							{uppdrag.map(([vad, nar, url]) => <li><a href={url} target="_blank" rel="noopener">{vad}</a><span>{nar}</span></li>)}
+						</ul>
+					</div>
+				</div>
+				<div class="container">
 						<div class="press">
-							<h3>Luciano och klubben i VLT</h3>
+							<h3>Läs om Luciano och klubben i VLT</h3>
 							<ul>
 								{press.map(([rubrik, url, om]) => <li><a href={url} target="_blank" rel="noopener">{rubrik}</a><span>{om}</span></li>)}
 							</ul>
@@ -258,17 +366,98 @@ const data = {
 				</div>
 			</section>
 
-			<section class="del">
+			<section class="del" id="historia">
 				<div class="container">
-					<h2>Från Pettersberg till EM-medaljer</h2>
+					<h2>Från en källare på Pettersberg till VM</h2>
 					<ol class="historia">
-						{historia.map(([ar, text]) => <li><strong>{ar}</strong><p>{text}</p></li>)}
+						{start.map(([ar, rubrik, text]) => <li><strong>{ar}</strong><h3>{rubrik}</h3><p>{text}</p></li>)}
 					</ol>
-					<p class="kalla">Källor: klubben och VLT:s artiklar från december 2014, <a href={PORTRATT} target="_blank" rel="noopener">juli 2023</a>, <a href={KALLARE} target="_blank" rel="noopener">mars 2023</a> och <a href={EM} target="_blank" rel="noopener">maj 2024</a>. Se fler bilder i <a href="/historik-media">klubbens historia</a>.</p>
+					<div class="album">
+						<figure>
+							<Bild src="/sanda-historia/aten.jpg" alt="Två män i svarta kung fu-dräkter tränar spark och försvar i Aten, under en drakmålning" width="681" height="980" loading="lazy" decoding="async" sizes="(max-width: 768px) 90vw, 340px" />
+							<figcaption>Aten. ”Roffe och Luciano” tränar hos Zackarias, ur klubbens eget blad från 1983.</figcaption>
+						</figure>
+						<figure>
+							<Bild src="/sanda-historia/stav.jpg" alt="Man i svart kung fu-byxa med stav framför en vägg med grekisk kung fu-affisch" width="436" height="795" loading="lazy" decoding="async" sizes="(max-width: 768px) 90vw, 340px" />
+							<figcaption>Stavträning framför grekiska affischer. Ur klubbens album.</figcaption>
+						</figure>
+						<figure>
+							<Bild src="/sanda-historia/klubbblad.jpg" alt="Omslaget till klubbens blad Tai-Nui nummer 19 från juni 1983" width="980" height="1400" loading="lazy" decoding="async" sizes="(max-width: 768px) 90vw, 340px" />
+							<figcaption>Klubbens eget blad, nummer 19, juni 1983.</figcaption>
+						</figure>
+					</div>
+					<div class="album bred">
+						<figure>
+							<Bild src="/sanda-historia/utetraning.jpg" alt="Svartvit bild av en hög hoppspark på en gräsplan medan andra elever sitter och tittar på" width="776" height="629" loading="lazy" decoding="async" sizes="(max-width: 768px) 90vw, 530px" />
+							<figcaption>Träning utomhus. Ur klubbens album.</figcaption>
+						</figure>
+						<figure>
+							<Bild src="/sanda-historia/gruppbild.jpg" alt="Stor gruppbild med ett femtiotal elever i gröna kung fu-dräkter i träningslokalen" width="1600" height="1083" loading="lazy" decoding="async" sizes="(max-width: 768px) 90vw, 530px" />
+							<figcaption>Klubben samlad i gröna dräkter. Ur klubbens album.</figcaption>
+						</figure>
+					</div>
 				</div>
 			</section>
 
 			<section class="del gra">
+				<div class="container tva">
+					<div>
+						<h2>Så kom Sanda till Västerås</h2>
+						<p>Från början tränade klubben bara traditionell kung fu. 1993 fick kung fu en plats i Svenska Budoförbundet, och då blev det lättare att ordna tävlingar.</p>
+						<p>Luciano var ordförande i den svenska kung fu- och wushukommittén och märkte att ungdomarna ville tävla. Därför tog han hjälp av landslagets coach, Thabo Motsieloa, som började lära ut modern fighting i klubben.</p>
+						<p>1998 kom den första stora titeln. Sedan dess har klubben också arrangerat SM i Västerås 2003, 2005, 2008, 2015 och 2017.</p>
+						<p><a href="/historik-media" class="lank">Se tidningsurklippen och alla gamla bilder</a></p>
+					</div>
+					<div class="par">
+						<figure>
+							<Bild src="/sanda-historia/hoppspark.jpg" alt="Svartvit bild av en man som gör en flygande spark mot en sandsäck i klubbens lokal" class="bild" width="1160" height="784" loading="lazy" decoding="async" sizes="(max-width: 768px) 90vw, 530px" />
+							<figcaption>Flygande spark i klubblokalen. Ur klubbens album.</figcaption>
+						</figure>
+						<figure>
+							<Bild src="/sanda-historia/sm-2008.jpg" alt="Programbladet till Wushu SM 2008, arrangerat av Westerås Tai-Nui Club" class="bild" width="1000" height="1400" loading="lazy" decoding="async" sizes="(max-width: 768px) 60vw, 260px" />
+							<figcaption>Programmet till SM 2008, som vi arrangerade.</figcaption>
+						</figure>
+					</div>
+				</div>
+			</section>
+
+			<section class="del">
+				<div class="container">
+					<h2>På VM i fyra länder</h2>
+					<p class="ingress">Bilder från klubbens resor till världsmästerskapen i wushu. Om VM 2015 skrev förbundet att Luciano fanns överallt där han behövdes.</p>
+					<div class="vm">
+						{vm.map(([src, text, alt]) => <figure><Bild src={src} alt={alt} width="640" height="480" loading="lazy" decoding="async" sizes="(max-width: 768px) 90vw, 530px" /><figcaption>{text}</figcaption></figure>)}
+					</div>
+				</div>
+			</section>
+
+			<section class="del gra" id="medaljer">
+				<div class="container medalj-grid">
+					<div>
+						<h2>Klubbens medaljer i urval</h2>
+						<table class="medaljer">
+							<thead><tr><th scope="col">År</th><th scope="col">Tävling</th><th scope="col">Resultat</th></tr></thead>
+							<tbody>{medaljer.map(([ar, var_, vad]) => <tr><th scope="row">{ar}</th><td>{var_}</td><td>{vad}</td></tr>)}</tbody>
+						</table>
+						<p class="kalla">Källor: <a href="https://svenskwushu.se/2017/03/27/resultatlista-sanda-sm-2017/" target="_blank" rel="noopener">Svenska Kung fu &amp; Wushuförbundet</a>, Svenska Budo &amp; Kampsportsförbundet (<a href="https://www.budokampsport.se/2014/02/24/sm-vinnarna-i-sanshou-2014/" target="_blank" rel="noopener">2014</a>, <a href="https://www.budokampsport.se/2024/03/04/sm-guldmedaljorerna-i-wushu/" target="_blank" rel="noopener">2024</a>), <a href="https://www.fightermag.se/2005/05/25/rm-i-wushu/" target="_blank" rel="noopener">Fighter Magazine</a>, VLT (<a href={KALLARE} target="_blank" rel="noopener">2023</a>, <a href={EM} target="_blank" rel="noopener">2024</a>) och <a href="/historik-media">tidningsurklipp</a>.</p>
+					</div>
+					<figure>
+						<Bild src="/aktuellt-tavling-images 2/20240508_205234.jpg" alt="Paolo Pasquariello och Darin Twana med bronsmedaljer och diplom från EM 2024" class="bild em" width="640" height="800" loading="lazy" decoding="async" sizes="(max-width: 768px) 90vw, 400px" />
+						<figcaption>Paolo Pasquariello och Darin Twana med sina EM-brons, 2024.</figcaption>
+					</figure>
+				</div>
+			</section>
+
+			<section class="del">
+				<div class="container">
+					<h2>Tekniker i Wushu Sanda</h2>
+					<div class="tekniker">
+						{tekniker.map(([namn, text]) => <div><h3>{namn}</h3><p>{text}</p></div>)}
+					</div>
+				</div>
+			</section>
+
+			<section class="del gra" id="regler">
 				<div class="container">
 					<h2>Regler och poäng i Wushu Sanda</h2>
 					<div class="regel-grid">
@@ -313,7 +502,7 @@ const data = {
 				</div>
 			</section>
 
-			<section class="del gra">
+			<section class="del gra" id="trana">
 				<div class="container tva topp">
 					<div>
 						<h2>Träna Sanda i Västerås</h2>
@@ -338,6 +527,13 @@ const data = {
 				<div class="container">
 					<h2>Vanliga frågor om Wushu Sanda</h2>
 					{fragor.map(([f, s]) => <details><summary>{f}</summary><p>{s}</p></details>)}
+				</div>
+			</section>
+
+			<section class="del ordlista">
+				<div class="container">
+					<h2>Ordlista</h2>
+					<dl>{ord.map(([o, f]) => <div><dt>{o}</dt><dd>{f}</dd></div>)}</dl>
 				</div>
 			</section>
 
