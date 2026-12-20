@@ -64,11 +64,20 @@ const varlden = [
 	['2026', 'Lyon', 'Coach för Sandalandslaget på EM.'],
 ];
 
+/** Namn på dem som klubben har känt igen i arkivet, per bildnummer. */
+const arkivNamn: Record<string, string> = {
+	'3': 'Luciano Macri',
+	'23': 'Shorash Falahzadeh',
+	'71': 'Georges Bachiri, i svart t-shirt',
+	'72': 'Georges Bachiri, i svart t-shirt',
+	'73': 'Georges Bachiri, i svart t-shirt',
+};
+
 const arkivGamla = [
 	{ rubrik: "Aten", text: "Kung fu-skolan med de grekiska affischerna, där Luciano tränade 1982.", bilder: [
 		["/sanda-historia/arkiv/01.jpg","Kung fu-träning på skolan i Aten, bild 1",971,676],
 		["/sanda-historia/arkiv/02.jpg","Kung fu-träning på skolan i Aten, bild 2",975,667],
-		["/sanda-historia/arkiv/03.jpg","Kung fu-träning på skolan i Aten, bild 3",685,979],
+		["/sanda-historia/arkiv/03.jpg","Luciano Macri tränar med stav på kung fu-skolan i Aten, bild 3",685,979],
 		["/sanda-historia/arkiv/04.jpg","Kung fu-träning på skolan i Aten, bild 4",971,576],
 		["/sanda-historia/arkiv/05.jpg","Kung fu-träning på skolan i Aten, bild 5",973,536],
 		["/sanda-historia/arkiv/06.jpg","Kung fu-träning på skolan i Aten, bild 6",970,677],
@@ -92,7 +101,7 @@ const arkivGamla = [
 		["/sanda-historia/arkiv/22.jpg","Tidig träning i Westeras Tai-Nui Club, bild 22",755,1085],
 	] },
 	{ rubrik: "I källaren på Jakobsgatan", text: "Sparkar, säckar och lagbilder. Ur klubbens album.", bilder: [
-		["/sanda-historia/arkiv/23.jpg","Träning i klubbens lokal i Västerås, bild 23",1166,791],
+		["/sanda-historia/arkiv/23.jpg","Shorash Falahzadeh gör en flygande spark mot en sandsäck, bild 23",1166,791],
 		["/sanda-historia/arkiv/24.jpg","Träning i klubbens lokal i Västerås, bild 24",1306,895],
 		["/sanda-historia/arkiv/25.jpg","Träning i klubbens lokal i Västerås, bild 25",907,828],
 		["/sanda-historia/arkiv/26.jpg","Träning i klubbens lokal i Västerås, bild 26",1306,897],
@@ -142,9 +151,9 @@ const arkivGamla = [
 		["/sanda-historia/arkiv/68.jpg","Uppvisning och gradering i klubbens lokal, bild 68",1198,744],
 		["/sanda-historia/arkiv/69.jpg","Uppvisning och gradering i klubbens lokal, bild 69",1168,796],
 		["/sanda-historia/arkiv/70.jpg","Uppvisning och gradering i klubbens lokal, bild 70",1161,796],
-		["/sanda-historia/arkiv/71.jpg","Uppvisning och gradering i klubbens lokal, bild 71",1168,745],
-		["/sanda-historia/arkiv/72.jpg","Uppvisning och gradering i klubbens lokal, bild 72",1166,796],
-		["/sanda-historia/arkiv/73.jpg","Uppvisning och gradering i klubbens lokal, bild 73",1168,745],
+		["/sanda-historia/arkiv/71.jpg","Georges Bachiri ser på när två elever övar ett kast, bild 71",1168,745],
+		["/sanda-historia/arkiv/72.jpg","Georges Bachiri instruerar två elever i klubbens lokal, bild 72",1166,796],
+		["/sanda-historia/arkiv/73.jpg","Georges Bachiri visar en teknik med en elev, bild 73",1168,745],
 		["/sanda-historia/arkiv/74.jpg","Uppvisning och gradering i klubbens lokal, bild 74",1168,744],
 		["/sanda-historia/arkiv/75.jpg","Uppvisning och gradering i klubbens lokal, bild 75",1171,754],
 		["/sanda-historia/arkiv/76.jpg","Uppvisning och gradering i klubbens lokal, bild 76",1046,659],
@@ -451,7 +460,7 @@ const data = {
 			.album { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
 			.album.bred { grid-template-columns: 1fr 1fr; margin-top: 1.5rem; }
 			.album :global(img) { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 8px; display: block; }
-			.album.bred :global(img) { aspect-ratio: 4 / 3; }
+			.album.bred :global(img), .album.grundare :global(img) { aspect-ratio: 4 / 3; }
 			.ingress { font-size: 1.1rem; color: #444; margin-top: 0.9rem; max-width: 62ch; }
 			.vm { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem 1.5rem; margin-top: 2rem; }
 			.vm :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; display: block; }
@@ -518,7 +527,7 @@ const data = {
 			.tider dd { font-variant-numeric: tabular-nums; }
 			@media (max-width: 768px) {
 				.hero { padding: 40px 0; }
-				.hero .container, .tva, .luciano-grid, .regel-grid, .historia, .press ul, .vm, .medalj-grid, .tekniker, .album.bred, .varlden { grid-template-columns: 1fr; gap: 2rem; }
+				.hero .container, .tva, .luciano-grid, .regel-grid, .historia, .press ul, .vm, .medalj-grid, .tekniker, .album.bred, .album.grundare, .varlden { grid-template-columns: 1fr; gap: 2rem; }
 				.hero p { font-size: 1.1rem; margin: 0.9rem 0 1.5rem; }
 				.btn { width: 100%; }
 				.knappar { width: 100%; }
@@ -529,7 +538,7 @@ const data = {
 				.varlden .ar div { grid-template-columns: 3.5rem 1fr; gap: 0.75rem; }
 				.rutor { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
 				.press ul { gap: 0; }
-				.album { grid-template-columns: 1fr 1fr; }
+				.album:not(.bred):not(.grundare) { grid-template-columns: 1fr 1fr; }
 				.album.bred, .vm { gap: 1.5rem; }
 				.medaljer td:nth-child(2) { white-space: normal; }
 				.ordlista dl div { grid-template-columns: 1fr; gap: 0.1rem; }
@@ -657,8 +666,8 @@ const data = {
 							<figcaption>Aten. ”Roffe och Luciano” tränar hos Zackarias, ur klubbens eget blad från 1983.</figcaption>
 						</figure>
 						<figure>
-							<Bild src="/sanda-historia/stav.jpg" alt="Man i svart kung fu-byxa med stav framför en vägg med grekisk kung fu-affisch" width="436" height="795" loading="lazy" decoding="async" sizes="(max-width: 768px) 90vw, 340px" />
-							<figcaption>Stavträning framför grekiska affischer. Ur klubbens album.</figcaption>
+							<Bild src="/sanda-historia/stav.jpg" alt="Luciano Macri i svart kung fu-byxa med stav framför en vägg med grekisk kung fu-affisch" width="436" height="795" loading="lazy" decoding="async" sizes="(max-width: 768px) 90vw, 340px" />
+							<figcaption>Luciano Macri tränar med stav framför grekiska affischer. Ur klubbens album.</figcaption>
 						</figure>
 						<figure>
 							<Bild src="/sanda-historia/klubbblad.jpg" alt="Omslaget till klubbens blad Tai-Nui nummer 19 från juni 1983" width="980" height="1400" loading="lazy" decoding="async" sizes="(max-width: 768px) 90vw, 340px" />
@@ -693,6 +702,22 @@ const data = {
 						<p class="kalla">Källor: <a href="/historik-media">VLT 1 april 1982, Svenska Fighter 1991 och klubbens blad 1983</a> samt <a href="https://www.nasosmartialarts.com/2013/08/tai-nui-chan-chi.html" target="_blank" rel="noopener">Nasos Martial Arts</a>.</p>
 					</div>
 				</div>
+				<div class="container">
+					<div class="album grundare">
+						<figure>
+							<Bild src="/sanda-historia/arkiv/73.jpg" alt="Georges Bachiri i svart t-shirt visar en teknik med en elev" width="1168" height="745" loading="lazy" decoding="async" sizes="(max-width: 768px) 90vw, 340px" />
+							<figcaption>Georges Bachiri, i svart t-shirt, visar en teknik.</figcaption>
+						</figure>
+						<figure>
+							<Bild src="/sanda-historia/arkiv/72.jpg" alt="Georges Bachiri i svart t-shirt instruerar två elever" width="1166" height="796" loading="lazy" decoding="async" sizes="(max-width: 768px) 90vw, 340px" />
+							<figcaption>Georges Bachiri, till vänster, instruerar två elever.</figcaption>
+						</figure>
+						<figure>
+							<Bild src="/sanda-historia/arkiv/71.jpg" alt="Georges Bachiri i svart t-shirt ser på när två elever övar ett kast" width="1168" height="745" loading="lazy" decoding="async" sizes="(max-width: 768px) 90vw, 340px" />
+							<figcaption>Georges Bachiri, i svart t-shirt, ser på när eleverna övar.</figcaption>
+						</figure>
+					</div>
+				</div>
 			</section>
 
 			<section class="del gra">
@@ -706,8 +731,8 @@ const data = {
 					</div>
 					<div class="par">
 						<figure>
-							<Bild src="/sanda-historia/hoppspark.jpg" alt="Svartvit bild av en man som gör en flygande spark mot en sandsäck i klubbens lokal" class="bild" width="1160" height="784" loading="lazy" decoding="async" sizes="(max-width: 768px) 90vw, 530px" />
-							<figcaption>Flygande spark i klubblokalen. Ur klubbens album.</figcaption>
+							<Bild src="/sanda-historia/hoppspark.jpg" alt="Svartvit bild av Shorash Falahzadeh som gör en flygande spark mot en sandsäck i klubbens lokal" class="bild" width="1160" height="784" loading="lazy" decoding="async" sizes="(max-width: 768px) 90vw, 530px" />
+							<figcaption>Shorash Falahzadeh gör en flygande spark i klubblokalen. Ur klubbens album.</figcaption>
 						</figure>
 						<figure>
 							<Bild src="/sanda-historia/sm-2008.jpg" alt="Programbladet till Wushu SM 2008, arrangerat av Westerås Tai-Nui Club" class="bild" width="1000" height="1400" loading="lazy" decoding="async" sizes="(max-width: 768px) 60vw, 260px" />
@@ -835,7 +860,7 @@ const data = {
 							<summary>{g.rubrik} <span>{g.bilder.length} {g.bilder.length === 1 ? 'bild' : 'bilder'}</span></summary>
 							<p>{g.text}</p>
 							<div class="rutor">
-								{g.bilder.map(([src, alt, b, h]) => <figure><Bild src={src as string} alt={alt as string} width={b} height={h} loading="lazy" decoding="async" sizes="(max-width: 768px) 45vw, 260px" /><figcaption>{(alt as string).split(' ').pop()}</figcaption></figure>)}
+								{g.bilder.map(([src, alt, b, h]) => <figure><Bild src={src as string} alt={alt as string} width={b} height={h} loading="lazy" decoding="async" sizes="(max-width: 768px) 45vw, 260px" /><figcaption>{[(alt as string).split(' ').pop()!].map((nr) => arkivNamn[nr] ? `${nr}. ${arkivNamn[nr]}` : nr)}</figcaption></figure>)}
 							</div>
 						</details>
 					))}
