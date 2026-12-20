@@ -24,11 +24,11 @@ const jamfor = [
 
 // Uppgifterna om Luciano och medaljerna kommer från VLT-artiklarna nedan, lästa 2026-12-20.
 const PORTRATT = 'https://www.vlt.se/sport/blodiga-hander-oppnade-lucianos-ogon-hanford/';
-const KALLARE = 'https://www.vlt.se/sport/okanda-mastarna-i-en-kallare-pa-pettersberg/';
+const VLT_2023 = 'https://www.vlt.se/sport/okanda-mastarna-i-en-kallare-pa-pettersberg/';
 const EM = 'https://www.vlt.se/sport/em-medaljer-till-vasteras-inte-ett-latt-kliv/';
 const press = [
 	['Blodiga händer öppnade Lucianos ögon: ”Hänförd”', PORTRATT, 'Porträtt av Luciano, juli 2023'],
-	['Okända mästarna i en källare på Pettersberg', KALLARE, 'Reportage om klubben, mars 2023'],
+	['Reportage om klubben på Pettersberg', VLT_2023, 'VLT, mars 2023'],
 	['EM-medaljer till Västerås: ”Inte ett lätt kliv”', EM, 'Två EM-brons till klubben, maj 2024'],
 	['Luciano lärde sig baka pizza på Etna', 'https://www.vlt.se/familj/luciano-larde-sig-baka-pizza-pa-etna/', 'Porträtt av Luciano, december 2014'],
 ];
@@ -403,7 +403,7 @@ const data = {
 						<p>I dag är han klubbens sifu, det kinesiska ordet för lärare och mästare. Han är också landslagschef för Sanda och vice ordförande i det svenska förbundet, där han har haft uppdrag i över 30 år.</p>
 						<blockquote>
 							<p>”Vaddå flytta? Man kan bo kvar här och ändå vinna VM.”</p>
-							<footer>Luciano Macri i <a href={KALLARE} target="_blank" rel="noopener">VLT, mars 2023</a></footer>
+							<footer>Luciano Macri i <a href={VLT_2023} target="_blank" rel="noopener">VLT, mars 2023</a></footer>
 						</blockquote>
 						<p>När VLT frågade om framtiden jämförde han sig med ett olivträd. Det behöver inte mycket, men fortsätter att ge år efter år.</p>
 						<h3 class="mindre">Uppdrag för svensk Sanda</h3>
@@ -557,7 +557,7 @@ const data = {
 							<thead><tr><th scope="col">År</th><th scope="col">Tävling</th><th scope="col">Resultat</th></tr></thead>
 							<tbody>{medaljer.map(([ar, var_, vad]) => <tr><th scope="row">{ar}</th><td>{var_}</td><td>{vad}</td></tr>)}</tbody>
 						</table>
-						<p class="kalla">Källor: <a href="https://svenskwushu.se/2017/03/27/resultatlista-sanda-sm-2017/" target="_blank" rel="noopener">Svenska Kung fu &amp; Wushuförbundet</a>, Svenska Budo &amp; Kampsportsförbundet ({[2002, 2004, 2005, 2006, 2007, 2008, 2009].map((y) => <><a href={SBK + y + ".pdf"} target="_blank" rel="noopener">{y}</a>, </>)}<a href="https://www.budokampsport.se/2014/02/24/sm-vinnarna-i-sanshou-2014/" target="_blank" rel="noopener">2014</a>, <a href="https://www.budokampsport.se/2024/03/04/sm-guldmedaljorerna-i-wushu/" target="_blank" rel="noopener">2024</a>), <a href="https://www.fightermag.se/2005/05/25/rm-i-wushu/" target="_blank" rel="noopener">Fighter Magazine</a>, VLT (<a href={KALLARE} target="_blank" rel="noopener">2023</a>, <a href={EM} target="_blank" rel="noopener">2024</a>) och <a href="/historik-media">tidningsurklipp</a>.</p>
+						<p class="kalla">Källor: <a href="https://svenskwushu.se/2017/03/27/resultatlista-sanda-sm-2017/" target="_blank" rel="noopener">Svenska Kung fu &amp; Wushuförbundet</a>, Svenska Budo &amp; Kampsportsförbundet ({[2002, 2004, 2005, 2006, 2007, 2008, 2009].map((y) => <><a href={SBK + y + ".pdf"} target="_blank" rel="noopener">{y}</a>, </>)}<a href="https://www.budokampsport.se/2014/02/24/sm-vinnarna-i-sanshou-2014/" target="_blank" rel="noopener">2014</a>, <a href="https://www.budokampsport.se/2024/03/04/sm-guldmedaljorerna-i-wushu/" target="_blank" rel="noopener">2024</a>), <a href="https://www.fightermag.se/2005/05/25/rm-i-wushu/" target="_blank" rel="noopener">Fighter Magazine</a>, VLT (<a href={VLT_2023} target="_blank" rel="noopener">2023</a>, <a href={EM} target="_blank" rel="noopener">2024</a>) och <a href="/historik-media">tidningsurklipp</a>.</p>
 					</div>
 					<figure>
 						<Bild src="/aktuellt-tavling-images 2/20240508_205234.jpg" alt="Paolo Pasquariello och Darin Twana med bronsmedaljer och diplom från EM 2024" class="bild em" width="640" height="800" loading="lazy" decoding="async" sizes="(max-width: 768px) 90vw, 400px" />
