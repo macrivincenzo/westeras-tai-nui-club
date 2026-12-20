@@ -34,18 +34,237 @@ const press = [
 
 // Uppdragen är kontrollerade 2026-12-20 mot förbundets egna sidor och tidningsurklippen i /historik-media.
 const FORBUND = 'https://svenskwushu.se/';
+const SBK = 'https://www.budokampsport.se/wp-content/uploads/2020/12/SBoK-verksamhet';
 const uppdrag = [
-	['Landslagschef för Sanda', 'Svenska Kung fu & Wushuförbundet, 2026', FORBUND + 'tavling/landslag/landslagsorganisation/'],
+	['Vice ordförande i Svenska Kung fu & Wushuförbundet', 'I dag, och tidigare bland annat 2009–2011, 2014–2016, 2020 och 2022', FORBUND + 'styrelsen/'],
+	['Landslagschef för Sanda', '2026, och även 2018', FORBUND + 'tavling/landslag/landslagsorganisation/'],
 	['Coach för Sandalandslaget på EM i Lyon', '2026', FORBUND + '2026/04/29/svenska-landslaget-till-em-i-lyon/'],
+	['Assisterande landslagscoach på VM i Kuala Lumpur och EM i Bukarest', '2013 och 2014', FORBUND + 'tidigare-landslag/'],
 	['Internationell domarutbildning', 'International Wushu Federation (IWUF)', FORBUND + '2016/03/14/verksamhetsaret-2015/'],
 	['Med och uppdaterade de svenska reglerna för Sanda', '2015', FORBUND + '2016/03/14/verksamhetsaret-2015/'],
-	['Vice ordförande i Svenska Kung fu & Wushuförbundet', '2015', FORBUND + '2016/03/14/verksamhetsaret-2015/'],
-	['Assisterande landslagscoach på VM i Kuala Lumpur och EM i Bukarest', '2013 och 2014', FORBUND + 'tidigare-landslag/'],
+];
+
+// Ur Svenska Budo- & Kampsportsförbundets verksamhetsberättelser och förbundets egna sidor.
+const forbundsar = [
+	['1994–1998', 'Ordförande för svensk kung fu och wushu.', SBK + '1995-96.pdf', 'Verksamheten 95/96'],
+	['2001–2002', 'Kassör i wushustyrelsen.', SBK + '2001.pdf', 'Verksamheten 2001'],
+	['2003–2008', 'Med i styrelsen, som vice ordförande 2004–2006. Han företrädde också wushun i hela Budo- och kampsportsförbundets styrelse.', SBK + '2004.pdf', 'Verksamheten 2004'],
+	['2009–2011', 'Vice ordförande när wushun blev ett eget förbund.', SBK + '2009.pdf', 'Verksamheten 2009'],
+	['2013–2016', 'Ledamot och sedan vice ordförande igen. Ansvarade 2016 för stödet till klubbar som ordnar tävlingar.', FORBUND + '2017/03/23/verksamhetsberattelse-2016/', 'Verksamheten 2016'],
+	['2020 till i dag', 'Vice ordförande.', FORBUND + 'styrelsen/', 'Förbundets styrelse'],
+];
+
+const varlden = [
+	['1982', 'Aten', 'Luciano tränar för George Zackarias, en av de första eleverna till Tai-Nuis grundare.'],
+	['1991', 'Italien', 'Han skriver till kung fu-instruktören Roberto Bonomelli och bjuder in honom till ett två veckor långt läger i Västerås. Luciano har då också kontakter i Ryssland, Polen och Pakistan, och ur det växer en idé om ett nätverk för kampsportare i olika länder.'],
+	['2015', 'Teheran och Jakarta', 'Med de svenska deltagarna på Pars Cup i Iran och på VM i Indonesien.'],
+	['2016', 'Moskva', 'Som vice ordförande företräder han Sverige på det europeiska förbundets årsmöte.'],
+	['2017', 'Kazan', 'På plats när världsförbundet IWUF håller sin 14:e kongress.'],
+	['2023', 'Schweiz', 'Han berättar för VLT att han ska resa till Schweiz och vara med och bilda ett nytt europeiskt förbund. Wushu Kungfu Federation of Europe bildas i Zürich den 26 juni, med 39 länder.'],
+	['2026', 'Lyon', 'Coach för Sandalandslaget på EM.'],
+];
+
+const arkivGamla = [
+	{ rubrik: "Aten", text: "Kung fu-skolan med de grekiska affischerna, där Luciano tränade 1982.", bilder: [
+		["/sanda-historia/arkiv/01.jpg","Kung fu-träning på skolan i Aten, bild 1",971,676],
+		["/sanda-historia/arkiv/02.jpg","Kung fu-träning på skolan i Aten, bild 2",975,667],
+		["/sanda-historia/arkiv/03.jpg","Kung fu-träning på skolan i Aten, bild 3",685,979],
+		["/sanda-historia/arkiv/04.jpg","Kung fu-träning på skolan i Aten, bild 4",971,576],
+		["/sanda-historia/arkiv/05.jpg","Kung fu-träning på skolan i Aten, bild 5",973,536],
+		["/sanda-historia/arkiv/06.jpg","Kung fu-träning på skolan i Aten, bild 6",970,677],
+		["/sanda-historia/arkiv/07.jpg","Kung fu-träning på skolan i Aten, bild 7",981,692],
+		["/sanda-historia/arkiv/08.jpg","Kung fu-träning på skolan i Aten, bild 8",974,678],
+		["/sanda-historia/arkiv/09.jpg","Kung fu-träning på skolan i Aten, bild 9",968,683],
+		["/sanda-historia/arkiv/10.jpg","Kung fu-träning på skolan i Aten, bild 10",973,681],
+		["/sanda-historia/arkiv/11.jpg","Kung fu-träning på skolan i Aten, bild 11",971,678],
+		["/sanda-historia/arkiv/12.jpg","Kung fu-träning på skolan i Aten, bild 12",969,686],
+	] },
+	{ rubrik: "Klubbens första tid", text: "Träning inomhus och utomhus. Ur klubbens album.", bilder: [
+		["/sanda-historia/arkiv/13.jpg","Tidig träning i Westeras Tai-Nui Club, bild 13",1378,1017],
+		["/sanda-historia/arkiv/14.jpg","Tidig träning i Westeras Tai-Nui Club, bild 14",1344,981],
+		["/sanda-historia/arkiv/15.jpg","Tidig träning i Westeras Tai-Nui Club, bild 15",788,641],
+		["/sanda-historia/arkiv/16.jpg","Tidig träning i Westeras Tai-Nui Club, bild 16",850,846],
+		["/sanda-historia/arkiv/17.jpg","Tidig träning i Westeras Tai-Nui Club, bild 17",940,1386],
+		["/sanda-historia/arkiv/18.jpg","Tidig träning i Westeras Tai-Nui Club, bild 18",949,1386],
+		["/sanda-historia/arkiv/19.jpg","Tidig träning i Westeras Tai-Nui Club, bild 19",1046,589],
+		["/sanda-historia/arkiv/20.jpg","Tidig träning i Westeras Tai-Nui Club, bild 20",1112,841],
+		["/sanda-historia/arkiv/21.jpg","Tidig träning i Westeras Tai-Nui Club, bild 21",1004,686],
+		["/sanda-historia/arkiv/22.jpg","Tidig träning i Westeras Tai-Nui Club, bild 22",755,1085],
+	] },
+	{ rubrik: "I källaren på Jakobsgatan", text: "Sparkar, säckar och lagbilder. Ur klubbens album.", bilder: [
+		["/sanda-historia/arkiv/23.jpg","Träning i klubbens lokal i Västerås, bild 23",1166,791],
+		["/sanda-historia/arkiv/24.jpg","Träning i klubbens lokal i Västerås, bild 24",1306,895],
+		["/sanda-historia/arkiv/25.jpg","Träning i klubbens lokal i Västerås, bild 25",907,828],
+		["/sanda-historia/arkiv/26.jpg","Träning i klubbens lokal i Västerås, bild 26",1306,897],
+		["/sanda-historia/arkiv/27.jpg","Träning i klubbens lokal i Västerås, bild 27",1001,1384],
+		["/sanda-historia/arkiv/28.jpg","Träning i klubbens lokal i Västerås, bild 28",1004,681],
+		["/sanda-historia/arkiv/29.jpg","Träning i klubbens lokal i Västerås, bild 29",898,664],
+		["/sanda-historia/arkiv/30.jpg","Träning i klubbens lokal i Västerås, bild 30",1001,690],
+		["/sanda-historia/arkiv/31.jpg","Träning i klubbens lokal i Västerås, bild 31",1378,964],
+		["/sanda-historia/arkiv/32.jpg","Träning i klubbens lokal i Västerås, bild 32",1180,745],
+		["/sanda-historia/arkiv/33.jpg","Träning i klubbens lokal i Västerås, bild 33",1159,785],
+		["/sanda-historia/arkiv/34.jpg","Träning i klubbens lokal i Västerås, bild 34",1046,715],
+		["/sanda-historia/arkiv/35.jpg","Träning i klubbens lokal i Västerås, bild 35",1156,752],
+		["/sanda-historia/arkiv/36.jpg","Träning i klubbens lokal i Västerås, bild 36",1168,744],
+	] },
+	{ rubrik: "Uppvisning och gradering", text: "Elever visar upp sig framför klubbens fana från 1979. Ur klubbens album.", bilder: [
+		["/sanda-historia/arkiv/37.jpg","Uppvisning och gradering i klubbens lokal, bild 37",793,1181],
+		["/sanda-historia/arkiv/38.jpg","Uppvisning och gradering i klubbens lokal, bild 38",1168,745],
+		["/sanda-historia/arkiv/39.jpg","Uppvisning och gradering i klubbens lokal, bild 39",1166,745],
+		["/sanda-historia/arkiv/40.jpg","Uppvisning och gradering i klubbens lokal, bild 40",1168,745],
+		["/sanda-historia/arkiv/41.jpg","Uppvisning och gradering i klubbens lokal, bild 41",1154,764],
+		["/sanda-historia/arkiv/42.jpg","Uppvisning och gradering i klubbens lokal, bild 42",792,1090],
+		["/sanda-historia/arkiv/43.jpg","Uppvisning och gradering i klubbens lokal, bild 43",1168,745],
+		["/sanda-historia/arkiv/44.jpg","Uppvisning och gradering i klubbens lokal, bild 44",1168,744],
+		["/sanda-historia/arkiv/45.jpg","Uppvisning och gradering i klubbens lokal, bild 45",800,1183],
+		["/sanda-historia/arkiv/46.jpg","Uppvisning och gradering i klubbens lokal, bild 46",588,792],
+		["/sanda-historia/arkiv/47.jpg","Uppvisning och gradering i klubbens lokal, bild 47",1175,796],
+		["/sanda-historia/arkiv/48.jpg","Uppvisning och gradering i klubbens lokal, bild 48",1161,740],
+		["/sanda-historia/arkiv/49.jpg","Uppvisning och gradering i klubbens lokal, bild 49",973,690],
+		["/sanda-historia/arkiv/50.jpg","Uppvisning och gradering i klubbens lokal, bild 50",1154,775],
+		["/sanda-historia/arkiv/51.jpg","Uppvisning och gradering i klubbens lokal, bild 51",1166,745],
+		["/sanda-historia/arkiv/52.jpg","Uppvisning och gradering i klubbens lokal, bild 52",1166,744],
+		["/sanda-historia/arkiv/53.jpg","Uppvisning och gradering i klubbens lokal, bild 53",1170,745],
+		["/sanda-historia/arkiv/54.jpg","Uppvisning och gradering i klubbens lokal, bild 54",1046,645],
+		["/sanda-historia/arkiv/55.jpg","Uppvisning och gradering i klubbens lokal, bild 55",1046,659],
+		["/sanda-historia/arkiv/56.jpg","Uppvisning och gradering i klubbens lokal, bild 56",1178,745],
+		["/sanda-historia/arkiv/57.jpg","Uppvisning och gradering i klubbens lokal, bild 57",1178,744],
+		["/sanda-historia/arkiv/58.jpg","Uppvisning och gradering i klubbens lokal, bild 58",1159,745],
+		["/sanda-historia/arkiv/59.jpg","Uppvisning och gradering i klubbens lokal, bild 59",1159,745],
+		["/sanda-historia/arkiv/60.jpg","Uppvisning och gradering i klubbens lokal, bild 60",1177,786],
+		["/sanda-historia/arkiv/61.jpg","Uppvisning och gradering i klubbens lokal, bild 61",793,1188],
+		["/sanda-historia/arkiv/62.jpg","Uppvisning och gradering i klubbens lokal, bild 62",1170,745],
+		["/sanda-historia/arkiv/63.jpg","Uppvisning och gradering i klubbens lokal, bild 63",1170,744],
+		["/sanda-historia/arkiv/64.jpg","Uppvisning och gradering i klubbens lokal, bild 64",1170,745],
+		["/sanda-historia/arkiv/65.jpg","Uppvisning och gradering i klubbens lokal, bild 65",1170,744],
+		["/sanda-historia/arkiv/66.jpg","Uppvisning och gradering i klubbens lokal, bild 66",1123,564],
+		["/sanda-historia/arkiv/67.jpg","Uppvisning och gradering i klubbens lokal, bild 67",1198,745],
+		["/sanda-historia/arkiv/68.jpg","Uppvisning och gradering i klubbens lokal, bild 68",1198,744],
+		["/sanda-historia/arkiv/69.jpg","Uppvisning och gradering i klubbens lokal, bild 69",1168,796],
+		["/sanda-historia/arkiv/70.jpg","Uppvisning och gradering i klubbens lokal, bild 70",1161,796],
+		["/sanda-historia/arkiv/71.jpg","Uppvisning och gradering i klubbens lokal, bild 71",1168,745],
+		["/sanda-historia/arkiv/72.jpg","Uppvisning och gradering i klubbens lokal, bild 72",1166,796],
+		["/sanda-historia/arkiv/73.jpg","Uppvisning och gradering i klubbens lokal, bild 73",1168,745],
+		["/sanda-historia/arkiv/74.jpg","Uppvisning och gradering i klubbens lokal, bild 74",1168,744],
+		["/sanda-historia/arkiv/75.jpg","Uppvisning och gradering i klubbens lokal, bild 75",1171,754],
+		["/sanda-historia/arkiv/76.jpg","Uppvisning och gradering i klubbens lokal, bild 76",1046,659],
+		["/sanda-historia/arkiv/77.jpg","Uppvisning och gradering i klubbens lokal, bild 77",1046,645],
+	] },
+	{ rubrik: "Swedish Open Kung Fu Championships 2005", text: "Klubbens tävlande i februari 2005.", bilder: [
+		["/sanda-historia/arkiv/78.jpg","Klubben på Swedish Open Kung Fu Championships 2005, bild 78",900,637],
+		["/sanda-historia/arkiv/79.jpg","Klubben på Swedish Open Kung Fu Championships 2005, bild 79",900,679],
+	] },
+];
+const arkivNya = [
+	{ rubrik: "EM i Bukarest 2014", text: "Luciano var assisterande landslagscoach.", bilder: [
+		["/aktuellt-tavling-images 2/20140511_114631.jpg","EM i Bukarest 2014, bild 80",640,480],
+	] },
+	{ rubrik: "Utbildning med världsförbundet 2014", text: "Domare och tränare från många länder på kurs med IWUF i juni 2014.", bilder: [
+		["/aktuellt-tavling-images 2/20140602_085152.jpg","Utbildning med världsförbundet 2014, bild 81",640,480],
+		["/aktuellt-tavling-images 2/20140602_091253.jpg","Utbildning med världsförbundet 2014, bild 82",640,480],
+		["/aktuellt-tavling-images 2/20140603_153336.jpg","Utbildning med världsförbundet 2014, bild 83",640,480],
+		["/aktuellt-tavling-images 2/20140604_101346.jpg","Utbildning med världsförbundet 2014, bild 84",640,480],
+		["/aktuellt-tavling-images 2/20140606_104609.jpg","Utbildning med världsförbundet 2014, bild 85",640,480],
+		["/aktuellt-tavling-images 2/20140606_170609.jpg","Utbildning med världsförbundet 2014, bild 86",640,480],
+		["/aktuellt-tavling-images 2/20140606_170054.jpg","Utbildning med världsförbundet 2014, bild 87",640,480],
+	] },
+	{ rubrik: "Pars Cup i Teheran 2015", text: "Svenska deltagare på den internationella cupen i Iran.", bilder: [
+		["/aktuellt-tavling-images 2/20150917_115141.jpg","Pars Cup i Teheran 2015, bild 88",640,480],
+		["/aktuellt-tavling-images 2/20150918_163615.jpg","Pars Cup i Teheran 2015, bild 89",640,480],
+		["/aktuellt-tavling-images 2/20150918_174803.jpg","Pars Cup i Teheran 2015, bild 90",640,480],
+		["/aktuellt-tavling-images 2/20150920_174613.jpg","Pars Cup i Teheran 2015, bild 91",640,480],
+		["/aktuellt-tavling-images 2/20150920_195437.jpg","Pars Cup i Teheran 2015, bild 92",640,480],
+	] },
+	{ rubrik: "VM i Jakarta 2015", text: "Världsmästerskapen i wushu, Indonesien.", bilder: [
+		["/aktuellt-tavling-images 2/20151112_083800.jpg","VM i Jakarta 2015, bild 93",640,480],
+		["/aktuellt-tavling-images 2/20151118_103347.jpg","VM i Jakarta 2015, bild 94",640,480],
+		["/aktuellt-tavling-images 2/20151118_174707.jpg","VM i Jakarta 2015, bild 95",640,480],
+		["/aktuellt-tavling-images 2/20151118_181303.jpg","VM i Jakarta 2015, bild 96",640,480],
+		["/aktuellt-tavling-images 2/20151118_183525.jpg","VM i Jakarta 2015, bild 97",640,480],
+	] },
+	{ rubrik: "VM och världskongress i Kazan 2017", text: "Världsförbundets 14:e kongress hölls i samband med VM.", bilder: [
+		["/aktuellt-tavling-images 2/20170928_075123.jpg","VM och världskongress i Kazan 2017, bild 98",640,480],
+		["/aktuellt-tavling-images 2/20170929_081748.jpg","VM och världskongress i Kazan 2017, bild 99",640,480],
+		["/aktuellt-tavling-images 2/20170929_200306.jpg","VM och världskongress i Kazan 2017, bild 100",640,480],
+		["/aktuellt-tavling-images 2/20171002_073806.jpg","VM och världskongress i Kazan 2017, bild 101",640,480],
+		["/aktuellt-tavling-images 2/20171002_160824.jpg","VM och världskongress i Kazan 2017, bild 102",640,480],
+		["/aktuellt-tavling-images 2/20171003_140553.jpg","VM och världskongress i Kazan 2017, bild 103",640,480],
+		["/aktuellt-tavling-images 2/20171003_211957.jpg","VM och världskongress i Kazan 2017, bild 104",640,480],
+		["/aktuellt-tavling-images 2/20171003_212030.jpg","VM och världskongress i Kazan 2017, bild 105",640,480],
+	] },
+	{ rubrik: "VM i Shanghai 2019", text: "Världsmästerskapen i wushu, Kina.", bilder: [
+		["/aktuellt-tavling-images 2/20191019_112602.jpg","VM i Shanghai 2019, bild 106",640,480],
+		["/aktuellt-tavling-images 2/20191019_150230.jpg","VM i Shanghai 2019, bild 107",640,480],
+		["/aktuellt-tavling-images 2/20191020_151205.jpg","VM i Shanghai 2019, bild 108",640,480],
+		["/aktuellt-tavling-images 2/20191021_062254.jpg","VM i Shanghai 2019, bild 109",640,480],
+		["/aktuellt-tavling-images 2/20191022_164416.jpg","VM i Shanghai 2019, bild 110",640,480],
+		["/aktuellt-tavling-images 2/20191023_082211.jpg","VM i Shanghai 2019, bild 111",640,480],
+		["/aktuellt-tavling-images 2/20191023_145349.jpg","VM i Shanghai 2019, bild 112",640,480],
+	] },
+	{ rubrik: "VM i Fort Worth 2023", text: "Världsmästerskapen i wushu, USA.", bilder: [
+		["/aktuellt-tavling-images 2/20231116_090340.jpg","VM i Fort Worth 2023, bild 113",640,480],
+		["/aktuellt-tavling-images 2/20231116_183401.jpg","VM i Fort Worth 2023, bild 114",640,480],
+		["/aktuellt-tavling-images 2/20231117_090249.jpg","VM i Fort Worth 2023, bild 115",640,480],
+		["/aktuellt-tavling-images 2/20231117_105512.jpg","VM i Fort Worth 2023, bild 116",640,480],
+		["/aktuellt-tavling-images 2/20231119_121854(0).jpg","VM i Fort Worth 2023, bild 117",640,480],
+		["/aktuellt-tavling-images 2/20231120_145442.jpg","VM i Fort Worth 2023, bild 118",640,480],
+	] },
+	{ rubrik: "EM i Stockholm 2024", text: "Två brons till klubben.", bilder: [
+		["/aktuellt-tavling-images 2/20240504_174900.jpg","EM i Stockholm 2024, bild 119",640,480],
+		["/aktuellt-tavling-images 2/20240505_150325.jpg","EM i Stockholm 2024, bild 120",640,480],
+		["/aktuellt-tavling-images 2/20240505_174412.jpg","EM i Stockholm 2024, bild 121",640,480],
+		["/aktuellt-tavling-images 2/20240505_174723.jpg","EM i Stockholm 2024, bild 122",640,480],
+		["/aktuellt-tavling-images 2/20240508_205234.jpg","EM i Stockholm 2024, bild 123",640,480],
+	] },
+	{ rubrik: "Nordic Open och tävlingar utomlands", text: "2017–2024.", bilder: [
+		["/aktuellt-tavling-images 2/20171118_163915.jpg","Nordic Open och tävlingar utomlands, bild 124",640,480],
+		["/aktuellt-tavling-images 2/20181201_172621.jpg","Nordic Open och tävlingar utomlands, bild 125",640,480],
+		["/aktuellt-tavling-images 2/20181201_180536.jpg","Nordic Open och tävlingar utomlands, bild 126",640,480],
+		["/aktuellt-tavling-images 2/20191207_162447.jpg","Nordic Open och tävlingar utomlands, bild 127",640,480],
+		["/aktuellt-tavling-images 2/20211205_095638.jpg","Nordic Open och tävlingar utomlands, bild 128",640,480],
+		["/aktuellt-tavling-images 2/20211205_123109.jpg","Nordic Open och tävlingar utomlands, bild 129",640,480],
+		["/aktuellt-tavling-images 2/20231006_143610.jpg","Nordic Open och tävlingar utomlands, bild 130",640,480],
+		["/aktuellt-tavling-images 2/20231007_173853.jpg","Nordic Open och tävlingar utomlands, bild 131",640,480],
+		["/aktuellt-tavling-images 2/20241208_102656.jpg","Nordic Open och tävlingar utomlands, bild 132",640,480],
+	] },
+	{ rubrik: "SM i wushu", text: "2014–2025.", bilder: [
+		["/aktuellt-tavling-images 2/20140223_160439.jpg","SM i wushu, bild 133",640,480],
+		["/aktuellt-tavling-images 2/20150321_164833.jpg","SM i wushu, bild 134",640,480],
+		["/aktuellt-tavling-images 2/20150321_170058.jpg","SM i wushu, bild 135",640,480],
+		["/aktuellt-tavling-images 2/20150321_185751.jpg","SM i wushu, bild 136",640,480],
+		["/aktuellt-tavling-images 2/20190302_151402.jpg","SM i wushu, bild 137",640,480],
+		["/aktuellt-tavling-images 2/20200229_153007.jpg","SM i wushu, bild 138",640,480],
+		["/aktuellt-tavling-images 2/20240302_144608.jpg","SM i wushu, bild 139",640,480],
+		["/aktuellt-tavling-images 2/20250316_155048.jpg","SM i wushu, bild 140",640,480],
+		["/aktuellt-tavling-images 2/20250316_160244.jpg","SM i wushu, bild 141",640,480],
+	] },
+	{ rubrik: "Klubben i dag", text: "Träning, läger och tävlingar 2017–2025.", bilder: [
+		["/aktuellt-tavling-images 2/20170322_200050.jpg","Klubben i dag, bild 142",640,480],
+		["/aktuellt-tavling-images 2/20170507_145114.jpg","Klubben i dag, bild 143",640,480],
+		["/aktuellt-tavling-images 2/20171202_140956.jpg","Klubben i dag, bild 144",640,480],
+		["/aktuellt-tavling-images 2/20180212_201804.jpg","Klubben i dag, bild 145",640,480],
+		["/aktuellt-tavling-images 2/20181115_220518.jpg","Klubben i dag, bild 146",640,480],
+		["/aktuellt-tavling-images 2/20181202_150801.jpg","Klubben i dag, bild 147",640,480],
+		["/aktuellt-tavling-images 2/20181203_195055.jpg","Klubben i dag, bild 148",640,480],
+		["/aktuellt-tavling-images 2/20190202_155552.jpg","Klubben i dag, bild 149",640,480],
+		["/aktuellt-tavling-images 2/20190427_161942.jpg","Klubben i dag, bild 150",640,480],
+		["/aktuellt-tavling-images 2/20200926_142731.jpg","Klubben i dag, bild 151",640,480],
+		["/aktuellt-tavling-images 2/20211113_202826.jpg","Klubben i dag, bild 152",640,480],
+		["/aktuellt-tavling-images 2/20211208_200023.jpg","Klubben i dag, bild 153",640,480],
+		["/aktuellt-tavling-images 2/20230924_145022.jpg","Klubben i dag, bild 154",640,480],
+		["/aktuellt-tavling-images 2/20231028_165910.jpg","Klubben i dag, bild 155",640,480],
+		["/aktuellt-tavling-images 2/20241211_210744.jpg","Klubben i dag, bild 156",640,480],
+		["/aktuellt-tavling-images 2/20250511_142951_03.jpg","Klubben i dag, bild 157",640,480],
+		["/aktuellt-tavling-images 2/20250513_190558.jpg","Klubben i dag, bild 158",640,480],
+		["/aktuellt-tavling-images 2/20250513_200204.jpg","Klubben i dag, bild 159",640,480],
+		["/aktuellt-tavling-images 2/20250518_113933.jpg","Klubben i dag, bild 160",640,480],
+		["/aktuellt-tavling-images 2/20250926_102632.jpg","Klubben i dag, bild 161",640,480],
+	] },
 ];
 
 const start = [
 	['1966', 'Från Italien till Pettersberg', 'Luciano flyttar från Mammola i södra Italien till Västerås, strax innan han fyller tolv. Här börjar han med boxning.'],
-	['1976', 'Tai-Nui kommer till Västerås', 'Georges Bachiri tar med sig kung fu-stilen Tai-Nui till Sverige och Västerås. Klubben startar, och Luciano är med från början.'],
+	['1976', 'Tai-Nui kommer till Västerås', 'Georges Bachiri tar med sig kung fu-stilen Tai-Nui från Libanon och grundar klubben. Luciano är med från början.'],
 	['1982', 'Till Aten för att lära sig mer', 'Luciano och klubbkamraten Rolf Gårdnäs reser till Aten och tränar för mästaren George Zackarias. Samma år får klubben sin källare på Jakobsgatan. Där tränar vi än i dag.'],
 ];
 
@@ -61,8 +280,15 @@ const medaljer = [
 	['1999', 'Riksmästerskap, Västerås', '3 guld och 1 silver'],
 	['2000', 'Riksmästerskap, Malmö', '4 guld och 1 silver'],
 	['2000', 'SM, Stockholm', 'Guld till Shorash Falahzadeh'],
+	['2002', 'SM, Växjö', 'Guld till Mikael Odehag'],
 	['2003', 'SM, Västerås', 'Guld till Besim Sejdiu'],
+	['2004', 'SM', 'Guld till Besim Sejdiu, andra året i rad'],
 	['2005', 'Riksmästerskap, Västerås', 'Flera guld och 1 silver'],
+	['2006', 'Riksmästerskap, Västerås', 'Guld till Alex Robhsam och silver till Stefan Sundel'],
+	['2007', 'Riksmästerskap, Västerås', '4 guld, 2 brons'],
+	['2008', 'Riksmästerskap, Västerås', '2 guld, 2 silver och 1 brons'],
+	['2009', 'VM i kickboxning, Italien', 'Silver till Caroline Ek'],
+	['2009', 'Riksmästerskap, Västerås', '5 guld'],
 	['2014', 'SM, Västerås', 'Guld till Jim Åberg'],
 	['2017', 'SM, Västerås', '6 guld, 6 silver och 2 brons. Elham Shamal vann herrarnas 70 kg i fullkontakt.'],
 	['2022', 'EM, Grekland', 'Guld till Younes Oukhti'],
@@ -88,7 +314,9 @@ const ord = [
 ];
 
 const fragor = [
-	['Vem är Luciano Macri?', 'Luciano Macri är sifu och huvudtränare i Westeras Tai-Nui Club i Västerås och landslagschef för Sanda i Sverige. Han har hållit på med kampsport i över 50 år.'],
+	['Vem är Luciano Macri?', 'Luciano Macri är sifu och huvudtränare i Westeras Tai-Nui Club i Västerås, landslagschef för Sanda och vice ordförande i Svenska Kung fu & Wushuförbundet. Han har hållit på med kampsport i över 50 år.'],
+	['Vem grundade Westeras Tai-Nui Club?', 'Georges Bachiri från Libanon grundade klubben 1976 och tog med sig kung fu-stilen Tai-Nui till Sverige. Luciano Macri var hans elev och är i dag klubbens huvudtränare.'],
+	['Vad betyder Tai-Nui?', 'Tai-Nui är en kung fu-stil som skapades av libanesen Jean El Khoury på 1970-talet. Ungefär 90 procent av teknikerna är kung fu. Resten kommer från bland annat aikido, judo och karate.'],
 	['Finns det Sanda-tävlingar i Sverige?', 'Ja. Svenska Kung fu & Wushuförbundet ordnar SM. Vår klubb har arrangerat SM i Västerås 2003, 2005, 2008, 2015 och 2017.'],
 	['Vad är skillnaden mellan Sanda och Sanshou?', 'Det är samma sport. Sanshou är det äldre namnet. I dag heter den Wushu Sanda, både i Sverige och internationellt.'],
 	['Är Wushu Sanda samma sak som kung fu?', 'Sanda är den del av kinesisk kampsport där två personer möts i en match. I traditionell kung fu tränar man också former, ställningar och vapen. Hos oss kan du träna båda.'],
@@ -107,6 +335,7 @@ const klubb = {
 	telephone: '+46705653588',
 	email: 'luciano@kungfu.nu',
 	foundingDate: '1976',
+	founder: { '@type': 'Person', name: 'Georges Bachiri' },
 	employee: { '@id': id + '#luciano-macri' },
 	address: { '@type': 'PostalAddress', streetAddress: 'Jakobsgatan 97', postalCode: '724 64', addressLocality: 'Västerås', addressRegion: 'Västmanland', addressCountry: 'SE' },
 	sport: ['Wushu Sanda', 'MMA', 'Submission Wrestling', 'Kung-Fu'],
@@ -115,7 +344,7 @@ const luciano = {
 	'@type': 'Person',
 	'@id': id + '#luciano-macri',
 	name: 'Luciano Macri',
-	jobTitle: ['Sifu och huvudtränare', 'Landslagschef för Sanda'],
+	jobTitle: ['Sifu och huvudtränare', 'Landslagschef för Sanda', 'Vice ordförande i Svenska Kung fu & Wushuförbundet'],
 	image: 'https://www.kungfu.nu/bilder/traditionelllucianotainui-fa1299b3-1077.webp',
 	worksFor: { '@id': 'https://www.kungfu.nu/#klubben' },
 	memberOf: { '@type': 'SportsOrganization', name: 'Svenska Kung fu & Wushuförbundet', url: FORBUND },
@@ -237,7 +466,24 @@ const data = {
 			.tekniker div { border-top: 4px solid #dc2626; padding-top: 0.9rem; }
 			.tekniker h3 { font-size: 1.3rem; }
 			.tekniker p { color: #444; font-size: 1.08rem; margin-top: 0.35rem; max-width: 50ch; }
-			.ordlista { padding-top: 0; }
+			.ar { margin-top: 2rem; }
+			.ar div { display: grid; grid-template-columns: 9rem 1fr; gap: 1.5rem; border-top: 1px solid #d5d5d5; padding: 1rem 0; }
+			.ar dt { font-weight: 800; font-size: 1.15rem; color: #1a1a1a; }
+			.ar dd { color: #444; font-size: 1.08rem; max-width: 62ch; }
+			.ar dd strong { display: block; color: #1a1a1a; }
+			.varlden { display: grid; grid-template-columns: 7fr 5fr; gap: 3.5rem; align-items: start; }
+			.varlden .ar div { grid-template-columns: 4rem 1fr; }
+			.varlden .par { margin-top: 2rem; }
+			.varlden .par figure:last-child { max-width: none; }
+			.hog { aspect-ratio: 1; object-fit: cover; }
+			.arkiv { border-top: 1px solid #ccc; }
+			.arkiv summary { padding: 1.1rem 0; font-size: 1.15rem; font-weight: 600; cursor: pointer; color: #1a1a1a; }
+			.arkiv summary span { font-weight: 400; font-size: 1rem; color: #555; margin-left: 0.5rem; }
+			.arkiv > p { color: #444; margin-bottom: 1rem; }
+			.ingress + .arkiv { margin-top: 2rem; }
+			.rutor { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; padding-bottom: 1.75rem; }
+			.rutor :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: #e4e4e1; border-radius: 6px; display: block; }
+			.rutor figcaption { margin-top: 0.3rem; font-weight: 600; }
 			.ordlista dl { margin-top: 1.25rem; max-width: 800px; }
 			.ordlista dl div { display: grid; grid-template-columns: 12rem 1fr; gap: 1rem; border-top: 1px solid #ddd; padding: 0.8rem 0; }
 			.ordlista dt { font-weight: 600; color: #1a1a1a; }
@@ -272,13 +518,16 @@ const data = {
 			.tider dd { font-variant-numeric: tabular-nums; }
 			@media (max-width: 768px) {
 				.hero { padding: 40px 0; }
-				.hero .container, .tva, .luciano-grid, .regel-grid, .historia, .press ul, .vm, .medalj-grid, .tekniker, .album.bred { grid-template-columns: 1fr; gap: 2rem; }
+				.hero .container, .tva, .luciano-grid, .regel-grid, .historia, .press ul, .vm, .medalj-grid, .tekniker, .album.bred, .varlden { grid-template-columns: 1fr; gap: 2rem; }
 				.hero p { font-size: 1.1rem; margin: 0.9rem 0 1.5rem; }
 				.btn { width: 100%; }
 				.knappar { width: 100%; }
 				.del { padding: 56px 0; }
 				.fragor { padding-top: 0; }
-				.ordlista { padding-top: 0; }
+				.ar div { grid-template-columns: 1fr; gap: 0.2rem; }
+				.varlden { gap: 1.5rem; }
+				.varlden .ar div { grid-template-columns: 3.5rem 1fr; gap: 0.75rem; }
+				.rutor { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
 				.press ul { gap: 0; }
 				.album { grid-template-columns: 1fr 1fr; }
 				.album.bred, .vm { gap: 1.5rem; }
@@ -312,10 +561,12 @@ const data = {
 				<div class="container">
 					<a href="#vad-ar-sanda">Vad är Sanda?</a>
 					<a href="#luciano">Luciano Macri</a>
+					<a href="#varlden">Internationellt</a>
 					<a href="#historia">Historien</a>
 					<a href="#medaljer">Medaljer</a>
 					<a href="#regler">Regler och poäng</a>
 					<a href="#trana">Träna hos oss</a>
+					<a href="#bilder">Bildarkivet</a>
 				</div>
 			</nav>
 
@@ -343,7 +594,7 @@ const data = {
 					<div>
 						<h2>Luciano Macri, över 50 år med kampsport</h2>
 						<p>Allt började framför en svartvit teve i Italien. Luciano var liten, såg ett program om karate och gick ut för att slå på gamla trädörrar. Sedan dess har kampsporten följt honom.</p>
-						<p>I dag är han klubbens sifu, det kinesiska ordet för lärare och mästare. Han är också landslagschef för Sanda i Sverige, och han har själv varit med och skrivit om de svenska reglerna.</p>
+						<p>I dag är han klubbens sifu, det kinesiska ordet för lärare och mästare. Han är också landslagschef för Sanda och vice ordförande i det svenska förbundet, där han har haft uppdrag i över 30 år.</p>
 						<blockquote>
 							<p>”Vaddå flytta? Man kan bo kvar här och ändå vinna VM.”</p>
 							<footer>Luciano Macri i <a href={KALLARE} target="_blank" rel="noopener">VLT, mars 2023</a></footer>
@@ -362,7 +613,35 @@ const data = {
 								{press.map(([rubrik, url, om]) => <li><a href={url} target="_blank" rel="noopener">{rubrik}</a><span>{om}</span></li>)}
 							</ul>
 						</div>
+				</div>
+			</section>
+
+			<section class="del" id="forbundet">
+				<div class="container">
+					<h2>Över 30 år i förbundet</h2>
+					<p class="ingress">Luciano har varit med och byggt upp svensk wushu sedan sporten kom in i Budoförbundet.</p>
+					<dl class="ar">{forbundsar.map(([ar, text, url, kalla]) => <div><dt>{ar}</dt><dd>{text} <a href={url} target="_blank" rel="noopener" class="lank">{kalla}</a></dd></div>)}</dl>
+				</div>
+			</section>
+
+			<section class="del gra" id="varlden">
+				<div class="container">
+					<h2>Luciano och världen</h2>
+					<p class="ingress">Redan som ung reste Luciano utomlands för att lära sig mer. Sedan dess har han byggt kontakter mellan Västerås och resten av kampsportsvärlden.</p>
+					<div class="varlden">
+						<dl class="ar">{varlden.map(([ar, plats, text]) => <div><dt>{ar}</dt><dd><strong>{plats}</strong>{text}</dd></div>)}</dl>
+						<div class="par">
+							<figure>
+								<Bild src="/aktuellt-tavling-images 2/20170928_075123.jpg" alt="Tre ledare framför skylten till världsförbundets 14:e kongress i Kazan 2017" class="bild" width="640" height="480" loading="lazy" decoding="async" sizes="(max-width: 768px) 90vw, 440px" />
+								<figcaption>Världsförbundets kongress i Kazan, 2017.</figcaption>
+							</figure>
+							<figure>
+								<Bild src="/aktuellt-tavling-images 2/20150917_115141.jpg" alt="Kung fu-ställning framför Irans och världsförbundets emblem i Teheran 2015" class="bild hog" width="480" height="640" loading="lazy" decoding="async" sizes="(max-width: 768px) 90vw, 440px" />
+								<figcaption>Pars Cup i Teheran, 2015.</figcaption>
+							</figure>
+						</div>
 					</div>
+					<p class="kalla">Källor: <a href="/historik-media">VLT 1982 och Svenska Fighter 1991</a>, <a href="https://svenskwushu.se/2017/03/23/verksamhetsberattelse-2016/" target="_blank" rel="noopener">förbundets berättelse för 2016</a>, <a href={PORTRATT} target="_blank" rel="noopener">VLT 2023</a> och <a href="https://www.wkfe.org/our-story/" target="_blank" rel="noopener">Wushu Kungfu Federation of Europe</a>.</p>
 				</div>
 			</section>
 
@@ -395,6 +674,23 @@ const data = {
 							<Bild src="/sanda-historia/gruppbild.jpg" alt="Stor gruppbild med ett femtiotal elever i gröna kung fu-dräkter i träningslokalen" width="1600" height="1083" loading="lazy" decoding="async" sizes="(max-width: 768px) 90vw, 530px" />
 							<figcaption>Klubben samlad i gröna dräkter. Ur klubbens album.</figcaption>
 						</figure>
+					</div>
+				</div>
+			</section>
+
+			<section class="del bachiri" id="grundaren">
+				<div class="container tva topp">
+					<div>
+						<h2>Georges Bachiri grundade klubben</h2>
+						<p>Georges Bachiri kom från Libanon och var en av de första eleverna till Jean El Khoury, som skapade Tai-Nui. 1976 tog han med sig stilen till Sverige och startade klubben i Västerås.</p>
+						<p>Han var klubbens huvudtränare fram till 1980 och därefter chefsinstruktör för Tai-Nui i Sverige. Det var för honom Luciano lärde sig stilen. Tack vare Bachiris rekommendation fick två elever från klubben träna ett halvår för El Khoury i Washington.</p>
+						<p>Georges Bachiri har gått bort, men det han startade lever vidare på Jakobsgatan.</p>
+					</div>
+					<div>
+						<h3>Stilen Tai-Nui</h3>
+						<p>Jean El Khoury hade tränat kampsport i 27 år när han skapade Tai-Nui. Enligt klubbens blad från 1983 är ungefär 90 procent av teknikerna kung fu. Resten kommer från bland annat aikido, judo och karate.</p>
+						<p>El Khoury kom till Grekland 1975 och öppnade en skola i Aten 1977. I samma stad tränade Luciano fem år senare.</p>
+						<p class="kalla">Källor: <a href="/historik-media">VLT 1 april 1982, Svenska Fighter 1991 och klubbens blad 1983</a> samt <a href="https://www.nasosmartialarts.com/2013/08/tai-nui-chan-chi.html" target="_blank" rel="noopener">Nasos Martial Arts</a>.</p>
 					</div>
 				</div>
 			</section>
@@ -439,7 +735,7 @@ const data = {
 							<thead><tr><th scope="col">År</th><th scope="col">Tävling</th><th scope="col">Resultat</th></tr></thead>
 							<tbody>{medaljer.map(([ar, var_, vad]) => <tr><th scope="row">{ar}</th><td>{var_}</td><td>{vad}</td></tr>)}</tbody>
 						</table>
-						<p class="kalla">Källor: <a href="https://svenskwushu.se/2017/03/27/resultatlista-sanda-sm-2017/" target="_blank" rel="noopener">Svenska Kung fu &amp; Wushuförbundet</a>, Svenska Budo &amp; Kampsportsförbundet (<a href="https://www.budokampsport.se/2014/02/24/sm-vinnarna-i-sanshou-2014/" target="_blank" rel="noopener">2014</a>, <a href="https://www.budokampsport.se/2024/03/04/sm-guldmedaljorerna-i-wushu/" target="_blank" rel="noopener">2024</a>), <a href="https://www.fightermag.se/2005/05/25/rm-i-wushu/" target="_blank" rel="noopener">Fighter Magazine</a>, VLT (<a href={KALLARE} target="_blank" rel="noopener">2023</a>, <a href={EM} target="_blank" rel="noopener">2024</a>) och <a href="/historik-media">tidningsurklipp</a>.</p>
+						<p class="kalla">Källor: <a href="https://svenskwushu.se/2017/03/27/resultatlista-sanda-sm-2017/" target="_blank" rel="noopener">Svenska Kung fu &amp; Wushuförbundet</a>, Svenska Budo &amp; Kampsportsförbundet ({[2002, 2004, 2006, 2007, 2008, 2009].map((y) => <><a href={SBK + y + ".pdf"} target="_blank" rel="noopener">{y}</a>, </>)}<a href="https://www.budokampsport.se/2014/02/24/sm-vinnarna-i-sanshou-2014/" target="_blank" rel="noopener">2014</a>, <a href="https://www.budokampsport.se/2024/03/04/sm-guldmedaljorerna-i-wushu/" target="_blank" rel="noopener">2024</a>), <a href="https://www.fightermag.se/2005/05/25/rm-i-wushu/" target="_blank" rel="noopener">Fighter Magazine</a>, VLT (<a href={KALLARE} target="_blank" rel="noopener">2023</a>, <a href={EM} target="_blank" rel="noopener">2024</a>) och <a href="/historik-media">tidningsurklipp</a>.</p>
 					</div>
 					<figure>
 						<Bild src="/aktuellt-tavling-images 2/20240508_205234.jpg" alt="Paolo Pasquariello och Darin Twana med bronsmedaljer och diplom från EM 2024" class="bild em" width="640" height="800" loading="lazy" decoding="async" sizes="(max-width: 768px) 90vw, 400px" />
@@ -527,6 +823,23 @@ const data = {
 				<div class="container">
 					<h2>Vanliga frågor om Wushu Sanda</h2>
 					{fragor.map(([f, s]) => <details><summary>{f}</summary><p>{s}</p></details>)}
+				</div>
+			</section>
+
+			<section class="del gra" id="bilder">
+				<div class="container">
+					<h2>Bildarkivet</h2>
+					<p class="ingress">161 bilder från klubbens historia. Känner du igen någon? Ring oss och säg bildens nummer.</p>
+					{[arkivGamla, arkivNya].flat().map((g, i) => (
+						<details class="arkiv" open={i === 0}>
+							<summary>{g.rubrik} <span>{g.bilder.length} {g.bilder.length === 1 ? 'bild' : 'bilder'}</span></summary>
+							<p>{g.text}</p>
+							<div class="rutor">
+								{g.bilder.map(([src, alt, b, h]) => <figure><Bild src={src as string} alt={alt as string} width={b} height={h} loading="lazy" decoding="async" sizes="(max-width: 768px) 45vw, 260px" /><figcaption>{(alt as string).split(' ').pop()}</figcaption></figure>)}
+							</div>
+						</details>
+					))}
+					<p class="efter">Ännu fler bilder finns på <a href="/historik-media" class="lank">Historik och media</a> och <a href="/aktuellt-tavling" class="lank">Aktuellt och tävling</a>.</p>
 				</div>
 			</section>
 
