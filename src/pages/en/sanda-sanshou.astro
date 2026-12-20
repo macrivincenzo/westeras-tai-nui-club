@@ -16,11 +16,11 @@ const points = [
 ];
 
 const compare = [
-	['Punches and kicks', 'Yes', 'Yes', 'Yes'],
-	['Throwing the opponent', 'Yes, worth 2 points', 'No', 'Partly, from the clinch'],
-	['Knees', 'No', 'Depends on the rules', 'Yes'],
-	['Elbows', 'No', 'No', 'Yes'],
-	['Holding', '2 seconds at most', 'Briefly or not at all', 'Yes, a key part'],
+	['Punches and kicks', 'Yes', 'Yes'],
+	['Throwing the opponent', 'Yes, worth 2 points', 'Partly, from the clinch'],
+	['Knees', 'No', 'Yes'],
+	['Elbows', 'No', 'Yes'],
+	['Holding', '2 seconds at most', 'Yes, a key part'],
 ];
 
 const PORTRATT = 'https://www.vlt.se/sport/blodiga-hander-oppnade-lucianos-ogon-hanford/';
@@ -89,7 +89,6 @@ const medals = [
 	['2006', 'Riksmästerskap, Västerås', 'Gold for Alex Robsahm and silver for Stefan Sundel'],
 	['2007', 'Riksmästerskap, Västerås', '4 gold and 2 bronze'],
 	['2008', 'Riksmästerskap, Västerås', '2 gold, 2 silver and 1 bronze'],
-	['2009', 'Kickboxing World Championships, Italy', 'Silver for Caroline Ek'],
 	['2009', 'Riksmästerskap, Västerås', '5 gold'],
 	['2014', SC + ', Västerås', 'Gold for Jim Åberg'],
 	['2017', SC + ', Västerås', '6 gold, 5 silver and 1 bronze. Elham Shamal won the men’s 70 kg full-contact class.'],
@@ -117,9 +116,8 @@ const glossary = [
 
 const questions = [
 	['What is the difference between Sanda and Sanshou?', 'They are the same sport. Sanshou is the older name. Today it is called Wushu Sanda, both in Sweden and internationally.'],
-	['Is Sanda the same as Chinese kickboxing?', 'Yes, Chinese kickboxing is a common English name for Sanda. The big difference from ordinary kickboxing is that throws, sweeps and caught kicks are allowed and score points.'],
 	['What is the difference between Sanda and Muay Thai?', 'Both use punches and kicks. Muay Thai also allows knees, elbows and a long clinch. In Sanda, knees and elbows are banned and you may hold for 2 seconds at most, but a throw that leaves you standing is worth 2 points.'],
-	['Is Wushu Sanda the same as kung fu?', 'Sanda is the part of Chinese martial arts where two people meet in a bout. Traditional kung fu also includes forms, stances and weapons. At our club you can train both.'],
+	['Is Wushu Sanda the same as kung fu?', 'Yes, Sanda is kung fu. It is the full-contact side, where two people meet in a bout. Traditional kung fu also includes forms, stances and weapons. At our club you can train both.'],
 	['What protective gear is used in competition?', 'Boxing gloves, head guard, chest protector, mouthguard and groin guard. Shin guards are added in light contact.'],
 	['How old do you have to be to compete?', 'The Swedish rules from 2018 cover ages 16 to 40. Younger athletes compete under separate rules, without techniques to the head.'],
 	['Who is Luciano Macri?', 'Luciano Macri is sifu and head coach at Westeras Tai-Nui Club in Västerås, Sweden, head of the Swedish national Sanda team and Vice President of the Sweden Kungfu & Wushu Federation. He has been involved in martial arts for over 50 years.'],
@@ -186,10 +184,10 @@ const data = {
 			image: 'https://www.kungfu.nu/bilder/traditionelllucianotainui-fa1299b3-1077.webp',
 			worksFor: { '@id': 'https://www.kungfu.nu/#klubben' },
 			memberOf: { '@type': 'SportsOrganization', name: 'Sweden Kungfu & Wushu Federation', url: FORBUND },
-			knowsAbout: ['Wushu Sanda', 'Sanshou', 'Kung fu', 'Kickboxing'],
+			knowsAbout: ['Wushu Sanda', 'Sanshou', 'Kung fu'],
 			subjectOf: press.map(([headline, u]) => ({ '@type': 'NewsArticle', headline, url: u, inLanguage: 'sv', publisher: { '@type': 'Organization', name: 'VLT' } })),
 		},
-		{ '@type': 'WebPage', '@id': url, url, name: 'What Is Sanda (Sanshou)? Chinese Kickboxing Explained', inLanguage: 'en', about: { '@type': 'Thing', name: 'Sanda', alternateName: ['Sanshou', 'Wushu Sanda', 'Chinese kickboxing'], sameAs: 'https://en.wikipedia.org/wiki/Sanda_(sport)' }, publisher: { '@id': 'https://www.kungfu.nu/#klubben' } },
+		{ '@type': 'WebPage', '@id': url, url, name: 'What Is Sanda (Sanshou)? Full-Contact Kung Fu Explained', inLanguage: 'en', about: { '@type': 'Thing', name: 'Sanda', alternateName: ['Sanshou', 'Wushu Sanda', 'Sanda kung fu'], sameAs: 'https://en.wikipedia.org/wiki/Sanda_(sport)' }, publisher: { '@id': 'https://www.kungfu.nu/#klubben' } },
 		{ '@type': 'FAQPage', inLanguage: 'en', mainEntity: questions.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) },
 		{ '@type': 'BreadcrumbList', itemListElement: [
 			{ '@type': 'ListItem', position: 1, name: 'Westeras Tai-Nui Club', item: 'https://www.kungfu.nu/' },
@@ -204,14 +202,14 @@ const data = {
 		<link rel="icon" type="image/png" sizes="192x192" href="/bilder/favicon-192.png" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta name="generator" content={Astro.generator} />
-		<title>What Is Sanda (Sanshou)? Chinese Kickboxing Explained</title>
+		<title>What Is Sanda (Sanshou)? Full-Contact Kung Fu Explained</title>
 		<meta name="description" content="Wushu Sanda explained: rules, scoring, techniques, history and how it differs from Muay Thai. From Luciano Macri, head of Sweden’s national Sanda team." />
 		<link rel="canonical" href="https://www.kungfu.nu/en/sanda-sanshou" />
 		<link rel="alternate" hreflang="sv" href="https://www.kungfu.nu/wushu-sanda" />
 		<link rel="alternate" hreflang="en" href="https://www.kungfu.nu/en/sanda-sanshou" />
 		<link rel="alternate" hreflang="x-default" href="https://www.kungfu.nu/en/sanda-sanshou" />
 		<meta property="og:type" content="website" />
-		<meta property="og:title" content="What is Sanda? Chinese kickboxing explained" />
+		<meta property="og:title" content="What is Sanda? Full-contact kung fu explained" />
 		<meta property="og:description" content="Rules, scoring, techniques and history, with Luciano Macri and Westeras Tai-Nui Club in Sweden." />
 		<meta property="og:url" content="https://www.kungfu.nu/en/sanda-sanshou" />
 		<meta property="og:image" content="https://www.kungfu.nu/bilder/sandafrontpage-4305022e-1200.webp" />
@@ -381,8 +379,8 @@ const data = {
 			<section class="hero">
 				<div class="container">
 					<div>
-						<h1>Sanda (Sanshou): Chinese kickboxing explained</h1>
-						<p>Wushu Sanda is full-contact fighting with punches, kicks and throws. Here is how it works, from the club in Sweden led by Luciano Macri, head of the national Sanda team with over 50 years in martial arts.</p>
+						<h1>Sanda (Sanshou): full-contact kung fu</h1>
+						<p>Wushu Sanda is the fighting side of kung fu, with punches, kicks and throws. Here is how it works, from the club in Sweden led by Luciano Macri, head of the national Sanda team with over 50 years in martial arts.</p>
 						<div class="knappar">
 							<a href="#rules" class="btn btn-primary">See the rules</a>
 							<a href="#luciano" class="btn btn-secondary">Meet Luciano</a>
@@ -412,7 +410,7 @@ const data = {
 				<div class="container tva">
 					<div>
 						<h2>What is Sanda?</h2>
-						<p><strong>Sanda is a Chinese combat sport where two people fight with punches, kicks and throws.</strong> It is also called Sanshou, which is the older name, or Chinese kickboxing. The full name is Wushu Sanda.</p>
+						<p><strong>Sanda is full-contact kung fu, a Chinese martial art where two people fight with punches, kicks and throws.</strong> The full name is Wushu Sanda. It is also called Sanshou, which is the older name.</p>
 						<p>What sets Sanda apart is the throws. You can catch a kick and take your opponent down, and it scores as many points as a kick to the head. The fight stops when someone falls, so there is no fighting on the ground.</p>
 						<p>The sport grew out of the Chinese military in the 20th century. At major events, the fighters meet on a raised platform without ropes, called a lei tai.</p>
 					</div>
@@ -466,14 +464,14 @@ const data = {
 
 			<section class="del gra" id="compare">
 				<div class="container">
-					<h2>Sanda vs Muay Thai and kickboxing</h2>
-					<div class="rulla" tabindex="0" role="region" aria-label="Comparison of Sanda, kickboxing and Muay Thai">
+					<h2>Sanda vs Muay Thai</h2>
+					<div class="rulla" tabindex="0" role="region" aria-label="Comparison of Sanda and Muay Thai">
 						<table class="jamfor">
-							<thead><tr><th scope="col">In competition</th><th scope="col">Wushu Sanda</th><th scope="col">Kickboxing</th><th scope="col">Muay Thai</th></tr></thead>
+							<thead><tr><th scope="col">In competition</th><th scope="col">Wushu Sanda</th><th scope="col">Muay Thai</th></tr></thead>
 							<tbody>{compare.map(([a, ...r]) => <tr><th scope="row">{a}</th>{r.map((x) => <td>{x}</td>)}</tr>)}</tbody>
 						</table>
 					</div>
-					<p class="kalla">The rules of kickboxing and Muay Thai vary a little between organisations.</p>
+					<p class="kalla">The rules of Muay Thai vary a little between organisations.</p>
 				</div>
 			</section>
 
