@@ -1,6 +1,6 @@
 // Sitemap för sökmotorer. Nya sidor i src/pages/ kommer med automatiskt.
 export const GET = ({ site }) => {
-	const sidor = Object.keys(import.meta.glob('./*.astro'))
+	const sidor = Object.keys(import.meta.glob('./**/*.astro'))
 		.map((fil) => fil.slice(2, -'.astro'.length))
 		.map((namn) => (namn === 'index' ? '' : namn))
 		.sort();

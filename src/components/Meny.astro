@@ -4,12 +4,15 @@
  * Knapparna styrs av skriptet längst ner på varje sida.
  */
 import Bild from './Bild.astro';
+
+/** Engelska sidor får en egen kort meny med innehållet på sidan. */
+const { engelska = false } = Astro.props;
 ---
 
 <header class="header">
 	<div class="nav-container">
-		<a href="/" class="logo" aria-label="Westeras Tai-Nui Club startsida">
-			<Bild src="/logo.svg" alt="Westeras Tai-Nui Club logotyp - Västerås äldsta kampsportsklubb sedan 1976" width="80" height="80" decoding="async" fetchpriority="high" loading="eager" />
+		<a href="/" class="logo" aria-label={engelska ? 'Westeras Tai-Nui Club, home page (in Swedish)' : 'Westeras Tai-Nui Club startsida'}>
+			<Bild src="/logo.svg" alt={engelska ? 'Westeras Tai-Nui Club logo' : 'Westeras Tai-Nui Club logotyp - Västerås äldsta kampsportsklubb sedan 1976'} width="80" height="80" decoding="async" fetchpriority="high" loading="eager" />
 			<span class="logo-text">WESTERAS TAI-NUI CLUB</span>
 		</a>
 		<button class="mobile-menu-toggle" aria-label="Toggle menu">
@@ -17,7 +20,18 @@ import Bild from './Bild.astro';
 			<span></span>
 			<span></span>
 		</button>
-		<nav class="nav-menu" role="navigation" aria-label="Huvudnavigation">
+		<nav class="nav-menu" role="navigation" aria-label={engelska ? 'Main menu' : 'Huvudnavigation'}>
+			{engelska ? (
+			<ul class="nav-links">
+				<li><a href="#what-is-sanda">What is Sanda?</a></li>
+				<li><a href="#rules">Rules</a></li>
+				<li><a href="#luciano">Luciano Macri</a></li>
+				<li><a href="#history">History</a></li>
+				<li><a href="#photos">Photos</a></li>
+				<li><a href="#contact">Contact</a></li>
+				<li><a href="/wushu-sanda" hreflang="sv" lang="sv">Svenska</a></li>
+			</ul>
+			) : (
 			<ul class="nav-links">
 				<li class="dropdown">
 					<a href="#" class="dropdown-toggle">Träning <span class="arrow">▼</span></a>
@@ -40,6 +54,7 @@ import Bild from './Bild.astro';
 				<li><a href="/forbunds-medlem">Förbunds Medlem</a></li>
 				<li><a href="/samarbete-med">Samarbete med</a></li>
 			</ul>
+			)}
 		</nav>
 	</div>
 </header>

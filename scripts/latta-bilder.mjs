@@ -29,7 +29,8 @@ const slug = (s) =>
 
 // Hitta bilderna som används i koden
 const kod = ['src/pages', 'src/components']
-	.flatMap((d) => readdirSync(d).filter((f) => f.endsWith('.astro')).map((f) => readFileSync(`${d}/${f}`, 'utf8')))
+	.flatMap((d) => readdirSync(d, { recursive: true }).filter((f) => f.endsWith('.astro')).map((f) => readFileSync(`${d}/${f}`, 'utf8')))
+	.concat(readFileSync('src/data/sanda-arkiv.ts', 'utf8'))
 	.join('\n');
 const bilder = [...new Set([...kod.matchAll(/["'](\/[^"'\n]+\.(?:jpe?g|png))["']/gi)].map((m) => m[1]))].filter((b) => !b.startsWith('/bilder/') && existsSync(PUBLIC + b));
 

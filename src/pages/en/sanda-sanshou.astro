@@ -1,0 +1,773 @@
+---
+// Engelsk version av /wushu-sanda. Ändras fakta där, ändra även här.
+import Bild from '../../components/Bild.astro';
+import Meny from '../../components/Meny.astro';
+import { arkivGamla, arkivNamn, arkivNya } from '../../data/sanda-arkiv';
+
+// Checked 2026-12-20 against the Swedish federation's rules (2018) and the IWUF rules (2017).
+const REGLER = 'https://svenskwushu.se/wp-content/uploads/2018/10/Wushu_Sandaregler_NYA_180620.pdf';
+
+const points = [
+	['Your opponent falls and you stay standing', '2'],
+	['Your opponent falls off the platform', '2'],
+	['Kick to the body or head', '2'],
+	['Punch to the body or head', '1'],
+	['Kick to the thigh', '1'],
+];
+
+const compare = [
+	['Punches and kicks', 'Yes', 'Yes', 'Yes'],
+	['Throwing the opponent', 'Yes, worth 2 points', 'No', 'Partly, from the clinch'],
+	['Knees', 'No', 'Depends on the rules', 'Yes'],
+	['Elbows', 'No', 'No', 'Yes'],
+	['Holding', '2 seconds at most', 'Briefly or not at all', 'Yes, a key part'],
+];
+
+const PORTRATT = 'https://www.vlt.se/sport/blodiga-hander-oppnade-lucianos-ogon-hanford/';
+const KALLARE = 'https://www.vlt.se/sport/okanda-mastarna-i-en-kallare-pa-pettersberg/';
+const EM = 'https://www.vlt.se/sport/em-medaljer-till-vasteras-inte-ett-latt-kliv/';
+const press = [
+	['Blodiga händer öppnade Lucianos ögon: ”Hänförd”', PORTRATT, 'Profile of Luciano, July 2023'],
+	['Okända mästarna i en källare på Pettersberg', KALLARE, 'Feature on the club, March 2023'],
+	['EM-medaljer till Västerås: ”Inte ett lätt kliv”', EM, 'Two European bronze medals for the club, May 2024'],
+	['Luciano lärde sig baka pizza på Etna', 'https://www.vlt.se/familj/luciano-larde-sig-baka-pizza-pa-etna/', 'Profile of Luciano, December 2014'],
+];
+
+const FORBUND = 'https://svenskwushu.se/';
+const SBK = 'https://www.budokampsport.se/wp-content/uploads/2020/12/SBoK-verksamhet';
+const roles = [
+	['Vice President, Sweden Kungfu & Wushu Federation', 'Today, and in earlier periods including 2009–2011, 2014–2016, 2020 and 2022', FORBUND + 'styrelsen/'],
+	['Head of the Swedish national Sanda team', '2026, and also in 2018', FORBUND + 'tavling/landslag/landslagsorganisation/'],
+	['Sanda coach for Sweden at the European Championships in Lyon', '2026', FORBUND + '2026/04/29/svenska-landslaget-till-em-i-lyon/'],
+	['Assistant national coach at the World Championships in Kuala Lumpur and the European Championships in Bucharest', '2013 and 2014', FORBUND + 'tidigare-landslag/'],
+	['International judge training', 'International Wushu Federation (IWUF)', FORBUND + '2016/03/14/verksamhetsaret-2015/'],
+	['Helped to update the Swedish Sanda rules', '2015', FORBUND + '2016/03/14/verksamhetsaret-2015/'],
+];
+
+const federationYears = [
+	['1994–1998', 'Chairman of Swedish kung fu and wushu.', SBK + '1995-96.pdf', 'Annual report 1995–96'],
+	['2001–2002', 'Treasurer on the wushu board.', SBK + '2001.pdf', 'Annual report 2001'],
+	['2003–2008', 'Board member, and vice chairman from 2004 to 2006. He also represented wushu on the board of the national Budo and Martial Arts Federation.', SBK + '2004.pdf', 'Annual report 2004'],
+	['2009–2011', 'Vice chairman as wushu became a federation of its own.', SBK + '2009.pdf', 'Annual report 2009'],
+	['2013–2016', 'Board member, then vice chairman again. In 2016 he was responsible for supporting clubs that host competitions.', FORBUND + '2017/03/23/verksamhetsberattelse-2016/', 'Annual report 2016'],
+	['2020 to today', 'Vice President.', FORBUND + 'styrelsen/', 'The federation’s board'],
+];
+
+const world = [
+	['1982', 'Athens', 'Luciano trains under George Zackarias, one of the first students of the founder of Tai-Nui.'],
+	['1991', 'Italy', 'He writes to the kung fu instructor Roberto Bonomelli and invites him to a two-week training camp in Västerås. By then Luciano also has contacts in Russia, Poland and Pakistan, and the idea of an international network for martial artists takes shape.'],
+	['2015', 'Tehran and Jakarta', 'With the Swedish competitors at the Pars Cup in Iran and the World Championships in Indonesia.'],
+	['2016', 'Moscow', 'As vice chairman, he represents Sweden at the annual meeting of the European federation.'],
+	['2017', 'Kazan', 'Present at the 14th congress of the International Wushu Federation.'],
+	['2023', 'Switzerland', 'He tells the newspaper VLT that he will travel to Switzerland to help form a new European federation. That same summer, the Wushu Kungfu Federation of Europe is founded in Zurich. It has 39 members today.'],
+	['2026', 'Lyon', 'Coach of the Swedish Sanda team at the European Championships.'],
+];
+
+const start = [
+	['1966', 'From Italy to Pettersberg', 'Luciano moves from Mammola in southern Italy to Västerås, shortly before his twelfth birthday. This is where he takes up boxing.'],
+	['1976', 'Tai-Nui comes to Västerås', 'Georges Bachiri brings the kung fu style Tai-Nui from Lebanon and founds the club. Luciano is there from the beginning.'],
+	['1982', 'To Athens to learn more', 'Luciano and his clubmate Rolf Gårdnäs travel to Athens and train under master George Zackarias. The same year, the club moves into its basement on Jakobsgatan. We still train there today.'],
+];
+
+const worlds = [
+	['/aktuellt-tavling-images 2/20151112_083800.jpg', 'Jakarta 2015', 'Welcome sign at the 2015 World Wushu Championships in Jakarta'],
+	['/aktuellt-tavling-images 2/20171002_073806.jpg', 'Kazan 2017', 'Two team leaders by the competition area at the 2017 World Wushu Championships in Kazan, one in a Swedish team jacket'],
+	['/aktuellt-tavling-images 2/20191019_112602.jpg', 'Shanghai 2019', 'Four team leaders at the reception of the 2019 World Wushu Championships in Shanghai'],
+	['/aktuellt-tavling-images 2/20231116_090340.jpg', 'Fort Worth 2023', 'Swedish competitors and team leaders outside the arena at the 2023 World Wushu Championships in Fort Worth'],
+];
+
+const SC = 'Swedish Championships';
+const medals = [
+	['1998', 'Riksmästerskap', 'Gold for Shorash Falahzadeh, who was also named best fighter of the event. It was the club’s first major title.'],
+	['1999', 'Riksmästerskap, Västerås', '3 gold and 1 silver'],
+	['2000', 'Riksmästerskap, Malmö', '4 gold and 1 silver'],
+	['2000', SC + ', Stockholm', 'Gold for Shorash Falahzadeh'],
+	['2002', SC + ', Växjö', 'Gold for Mikael Odehag'],
+	['2003', SC + ', Västerås', 'Gold for Besim Sejdiu'],
+	['2004', SC, 'Gold for Besim Sejdiu, for the second year running'],
+	['2005', 'Riksmästerskap, Västerås', '5 gold and 1 silver'],
+	['2006', 'Riksmästerskap, Västerås', 'Gold for Alex Robsahm and silver for Stefan Sundel'],
+	['2007', 'Riksmästerskap, Västerås', '4 gold and 2 bronze'],
+	['2008', 'Riksmästerskap, Västerås', '2 gold, 2 silver and 1 bronze'],
+	['2009', 'Kickboxing World Championships, Italy', 'Silver for Caroline Ek'],
+	['2009', 'Riksmästerskap, Västerås', '5 gold'],
+	['2014', SC + ', Västerås', 'Gold for Jim Åberg'],
+	['2017', SC + ', Västerås', '6 gold, 5 silver and 1 bronze. Elham Shamal won the men’s 70 kg full-contact class.'],
+	['2022', 'European Championships, Greece', 'Gold for Younes Oukhti'],
+	['2023', SC, 'Gold for Taha Alnuami, Paolo Pasquariello and Derman Irmak'],
+	['2024', SC + ', Stockholm', 'Gold for Adriatik Gashi'],
+	['2024', 'European Championships, Stockholm', 'Bronze for Paolo Pasquariello and Darin Twana'],
+];
+
+const techniques = [
+	['Punches', 'Straight punches, hooks and uppercuts, as in boxing.'],
+	['Kicks', 'To the thighs, body and head. The side kick is often used to keep the opponent at a distance.'],
+	['Catching the kick', 'You grab your opponent’s leg and take them down while they are off balance.'],
+	['Sweeps and throws', 'You sweep the legs or throw from close range. It has to be quick, because the referee breaks any hold after 2 seconds.'],
+];
+
+const glossary = [
+	['Sanda (散打)', 'Today’s name for the sport.'],
+	['Sanshou (散手)', 'The older name for the same sport.'],
+	['Wushu (武术)', 'The collective name for Chinese martial arts.'],
+	['Taolu', 'The side of wushu where you perform set forms, without an opponent.'],
+	['Lei tai', 'The raised platform. It measures 8 × 8 metres, stands 80 cm high and has no ropes.'],
+	['Sifu', 'Teacher and master.'],
+];
+
+const questions = [
+	['What is the difference between Sanda and Sanshou?', 'They are the same sport. Sanshou is the older name. Today it is called Wushu Sanda, both in Sweden and internationally.'],
+	['Is Sanda the same as Chinese kickboxing?', 'Yes, Chinese kickboxing is a common English name for Sanda. The big difference from ordinary kickboxing is that throws, sweeps and caught kicks are allowed and score points.'],
+	['What is the difference between Sanda and Muay Thai?', 'Both use punches and kicks. Muay Thai also allows knees, elbows and a long clinch. In Sanda, knees and elbows are banned and you may hold for 2 seconds at most, but a throw that leaves you standing is worth 2 points.'],
+	['Is Wushu Sanda the same as kung fu?', 'Sanda is the part of Chinese martial arts where two people meet in a bout. Traditional kung fu also includes forms, stances and weapons. At our club you can train both.'],
+	['What protective gear is used in competition?', 'Boxing gloves, head guard, chest protector, mouthguard and groin guard. Shin guards are added in light contact.'],
+	['How old do you have to be to compete?', 'The Swedish rules from 2018 cover ages 16 to 40. Younger athletes compete under separate rules, without techniques to the head.'],
+	['Who is Luciano Macri?', 'Luciano Macri is sifu and head coach at Westeras Tai-Nui Club in Västerås, Sweden, head of the Swedish national Sanda team and Vice President of the Sweden Kungfu & Wushu Federation. He has been involved in martial arts for over 50 years.'],
+	['Who founded Westeras Tai-Nui Club?', 'Georges Bachiri from Lebanon founded the club in 1976 and brought the kung fu style Tai-Nui to Sweden. Luciano Macri was his student and is now the club’s head coach.'],
+	['What is Tai-Nui?', 'Tai-Nui is a kung fu style created in the 1970s by Jean El Khoury from Lebanon. About 90 per cent of its techniques are kung fu. The rest come from aikido, judo, karate and other arts.'],
+	['Are there Sanda competitions in Sweden?', 'Yes. The Sweden Kungfu & Wushu Federation organises the Swedish Championships. Our club hosted them in 2003, 2005, 2008, 2015 and 2017.'],
+	['Can beginners try Sanda at the club?', 'Yes. Beginners are welcome and the first session is free. All you need is workout clothes and a water bottle. Competing is entirely up to you.'],
+];
+
+// Samma ordning som arkivGamla och arkivNya.
+const archiveText = [
+	['Athens', 'The kung fu school with the Greek posters, where Luciano trained in 1982.'],
+	['The club’s early days', 'Training indoors and outdoors. From the club’s album.'],
+	['In the basement on Jakobsgatan', 'Kicks, heavy bags and team photos. From the club’s album.'],
+	['Demonstrations and gradings', 'Students performing in front of the club’s banner. From the club’s album.'],
+	['Swedish Open Kung Fu Championships 2005', 'The club’s competitors in February 2005.'],
+	['European Championships, Bucharest 2014', 'Luciano was assistant national coach.'],
+	['Training with the International Wushu Federation 2014', 'Judges and coaches from many countries on an IWUF course in June 2014.'],
+	['Pars Cup, Tehran 2015', 'Swedish competitors at the international cup in Iran.'],
+	['World Championships, Jakarta 2015', 'The World Wushu Championships in Indonesia.'],
+	['World Championships and congress, Kazan 2017', 'The 14th IWUF congress was held alongside the World Championships.'],
+	['World Championships, Shanghai 2019', 'The World Wushu Championships in China.'],
+	['World Championships, Fort Worth 2023', 'The World Wushu Championships in the USA.'],
+	['European Championships, Stockholm 2024', 'Two bronze medals for the club.'],
+	['Nordic Open and competitions abroad', '2017–2024.'],
+	['Swedish Wushu Championships', '2014–2025.'],
+	['The club today', 'Training, camps and competitions, 2017–2025.'],
+];
+const names = Object.fromEntries(Object.entries(arkivNamn).map(([nr, namn]) => [nr, namn.replace('i svart t-shirt', 'in the black T-shirt')]));
+const groups = [arkivGamla, arkivNya].flat();
+if (groups.length !== archiveText.length) throw new Error('archiveText måste ha lika många grupper som bildarkivet');
+const archive = groups.map((g, i) => ({
+	title: archiveText[i][0],
+	text: archiveText[i][1],
+	photos: g.bilder.map(([src, alt, b, h]) => {
+		const nr = (alt as string).split(' ').pop()!;
+		return { src: src as string, b, h, caption: names[nr] ? `${nr}. ${names[nr]}` : nr, alt: `${names[nr] ? names[nr] + '. ' : ''}${archiveText[i][0]}, photo ${nr}` };
+	}),
+}));
+
+const url = 'https://www.kungfu.nu/en/sanda-sanshou';
+const lucianoId = 'https://www.kungfu.nu/wushu-sanda#luciano-macri';
+const data = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		{
+			'@type': ['SportsActivityLocation', 'Organization'],
+			'@id': 'https://www.kungfu.nu/#klubben',
+			name: 'Westeras Tai-Nui Club',
+			url: 'https://www.kungfu.nu/',
+			telephone: '+46705653588',
+			email: 'luciano@kungfu.nu',
+			foundingDate: '1976',
+			founder: { '@type': 'Person', name: 'Georges Bachiri' },
+			employee: { '@id': lucianoId },
+			address: { '@type': 'PostalAddress', streetAddress: 'Jakobsgatan 97', postalCode: '724 64', addressLocality: 'Västerås', addressRegion: 'Västmanland', addressCountry: 'SE' },
+			sport: ['Wushu Sanda', 'MMA', 'Submission Wrestling', 'Kung Fu'],
+		},
+		{
+			'@type': 'Person',
+			'@id': lucianoId,
+			name: 'Luciano Macri',
+			jobTitle: ['Sifu and head coach', 'Head of the Swedish national Sanda team', 'Vice President of the Sweden Kungfu & Wushu Federation'],
+			image: 'https://www.kungfu.nu/bilder/traditionelllucianotainui-fa1299b3-1077.webp',
+			worksFor: { '@id': 'https://www.kungfu.nu/#klubben' },
+			memberOf: { '@type': 'SportsOrganization', name: 'Sweden Kungfu & Wushu Federation', url: FORBUND },
+			knowsAbout: ['Wushu Sanda', 'Sanshou', 'Kung fu', 'Kickboxing'],
+			subjectOf: press.map(([headline, u]) => ({ '@type': 'NewsArticle', headline, url: u, inLanguage: 'sv', publisher: { '@type': 'Organization', name: 'VLT' } })),
+		},
+		{ '@type': 'WebPage', '@id': url, url, name: 'What Is Sanda (Sanshou)? Chinese Kickboxing Explained', inLanguage: 'en', about: { '@type': 'Thing', name: 'Sanda', alternateName: ['Sanshou', 'Wushu Sanda', 'Chinese kickboxing'], sameAs: 'https://en.wikipedia.org/wiki/Sanda_(sport)' }, publisher: { '@id': 'https://www.kungfu.nu/#klubben' } },
+		{ '@type': 'FAQPage', inLanguage: 'en', mainEntity: questions.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) },
+		{ '@type': 'BreadcrumbList', itemListElement: [
+			{ '@type': 'ListItem', position: 1, name: 'Westeras Tai-Nui Club', item: 'https://www.kungfu.nu/' },
+			{ '@type': 'ListItem', position: 2, name: 'Sanda (Sanshou)', item: url },
+		] },
+	],
+};
+---
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/png" sizes="192x192" href="/bilder/favicon-192.png" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="generator" content={Astro.generator} />
+		<title>What Is Sanda (Sanshou)? Chinese Kickboxing Explained</title>
+		<meta name="description" content="Wushu Sanda explained: rules, scoring, techniques, history and how it differs from Muay Thai. From Luciano Macri, head of Sweden’s national Sanda team." />
+		<link rel="canonical" href="https://www.kungfu.nu/en/sanda-sanshou" />
+		<link rel="alternate" hreflang="sv" href="https://www.kungfu.nu/wushu-sanda" />
+		<link rel="alternate" hreflang="en" href="https://www.kungfu.nu/en/sanda-sanshou" />
+		<link rel="alternate" hreflang="x-default" href="https://www.kungfu.nu/en/sanda-sanshou" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content="What is Sanda? Chinese kickboxing explained" />
+		<meta property="og:description" content="Rules, scoring, techniques and history, with Luciano Macri and Westeras Tai-Nui Club in Sweden." />
+		<meta property="og:url" content="https://www.kungfu.nu/en/sanda-sanshou" />
+		<meta property="og:image" content="https://www.kungfu.nu/bilder/sandafrontpage-4305022e-1200.webp" />
+		<meta property="og:locale" content="en_GB" />
+		<meta property="og:locale:alternate" content="sv_SE" />
+		<meta property="og:site_name" content="Westeras Tai-Nui Club" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<style>
+			* { margin: 0; padding: 0; box-sizing: border-box; }
+			body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background-color: #fff; }
+			.container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+			h1, h2, h3 { color: #1a1a1a; line-height: 1.15; text-wrap: balance; }
+			h2 { font-size: clamp(1.75rem, 3.2vw, 2.4rem); font-weight: 800; }
+			.matta { height: 12px; background: linear-gradient(#1d3fa8 0 4px, #dc2626 4px 8px, #f2c500 8px 12px); }
+			.btn { padding: 14px 28px; border-radius: 5px; font-size: 1.05rem; font-weight: 600; text-decoration: none; display: inline-block; text-align: center; border: 2px solid transparent; transition: background 0.2s ease, color 0.2s ease; }
+			.btn-primary { background: #dc2626; color: white; }
+			.btn-primary:hover { background: #b91c1c; }
+			.btn-secondary { border-color: white; color: white; }
+			.btn-secondary:hover { background: white; color: black; }
+			.knappar { display: flex; gap: 1rem; flex-wrap: wrap; }
+			a:focus-visible, summary:focus-visible { outline: 3px solid #f2c500; outline-offset: 3px; }
+			.del { padding: 80px 0; }
+			.efter { margin-top: 1.75rem; color: #444; }
+			.fragor { padding-top: 0; }
+			.fragor h2 { margin-bottom: 1.25rem; }
+			.fragor details { border-top: 1px solid #ddd; max-width: 800px; }
+			.fragor details:last-child { border-bottom: 1px solid #ddd; }
+			.fragor summary { padding: 1.1rem 0; font-size: 1.1rem; font-weight: 600; cursor: pointer; color: #1a1a1a; }
+			.fragor details p { padding-bottom: 1.2rem; color: #444; max-width: 62ch; }
+			.prova { background: #1a1a1a; color: white; padding: 72px 0; }
+			.prova h2 { color: white; }
+			.prova p { font-size: 1.15rem; margin: 1rem 0 1.75rem; max-width: 52ch; }
+			.footer { background: #000; color: white; padding: 3rem 0; text-align: center; }
+			.footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 2rem; }
+			.footer h4 { margin-bottom: 1rem; color: #dc2626; }
+			.footer a { color: #e0e0e0; text-decoration: none; }
+			.footer a:hover { color: white; }
+
+			.hero { background: #111; color: white; padding: 64px 0; }
+			.hero .container { display: grid; grid-template-columns: 7fr 5fr; gap: 3.5rem; align-items: center; }
+			.hero h1 { color: white; font-size: clamp(2.3rem, 5vw, 3.8rem); font-weight: 800; }
+			.hero p { font-size: 1.2rem; max-width: 44ch; margin: 1.25rem 0 2rem; }
+			.hero-bild { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 12%; border-radius: 8px; display: block; }
+			figcaption { font-size: 0.95rem; margin-top: 0.7rem; color: #555; }
+			.hero figcaption, .luciano figcaption { color: #cfcfcf; }
+			.tva { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center; }
+			.tva p, .luciano p { font-size: 1.1rem; margin-top: 1rem; max-width: 58ch; }
+			.tva p { color: #444; }
+			.bild { width: 100%; height: auto; border-radius: 8px; display: block; }
+			.luciano { background: #1a1a1a; color: white; scroll-margin-top: 60px; }
+			.luciano h2, .luciano h3 { color: white; }
+			.luciano-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 3.5rem; align-items: start; }
+			blockquote { border-left: 4px solid #dc2626; padding-left: 1.4rem; margin: 2rem 0; }
+			.luciano blockquote p { font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 700; line-height: 1.3; margin: 0; }
+			blockquote footer { margin-top: 0.6rem; color: #cfcfcf; }
+			blockquote a { color: white; }
+			.historia { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.25rem 2.5rem; margin-top: 2rem; }
+			.historia li { border-top: 4px solid #dc2626; padding-top: 0.9rem; }
+			.historia strong { font-size: 1.7rem; color: #1a1a1a; line-height: 1.2; }
+			.historia p { color: #444; font-size: 1.05rem; margin-top: 0.35rem; }
+			.historia h3 { font-size: 1.2rem; margin-top: 0.3rem; }
+			.topp { align-items: start; }
+			section[id] { scroll-margin-top: 60px; }
+			.hitta { border-bottom: 1px solid #ddd; }
+			.hitta .container { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
+			.hitta a { color: #1a1a1a; font-weight: 600; text-decoration: none; padding: 0.9rem 0; }
+			.hitta a:hover { color: #b91c1c; text-decoration: underline; text-underline-offset: 4px; }
+			.luciano .mindre { font-size: 1.4rem; margin-top: 2rem; }
+			.uppdrag { list-style: none; margin-top: 0.75rem; }
+			.uppdrag li { border-top: 1px solid #444; padding: 0.75rem 0; }
+			.uppdrag a { color: white; font-weight: 600; text-underline-offset: 4px; }
+			.uppdrag a:hover { color: #f2c500; }
+			.uppdrag span { display: block; color: #cfcfcf; font-size: 0.98rem; }
+			.press ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3.5rem; }
+			.album { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+			.album.bred { grid-template-columns: 1fr 1fr; margin-top: 1.5rem; }
+			.album :global(img) { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 8px; display: block; }
+			.album.bred :global(img), .album.grundare :global(img) { aspect-ratio: 4 / 3; }
+			.ingress { font-size: 1.1rem; color: #444; margin-top: 0.9rem; max-width: 62ch; }
+			.vm { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem 1.5rem; margin-top: 2rem; }
+			.vm :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; display: block; }
+			.vm figcaption { font-size: 1.1rem; font-weight: 600; color: #1a1a1a; }
+			.par { display: grid; gap: 1.5rem; }
+			.par figure:last-child { max-width: 260px; }
+			.medalj-grid { display: grid; grid-template-columns: 8fr 4fr; gap: 3.5rem; align-items: start; }
+			.medaljer { margin-top: 1.5rem; }
+			.medaljer td:nth-child(2) { white-space: nowrap; }
+			.em { aspect-ratio: 4 / 5; object-fit: cover; object-position: 48% 50%; }
+			.tekniker { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 3.5rem; margin-top: 2rem; }
+			.tekniker div { border-top: 4px solid #dc2626; padding-top: 0.9rem; }
+			.tekniker h3 { font-size: 1.3rem; }
+			.tekniker p { color: #444; font-size: 1.08rem; margin-top: 0.35rem; max-width: 50ch; }
+			.ar { margin-top: 2rem; }
+			.ar div { display: grid; grid-template-columns: 9rem 1fr; gap: 1.5rem; border-top: 1px solid #d5d5d5; padding: 1rem 0; }
+			.ar dt { font-weight: 800; font-size: 1.15rem; color: #1a1a1a; }
+			.ar dd { color: #444; font-size: 1.08rem; max-width: 62ch; }
+			.ar dd strong { display: block; color: #1a1a1a; }
+			.varlden { display: grid; grid-template-columns: 7fr 5fr; gap: 3.5rem; align-items: start; }
+			.varlden .ar div { grid-template-columns: 4rem 1fr; }
+			.varlden .par { margin-top: 2rem; }
+			.varlden .par figure:last-child { max-width: none; }
+			.hog { aspect-ratio: 1; object-fit: cover; }
+			.arkiv { border-top: 1px solid #ccc; }
+			.arkiv summary { padding: 1.1rem 0; font-size: 1.15rem; font-weight: 600; cursor: pointer; color: #1a1a1a; }
+			.arkiv summary span { font-weight: 400; font-size: 1rem; color: #555; margin-left: 0.5rem; }
+			.arkiv > p { color: #444; margin-bottom: 1rem; }
+			.ingress + .arkiv { margin-top: 2rem; }
+			.rutor { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; padding-bottom: 1.75rem; }
+			.rutor :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: #e4e4e1; border-radius: 6px; display: block; }
+			.rutor figcaption { margin-top: 0.3rem; font-weight: 600; }
+			.ordlista dl { margin-top: 1.25rem; max-width: 800px; }
+			.ordlista dl div { display: grid; grid-template-columns: 12rem 1fr; gap: 1rem; border-top: 1px solid #ddd; padding: 0.8rem 0; }
+			.ordlista dt { font-weight: 600; color: #1a1a1a; }
+			.ordlista dd { color: #444; }
+			.press { margin-top: 2rem; }
+			.press h3 { font-size: 1.4rem; }
+			.press ul { list-style: none; margin-top: 0.75rem; }
+			.press li { border-top: 1px solid #444; padding: 0.9rem 0; }
+			.press a { color: white; font-weight: 600; font-size: 1.1rem; text-underline-offset: 4px; }
+			.press a:hover { color: #f2c500; }
+			.press span { display: block; color: #cfcfcf; font-size: 0.98rem; margin-top: 0.2rem; }
+			.gra { background: #f5f5f3; }
+			.regel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; margin-top: 2rem; align-items: start; }
+			.regel-grid h3 { font-size: 1.4rem; margin-bottom: 0.6rem; }
+			.regel-grid ul { padding-left: 1.2rem; }
+			.regel-grid li { margin: 0.5rem 0; font-size: 1.05rem; color: #444; }
+			.regel-grid ul + h3 { margin-top: 1.75rem; }
+			.rulla { overflow-x: auto; margin-top: 1.75rem; }
+			table { width: 100%; border-collapse: collapse; font-size: 1.05rem; }
+			th, td { text-align: left; padding: 0.8rem 1rem 0.8rem 0; border-bottom: 1px solid #ddd; vertical-align: top; }
+			thead th { font-size: 0.95rem; color: #555; border-bottom: 2px solid #1a1a1a; }
+			tbody th { font-weight: 600; color: #1a1a1a; }
+			.poang td { font-weight: 800; font-size: 1.25rem; color: #b91c1c; text-align: right; padding-right: 0; }
+			.poang thead th:last-child { text-align: right; padding-right: 0; }
+			.jamfor { min-width: 560px; }
+			.jamfor td:nth-child(2) { font-weight: 600; color: #b91c1c; }
+			.lank, .kalla a { color: #b91c1c; font-weight: 600; }
+			.kalla { margin-top: 1.5rem; color: #444; }
+			.tider { margin: 1.5rem 0; max-width: 420px; }
+			.tider div { display: flex; justify-content: space-between; border-top: 1px solid #ddd; padding: 0.7rem 0; font-size: 1.1rem; }
+			.tider dt { font-weight: 600; color: #1a1a1a; }
+			.tider dd { font-variant-numeric: tabular-nums; }
+			@media (max-width: 768px) {
+				.hero { padding: 40px 0; }
+				.hero .container, .tva, .luciano-grid, .regel-grid, .historia, .press ul, .vm, .medalj-grid, .tekniker, .album.bred, .album.grundare, .varlden { grid-template-columns: 1fr; gap: 2rem; }
+				.hero p { font-size: 1.1rem; margin: 0.9rem 0 1.5rem; }
+				.btn { width: 100%; }
+				.knappar { width: 100%; }
+				.del { padding: 56px 0; }
+				.fragor { padding-top: 0; }
+				.ar div { grid-template-columns: 1fr; gap: 0.2rem; }
+				.varlden { gap: 1.5rem; }
+				.varlden .ar div { grid-template-columns: 3.5rem 1fr; gap: 0.75rem; }
+				.rutor { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+				.press ul { gap: 0; }
+				.album:not(.bred):not(.grundare) { grid-template-columns: 1fr 1fr; }
+				.album.bred, .vm { gap: 1.5rem; }
+				.medaljer td:nth-child(2) { white-space: normal; }
+				.ordlista dl div { grid-template-columns: 1fr; gap: 0.1rem; }
+			}
+		</style>
+	</head>
+	<body>
+		<Meny engelska />
+
+		<main>
+			<section class="hero">
+				<div class="container">
+					<div>
+						<h1>Sanda (Sanshou): Chinese kickboxing explained</h1>
+						<p>Wushu Sanda is full-contact fighting with punches, kicks and throws. Here is how it works, from the club in Sweden led by Luciano Macri, head of the national Sanda team with over 50 years in martial arts.</p>
+						<div class="knappar">
+							<a href="#rules" class="btn btn-primary">See the rules</a>
+							<a href="#luciano" class="btn btn-secondary">Meet Luciano</a>
+						</div>
+					</div>
+					<figure>
+						<Bild src="/hero/TraditionellLucianotainui.JPG" alt="Luciano Macri in a kung fu stance in front of the club emblem with the words Anno 1976" class="hero-bild" width="1077" height="1346" loading="eager" fetchpriority="high" sizes="(max-width: 768px) 90vw, 440px" />
+						<figcaption>Luciano Macri, sifu and head coach. Photo: Hervé Photographer</figcaption>
+					</figure>
+				</div>
+			</section>
+			<div class="matta" aria-hidden="true"></div>
+			<nav class="hitta" aria-label="On this page">
+				<div class="container">
+					<a href="#what-is-sanda">What is Sanda?</a>
+					<a href="#rules">Rules and scoring</a>
+					<a href="#compare">Sanda vs Muay Thai</a>
+					<a href="#luciano">Luciano Macri</a>
+					<a href="#world">International work</a>
+					<a href="#history">History</a>
+					<a href="#medals">Medals</a>
+					<a href="#photos">Photo archive</a>
+				</div>
+			</nav>
+
+			<section class="del" id="what-is-sanda">
+				<div class="container tva">
+					<div>
+						<h2>What is Sanda?</h2>
+						<p><strong>Sanda is a Chinese combat sport where two people fight with punches, kicks and throws.</strong> It is also called Sanshou, which is the older name, or Chinese kickboxing. The full name is Wushu Sanda.</p>
+						<p>What sets Sanda apart is the throws. You can catch a kick and take your opponent down, and it scores as many points as a kick to the head. The fight stops when someone falls, so there is no fighting on the ground.</p>
+						<p>The sport grew out of the Chinese military in the 20th century. At major events, the fighters meet on a raised platform without ropes, called a lei tai.</p>
+					</div>
+					<figure>
+						<Bild src="/hero/Sandafrontpage.jpg" alt="Two fighters in red and blue protective gear practising a Sanda throw at the club in Västerås, Sweden" class="bild" width="1200" height="1200" loading="lazy" decoding="async" sizes="(max-width: 768px) 100vw, 530px" />
+						<figcaption>A Sanda throw at our club in Västerås. Photo: Hervé Photographer</figcaption>
+					</figure>
+				</div>
+			</section>
+
+			<section class="del gra" id="rules">
+				<div class="container">
+					<h2>Sanda rules and scoring</h2>
+					<div class="regel-grid">
+						<div>
+							<h3>How you score</h3>
+							<table class="poang">
+								<thead><tr><th scope="col">What happens</th><th scope="col">Points</th></tr></thead>
+								<tbody>{points.map(([a, b]) => <tr><th scope="row">{a}</th><td>{b}</td></tr>)}</tbody>
+							</table>
+						</div>
+						<div>
+							<h3>How a bout works</h3>
+							<ul>
+								<li>The best of three rounds wins.</li>
+								<li>Each round lasts 2 minutes, with 1 minute of rest in between.</li>
+								<li>If you fall off the platform twice in the same round, you lose the round.</li>
+								<li>Sweden has two classes: full contact and light contact.</li>
+							</ul>
+							<h3>What is not allowed</h3>
+							<ul>
+								<li>Elbows, knees and headbutts.</li>
+								<li>Joint locks.</li>
+								<li>Strikes to the back of the head, neck, throat or groin.</li>
+								<li>Throws that land the opponent on their head.</li>
+							</ul>
+						</div>
+					</div>
+					<p class="kalla">Sources: <a href={REGLER} target="_blank" rel="noopener">the Swedish federation’s Sanda rules (PDF, in Swedish)</a> and the <a href="https://www.iwuf.org/en/sport-wushu/competitive-wushu/sanda" target="_blank" rel="noopener">International Wushu Federation</a>.</p>
+				</div>
+			</section>
+
+			<section class="del" id="techniques">
+				<div class="container">
+					<h2>Sanda techniques</h2>
+					<div class="tekniker">
+						{techniques.map(([name, text]) => <div><h3>{name}</h3><p>{text}</p></div>)}
+					</div>
+				</div>
+			</section>
+
+			<section class="del gra" id="compare">
+				<div class="container">
+					<h2>Sanda vs Muay Thai and kickboxing</h2>
+					<div class="rulla" tabindex="0" role="region" aria-label="Comparison of Sanda, kickboxing and Muay Thai">
+						<table class="jamfor">
+							<thead><tr><th scope="col">In competition</th><th scope="col">Wushu Sanda</th><th scope="col">Kickboxing</th><th scope="col">Muay Thai</th></tr></thead>
+							<tbody>{compare.map(([a, ...r]) => <tr><th scope="row">{a}</th>{r.map((x) => <td>{x}</td>)}</tr>)}</tbody>
+						</table>
+					</div>
+					<p class="kalla">The rules of kickboxing and Muay Thai vary a little between organisations.</p>
+				</div>
+			</section>
+
+			<section class="del luciano" id="luciano">
+				<div class="container luciano-grid">
+					<figure>
+						<Bild src="/hero/LucianoColloseum.JPG" alt="Luciano Macri holding two training sticks in front of an image of the Colosseum" class="bild" width="1256" height="1600" loading="lazy" decoding="async" sizes="(max-width: 768px) 100vw, 440px" />
+						<figcaption>Photo: Hervé Photographer</figcaption>
+					</figure>
+					<div>
+						<h2>Luciano Macri, over 50 years in martial arts</h2>
+						<p>It all began in front of a black-and-white television in Italy. Luciano was a small boy when he saw a programme about karate and went outside to punch old wooden doors. Martial arts have been part of his life ever since.</p>
+						<p>Today he is the club’s sifu, the Chinese word for teacher and master. He is also head of the Swedish national Sanda team and Vice President of the Swedish federation, where he has held positions for over 30 years.</p>
+						<blockquote>
+							<p>“Why move? You can stay here and still win the World Championships.”</p>
+							<footer>Luciano Macri in the Västerås newspaper <a href={KALLARE} target="_blank" rel="noopener">VLT, March 2023</a> (our translation)</footer>
+						</blockquote>
+						<p>When VLT asked about the future, he compared himself to an olive tree. It does not need much, but it keeps on giving, year after year.</p>
+						<h3 class="mindre">His work for Swedish Sanda</h3>
+						<ul class="uppdrag">
+							{roles.map(([what, when, u]) => <li><a href={u} target="_blank" rel="noopener">{what}</a><span>{when}</span></li>)}
+						</ul>
+					</div>
+				</div>
+				<div class="container">
+						<div class="press">
+							<h3>Luciano and the club in the press (in Swedish)</h3>
+							<ul>
+								{press.map(([headline, u, about]) => <li><a href={u} target="_blank" rel="noopener" hreflang="sv" lang="sv">{headline}</a><span>{about}</span></li>)}
+							</ul>
+						</div>
+				</div>
+			</section>
+
+			<section class="del" id="federation">
+				<div class="container">
+					<h2>Over 30 years in the Swedish federation</h2>
+					<p class="ingress">Luciano has helped to build Swedish wushu ever since the sport joined the national Budo Federation.</p>
+					<dl class="ar">{federationYears.map(([years, text, u, source]) => <div><dt>{years}</dt><dd>{text} <a href={u} target="_blank" rel="noopener" class="lank">{source}</a></dd></div>)}</dl>
+				</div>
+			</section>
+
+			<section class="del gra" id="world">
+				<div class="container">
+					<h2>From Västerås to the world</h2>
+					<p class="ingress">Even as a young man, Luciano travelled abroad to learn more. Since then he has built ties between Västerås and the rest of the martial arts world.</p>
+					<div class="varlden">
+						<dl class="ar">{world.map(([year, place, text]) => <div><dt>{year}</dt><dd><strong>{place}</strong>{text}</dd></div>)}</dl>
+						<div class="par">
+							<figure>
+								<Bild src="/aktuellt-tavling-images 2/20170928_075123.jpg" alt="Three officials in front of the sign for the 14th IWUF congress in Kazan in 2017" class="bild" width="640" height="480" loading="lazy" decoding="async" sizes="(max-width: 768px) 90vw, 440px" />
+								<figcaption>The IWUF congress in Kazan, 2017.</figcaption>
+							</figure>
+							<figure>
+								<Bild src="/aktuellt-tavling-images 2/20150917_115141.jpg" alt="Kung fu stance in front of the emblems of Iran and the International Wushu Federation in Tehran in 2015" class="bild hog" width="480" height="640" loading="lazy" decoding="async" sizes="(max-width: 768px) 90vw, 440px" />
+								<figcaption>The Pars Cup in Tehran, 2015.</figcaption>
+							</figure>
+						</div>
+					</div>
+					<p class="kalla">Sources: <a href="/historik-media">VLT 1982 and Svenska Fighter 1991</a>, <a href="https://svenskwushu.se/2017/03/23/verksamhetsberattelse-2016/" target="_blank" rel="noopener">the federation’s annual report for 2016</a>, <a href={PORTRATT} target="_blank" rel="noopener">VLT 2023</a> and the <a href="https://www.wkfe.org/our-story/" target="_blank" rel="noopener">Wushu Kungfu Federation of Europe</a>.</p>
+				</div>
+			</section>
+
+			<section class="del" id="history">
+				<div class="container">
+					<h2>From a basement in Pettersberg to the World Championships</h2>
+					<p class="ingress">Pettersberg is the part of Västerås where Luciano grew up and where the club still trains.</p>
+					<ol class="historia">
+						{start.map(([year, title, text]) => <li><strong>{year}</strong><h3>{title}</h3><p>{text}</p></li>)}
+					</ol>
+					<div class="album">
+						<figure>
+							<Bild src="/sanda-historia/aten.jpg" alt="Two men in black kung fu uniforms practising a kick and a block in Athens, below a dragon painting" width="681" height="980" loading="lazy" decoding="async" sizes="(max-width: 768px) 90vw, 340px" />
+							<figcaption>Athens. “Roffe and Luciano” training with Zackarias, from the club’s own magazine, 1983.</figcaption>
+						</figure>
+						<figure>
+							<Bild src="/sanda-historia/stav.jpg" alt="Luciano Macri in black kung fu trousers with a staff, in front of a wall with a Greek kung fu poster" width="436" height="795" loading="lazy" decoding="async" sizes="(max-width: 768px) 90vw, 340px" />
+							<figcaption>Luciano Macri training with a staff in front of Greek posters. From the club’s album.</figcaption>
+						</figure>
+						<figure>
+							<Bild src="/sanda-historia/klubbblad.jpg" alt="Cover of the club magazine Tai-Nui, issue 19, June 1983" width="980" height="1400" loading="lazy" decoding="async" sizes="(max-width: 768px) 90vw, 340px" />
+							<figcaption>The club’s own magazine, issue 19, June 1983.</figcaption>
+						</figure>
+					</div>
+					<div class="album bred">
+						<figure>
+							<Bild src="/sanda-historia/utetraning.jpg" alt="Black-and-white photo of a high jumping kick on a lawn while other students sit and watch" width="776" height="629" loading="lazy" decoding="async" sizes="(max-width: 768px) 90vw, 530px" />
+							<figcaption>Training outdoors. From the club’s album.</figcaption>
+						</figure>
+						<figure>
+							<Bild src="/sanda-historia/gruppbild.jpg" alt="Large group photo of around fifty students in green kung fu uniforms in the training hall" width="1600" height="1083" loading="lazy" decoding="async" sizes="(max-width: 768px) 90vw, 530px" />
+							<figcaption>The club together in green uniforms. From the club’s album.</figcaption>
+						</figure>
+					</div>
+				</div>
+			</section>
+
+			<section class="del bachiri" id="founder">
+				<div class="container tva topp">
+					<div>
+						<h2>Georges Bachiri, founder of the club</h2>
+						<p>Georges Bachiri came from Lebanon and was one of the first students of Jean El Khoury, the creator of Tai-Nui. In 1976 he brought the style to Sweden and started the club in Västerås.</p>
+						<p>He was the club’s head coach until 1980 and then chief instructor for Tai-Nui in Sweden. Luciano learned the style from him. On Bachiri’s recommendation, two students from the club spent six months training with El Khoury in Washington, D.C.</p>
+						<p>Georges Bachiri has passed away, but what he started lives on at Jakobsgatan.</p>
+					</div>
+					<div>
+						<h3>The Tai-Nui style</h3>
+						<p>Jean El Khoury had trained in martial arts for 27 years when he created Tai-Nui. According to the club’s magazine from 1983, about 90 per cent of the techniques are kung fu. The rest come from aikido, judo, karate and other arts.</p>
+						<p>El Khoury came to Greece in 1975 and opened a school in Athens in 1977. Five years later, Luciano trained in the same city.</p>
+						<p class="kalla">Sources: <a href="/historik-media">VLT, 1 April 1982, Svenska Fighter 1991 and the club’s magazine 1983</a>, and <a href="https://www.nasosmartialarts.com/2013/08/tai-nui-chan-chi.html" target="_blank" rel="noopener">Nasos Martial Arts</a>.</p>
+					</div>
+				</div>
+				<div class="container">
+					<div class="album grundare">
+						<figure>
+							<Bild src="/sanda-historia/arkiv/73.jpg" alt="Georges Bachiri in a black T-shirt showing a technique with a student" width="1168" height="745" loading="lazy" decoding="async" sizes="(max-width: 768px) 90vw, 340px" />
+							<figcaption>Georges Bachiri, in the black T-shirt, shows a technique.</figcaption>
+						</figure>
+						<figure>
+							<Bild src="/sanda-historia/arkiv/72.jpg" alt="Georges Bachiri in a black T-shirt instructing two students" width="1166" height="796" loading="lazy" decoding="async" sizes="(max-width: 768px) 90vw, 340px" />
+							<figcaption>Georges Bachiri, on the left, instructs two students.</figcaption>
+						</figure>
+						<figure>
+							<Bild src="/sanda-historia/arkiv/71.jpg" alt="Georges Bachiri in a black T-shirt watching two students practise a throw" width="1168" height="745" loading="lazy" decoding="async" sizes="(max-width: 768px) 90vw, 340px" />
+							<figcaption>Georges Bachiri, in the black T-shirt, watches his students practise.</figcaption>
+						</figure>
+					</div>
+				</div>
+			</section>
+
+			<section class="del gra" id="sanda-in-sweden">
+				<div class="container tva">
+					<div>
+						<h2>How Sanda came to Västerås</h2>
+						<p>At first, the club trained only traditional kung fu. In 1993, kung fu was admitted to the Swedish Budo Federation, which made it easier to organise competitions.</p>
+						<p>Luciano was chairman of the Swedish kung fu and wushu committee, and he saw that the young members wanted to compete. So he turned to the national team coach, Thabo Motsieloa, who began teaching modern fighting at the club.</p>
+						<p>The first major title came in 1998. The club has also hosted the Swedish Championships in 2003, 2005, 2008, 2015 and 2017.</p>
+						<p><a href="/historik-media" class="lank">See the newspaper clippings and old photos</a></p>
+					</div>
+					<div class="par">
+						<figure>
+							<Bild src="/sanda-historia/hoppspark.jpg" alt="Black-and-white photo of Shorash Falahzadeh doing a flying kick against a heavy bag at the club" class="bild" width="1160" height="784" loading="lazy" decoding="async" sizes="(max-width: 768px) 90vw, 530px" />
+							<figcaption>Shorash Falahzadeh with a flying kick at the club. From the club’s album.</figcaption>
+						</figure>
+						<figure>
+							<Bild src="/sanda-historia/sm-2008.jpg" alt="Programme for the 2008 Swedish Wushu Championships, hosted by Westeras Tai-Nui Club" class="bild" width="1000" height="1400" loading="lazy" decoding="async" sizes="(max-width: 768px) 60vw, 260px" />
+							<figcaption>Programme for the 2008 Swedish Championships, which we hosted.</figcaption>
+						</figure>
+					</div>
+				</div>
+			</section>
+
+			<section class="del" id="world-championships">
+				<div class="container">
+					<h2>At the World Wushu Championships in four countries</h2>
+					<p class="ingress">Photos from the club’s trips to the World Championships. After the 2015 event, the Swedish federation wrote that Luciano was everywhere he was needed.</p>
+					<div class="vm">
+						{worlds.map(([src, text, alt]) => <figure><Bild src={src} alt={alt} width="640" height="480" loading="lazy" decoding="async" sizes="(max-width: 768px) 90vw, 530px" /><figcaption>{text}</figcaption></figure>)}
+					</div>
+				</div>
+			</section>
+
+			<section class="del gra" id="medals">
+				<div class="container medalj-grid">
+					<div>
+						<h2>A selection of the club’s medals</h2>
+						<p class="ingress">Riksmästerskap is a Swedish national tournament, separate from the Swedish Championships.</p>
+						<table class="medaljer">
+							<thead><tr><th scope="col">Year</th><th scope="col">Competition</th><th scope="col">Result</th></tr></thead>
+							<tbody>{medals.map(([year, where, what]) => <tr><th scope="row">{year}</th><td>{where}</td><td>{what}</td></tr>)}</tbody>
+						</table>
+						<p class="kalla">Sources (in Swedish): <a href="https://svenskwushu.se/2017/03/27/resultatlista-sanda-sm-2017/" target="_blank" rel="noopener">Sweden Kungfu &amp; Wushu Federation</a>, Swedish Budo and Martial Arts Federation ({[2002, 2004, 2005, 2006, 2007, 2008, 2009].map((y) => <><a href={SBK + y + ".pdf"} target="_blank" rel="noopener">{y}</a>, </>)}<a href="https://www.budokampsport.se/2014/02/24/sm-vinnarna-i-sanshou-2014/" target="_blank" rel="noopener">2014</a>, <a href="https://www.budokampsport.se/2024/03/04/sm-guldmedaljorerna-i-wushu/" target="_blank" rel="noopener">2024</a>), <a href="https://www.fightermag.se/2005/05/25/rm-i-wushu/" target="_blank" rel="noopener">Fighter Magazine</a>, VLT (<a href={KALLARE} target="_blank" rel="noopener">2023</a>, <a href={EM} target="_blank" rel="noopener">2024</a>) and <a href="/historik-media">newspaper clippings</a>.</p>
+					</div>
+					<figure>
+						<Bild src="/aktuellt-tavling-images 2/20240508_205234.jpg" alt="Paolo Pasquariello and Darin Twana with bronze medals and diplomas from the 2024 European Championships" class="bild em" width="640" height="800" loading="lazy" decoding="async" sizes="(max-width: 768px) 90vw, 400px" />
+						<figcaption>Paolo Pasquariello and Darin Twana with their European bronze medals, 2024.</figcaption>
+					</figure>
+				</div>
+			</section>
+
+			<section class="del" id="train">
+				<div class="container tva topp">
+					<div>
+						<h2>Train Sanda in Västerås, Sweden</h2>
+						<p>This group is for anyone aged 14 and over, from beginners to competitors. We train at Jakobsgatan 97.</p>
+						<dl class="tider">
+							<div><dt>Monday</dt><dd>18:30–20:30</dd></div>
+							<div><dt>Wednesday</dt><dd>18:30–20:30</dd></div>
+							<div><dt>Thursday</dt><dd>18:30–20:30</dd></div>
+							<div><dt>Saturday</dt><dd>14:00–16:00</dd></div>
+						</dl>
+						<a href="/schedule" class="btn btn-primary">Schedule and prices (in Swedish)</a>
+					</div>
+					<div>
+						<h2>For children aged 6–13</h2>
+						<p>The children train light Sanda, an easier form with punches, kicks and throws adapted to their age.</p>
+						<p><a href="/kampsport-barn" class="lank">Children’s groups, times and prices (in Swedish)</a></p>
+						<p>We also offer <a href="/mma" class="lank">MMA</a>, <a href="/submission-wrestling" class="lank">submission wrestling</a> and <a href="/traditionell-kungfu" class="lank">traditional kung fu</a>.</p>
+					</div>
+				</div>
+			</section>
+
+			<section class="del gra" id="faq">
+				<div class="container fragor">
+					<h2>Common questions about Sanda</h2>
+					{questions.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+				</div>
+			</section>
+
+			<section class="del" id="photos">
+				<div class="container">
+					<h2>Photo archive</h2>
+					<p class="ingress">{archive.reduce((n, g) => n + g.photos.length, 0)} photos from the club’s history. Do you recognise anyone? Email us the photo number.</p>
+					{archive.map((g, i) => (
+						<details class="arkiv" open={i === 0}>
+							<summary>{g.title} <span>{g.photos.length} {g.photos.length === 1 ? 'photo' : 'photos'}</span></summary>
+							<p>{g.text}</p>
+							<div class="rutor">
+								{g.photos.map((f) => <figure><Bild src={f.src} alt={f.alt} width={f.b} height={f.h} loading="lazy" decoding="async" sizes="(max-width: 768px) 45vw, 260px" /><figcaption>{f.caption}</figcaption></figure>)}
+							</div>
+						</details>
+					))}
+					<p class="efter">There are even more photos on our Swedish pages <a href="/historik-media" class="lank">History and media</a> and <a href="/aktuellt-tavling" class="lank">News and competitions</a>.</p>
+				</div>
+			</section>
+
+			<section class="del gra ordlista">
+				<div class="container">
+					<h2>Glossary</h2>
+					<dl>{glossary.map(([w, x]) => <div><dt>{w}</dt><dd>{x}</dd></div>)}</dl>
+				</div>
+			</section>
+
+			<section class="prova" id="contact">
+				<div class="container">
+					<h2>Get in touch with Luciano</h2>
+					<p>Are you visiting Västerås, or do you want to know more about Sanda in Sweden? Call or email. Your first training session is free.</p>
+					<div class="knappar">
+						<a href="mailto:luciano@kungfu.nu" class="btn btn-primary">luciano@kungfu.nu</a>
+						<a href="tel:+46705653588" class="btn btn-secondary">+46 70 565 35 88</a>
+					</div>
+				</div>
+			</section>
+
+			<footer class="footer">
+				<div class="container">
+					<div class="footer-logo">
+						<Bild src="/logo.svg" alt="Westeras Tai-Nui Club logo" style="width: 100px; height: 100px; object-fit: contain; margin: 0 auto 1rem; display: block;" />
+						<h3 style="text-align: center; margin-bottom: 2rem; color: #dc2626;">WESTERAS TAI-NUI CLUB</h3>
+					</div>
+					<div class="footer-content">
+						<div>
+							<h4>Address</h4>
+							<p>Jakobsgatan 97<br>724 64 Västerås<br>Sweden</p>
+						</div>
+						<div>
+							<h4>Contact</h4>
+							<p>Phone: +46 70 565 35 88<br>Email: luciano@kungfu.nu</p>
+						</div>
+						<div>
+							<h4>Social media</h4>
+							<p><a href="https://www.facebook.com/westeras.tainui" target="_blank" rel="noopener noreferrer">Facebook</a></p>
+						</div>
+						<div>
+							<h4>In Swedish</h4>
+							<p><a href="/wushu-sanda" hreflang="sv">This page in Swedish</a><br><a href="/" hreflang="sv">The club’s home page</a></p>
+						</div>
+					</div>
+					<div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #555; opacity: 0.9;">
+						<p style="margin-bottom: 1rem;">© 2027 Westeras Tai-Nui Club. All rights reserved. <a href="/cookies">Cookies</a></p>
+						<p style="font-size: 0.9rem; line-height: 1.8; max-width: 900px; margin: 0 auto;">
+							<strong>Westeras Tai-Nui Club</strong> was founded in 1976 and is the oldest martial arts club in Västerås, Sweden. We teach <strong>Wushu Sanda</strong>, <strong>traditional kung fu</strong>, <strong>MMA</strong> and <strong>submission wrestling</strong> to everyone from beginners to competitors.
+						</p>
+					</div>
+				</div>
+			</footer>
+		</main>
+
+		<script defer>
+			const m = document.querySelector('.mobile-menu-toggle'), n = document.querySelector('.nav-menu');
+			m.addEventListener('click', () => { m.classList.toggle('active'); n.classList.toggle('active'); });
+			document.querySelectorAll('.dropdown-toggle').forEach(t => {
+				t.addEventListener('click', (e) => {
+					if (window.innerWidth <= 768) { e.preventDefault(); t.parentElement.classList.toggle('active'); }
+				});
+			});
+			document.addEventListener('click', (e) => {
+				if (!e.target.closest('.nav-container')) { m.classList.remove('active'); n.classList.remove('active'); }
+			});
+			document.querySelectorAll('.nav-links a:not(.dropdown-toggle)').forEach(l => {
+				l.addEventListener('click', () => { m.classList.remove('active'); n.classList.remove('active'); });
+			});
+		</script>
+
+		<script type="application/ld+json" set:html={JSON.stringify(data)} />
+	</body>
+</html>

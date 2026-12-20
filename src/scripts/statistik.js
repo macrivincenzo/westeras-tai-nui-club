@@ -77,8 +77,13 @@ function visaRuta() {
   const ruta = document.createElement('section');
   ruta.id = 'cookieval';
   ruta.setAttribute('aria-label', 'Cookies');
-  ruta.innerHTML =
-    '<p>Får vi använda cookies från Google Analytics för att se hur sidan används? ' +
+  const engelska = document.documentElement.lang === 'en';
+  ruta.innerHTML = engelska
+    ? '<p>May we use Google Analytics cookies to see how the site is used? ' +
+    '<a href="' + COOKIESIDA + '">More about cookies (in Swedish)</a></p>' +
+    '<div><button type="button" data-val="nej">Decline</button>' +
+    '<button type="button" data-val="ja">Accept</button></div>'
+    : '<p>Får vi använda cookies från Google Analytics för att se hur sidan används? ' +
     '<a href="' + COOKIESIDA + '">Läs mer om cookies</a></p>' +
     '<div><button type="button" data-val="nej">Neka</button>' +
     '<button type="button" data-val="ja">Godkänn</button></div>';
