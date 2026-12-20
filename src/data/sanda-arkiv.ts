@@ -35,7 +35,7 @@ export const arkivGamla = [
 		["/sanda-historia/arkiv/21.jpg","Tidig träning i Westeras Tai-Nui Club, bild 21",1004,686],
 		["/sanda-historia/arkiv/22.jpg","Tidig träning i Westeras Tai-Nui Club, bild 22",755,1085],
 	] },
-	{ rubrik: "I källaren på Jakobsgatan", text: "Sparkar, säckar och lagbilder. Ur klubbens album.", bilder: [
+	{ rubrik: "I lokalen på Jakobsgatan", text: "Sparkar, säckar och lagbilder. Ur klubbens album.", bilder: [
 		["/sanda-historia/arkiv/23.jpg","Shorash Falahzadeh gör en flygande spark mot en sandsäck, bild 23",1166,791],
 		["/sanda-historia/arkiv/24.jpg","Träning i klubbens lokal i Västerås, bild 24",1306,895],
 		["/sanda-historia/arkiv/25.jpg","Träning i klubbens lokal i Västerås, bild 25",907,828],
