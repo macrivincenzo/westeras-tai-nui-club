@@ -1,852 +1,407 @@
 ---
 import Bild from '../components/Bild.astro';
 import Meny from '../components/Meny.astro';
----
 
+// Reglerna är kontrollerade 2026-12-20 mot Svenska Kung fu & Wushu Förbundets regler (2018) och IWUF:s regler (2017).
+const REGLER = 'https://svenskwushu.se/wp-content/uploads/2018/10/Wushu_Sandaregler_NYA_180620.pdf';
+
+const poang = [
+	['Motståndaren faller och du står kvar', '2'],
+	['Motståndaren faller av plattformen', '2'],
+	['Spark mot kroppen eller huvudet', '2'],
+	['Slag mot kroppen eller huvudet', '1'],
+	['Spark mot låret', '1'],
+];
+
+const jamfor = [
+	['Slag och sparkar', 'Ja', 'Ja', 'Ja'],
+	['Kasta motståndaren', 'Ja, ger 2 poäng', 'Nej', 'Delvis, från närkamp'],
+	['Knän', 'Nej', 'Beror på reglerna', 'Ja'],
+	['Armbågar', 'Nej', 'Nej', 'Ja'],
+	['Hålla i varandra', 'Högst 2 sekunder', 'Kort eller inte alls', 'Ja, en viktig del'],
+];
+
+// Uppgifterna om Luciano och medaljerna kommer från VLT-artiklarna nedan, lästa 2026-12-20.
+const PORTRATT = 'https://www.vlt.se/sport/blodiga-hander-oppnade-lucianos-ogon-hanford/';
+const KALLARE = 'https://www.vlt.se/sport/okanda-mastarna-i-en-kallare-pa-pettersberg/';
+const EM = 'https://www.vlt.se/sport/em-medaljer-till-vasteras-inte-ett-latt-kliv/';
+const press = [
+	['Blodiga händer öppnade Lucianos ögon: ”Hänförd”', PORTRATT, 'Porträtt av Luciano, juli 2023'],
+	['Okända mästarna i en källare på Pettersberg', KALLARE, 'Reportage om klubben, mars 2023'],
+	['EM-medaljer till Västerås: ”Inte ett lätt kliv”', EM, 'Två EM-brons till klubben, maj 2024'],
+	['Luciano lärde sig baka pizza på Etna', 'https://www.vlt.se/familj/luciano-larde-sig-baka-pizza-pa-etna/', 'Porträtt av Luciano, december 2014'],
+];
+
+const historia = [
+	['1966', 'Luciano flyttar från Mammola i södra Italien till Pettersberg, strax innan han fyller tolv. I Västerås börjar han med boxning.'],
+	['1976', 'Westeras Tai-Nui Club startar. Vid den här tiden har kung fu blivit hans stora intresse. Han har också studerat kung fu i Aten i sex månader.'],
+	['1982', 'Klubben flyttar in i källaren på Jakobsgatan 97. Där tränar vi än i dag.'],
+	['2022', 'Younes Oukhti vinner guld på EM i Grekland.'],
+	['2023', 'Taha Alnuami, Paolo Pasquariello och Derman Irmak vinner SM-guld i Sanda.'],
+	['2024', 'Paolo Pasquariello och Darin Twana tar varsitt brons på EM i Stockholm, bland nästan 900 tävlande.'],
+];
+
+const fragor = [
+	['Vad är skillnaden mellan Sanda och Sanshou?', 'Det är samma sport. Sanshou är det äldre namnet. I dag heter den Wushu Sanda, både i Sverige och internationellt.'],
+	['Är Wushu Sanda samma sak som kung fu?', 'Sanda är den del av kinesisk kampsport där två personer möts i en match. I traditionell kung fu tränar man också former, ställningar och vapen. Hos oss kan du träna båda.'],
+	['Måste jag ha tränat förut?', 'Nej. Nybörjare är välkomna och första träningen är gratis. Du behöver träningskläder och en vattenflaska.'],
+	['Måste jag tävla?', 'Nej. Du väljer själv. Många tränar för konditionen och för att det är roligt.'],
+	['Vilka skydd används på tävling?', 'Boxhandskar, huvudskydd, bröstskydd, tandskydd och suspensoar. I lättkontakt har man också benskydd.'],
+	['Hur gammal måste man vara för att tävla?', 'De svenska reglerna från 2018 gäller från 16 till 40 år. Yngre tävlar efter egna regler, utan tekniker mot huvudet.'],
+];
+
+const id = 'https://www.kungfu.nu/wushu-sanda';
+const klubb = {
+	'@type': ['SportsActivityLocation', 'Organization'],
+	'@id': 'https://www.kungfu.nu/#klubben',
+	name: 'Westeras Tai-Nui Club',
+	url: 'https://www.kungfu.nu/',
+	telephone: '+46705653588',
+	email: 'luciano@kungfu.nu',
+	foundingDate: '1976',
+	founder: { '@id': id + '#luciano-macri' },
+	address: { '@type': 'PostalAddress', streetAddress: 'Jakobsgatan 97', postalCode: '724 64', addressLocality: 'Västerås', addressRegion: 'Västmanland', addressCountry: 'SE' },
+	sport: ['Wushu Sanda', 'MMA', 'Submission Wrestling', 'Kung-Fu'],
+};
+const luciano = {
+	'@type': 'Person',
+	'@id': id + '#luciano-macri',
+	name: 'Luciano Macri',
+	jobTitle: 'Sifu och huvudtränare',
+	image: 'https://www.kungfu.nu/bilder/traditionelllucianotainui-fa1299b3-1077.webp',
+	worksFor: { '@id': 'https://www.kungfu.nu/#klubben' },
+	knowsAbout: ['Wushu Sanda', 'Kung fu', 'Kickboxning'],
+	subjectOf: press.map(([headline, url]) => ({ '@type': 'NewsArticle', headline, url, publisher: { '@type': 'Organization', name: 'VLT' } })),
+};
+const data = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		klubb,
+		luciano,
+		{ '@type': 'FAQPage', mainEntity: fragor.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) },
+		{ '@type': 'BreadcrumbList', itemListElement: [
+			{ '@type': 'ListItem', position: 1, name: 'Hem', item: 'https://www.kungfu.nu/' },
+			{ '@type': 'ListItem', position: 2, name: 'Wushu Sanda', item: id },
+		] },
+	],
+};
+---
 <html lang="sv">
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/png" sizes="192x192" href="/bilder/favicon-192.png" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta name="generator" content={Astro.generator} />
-		<meta name="description" content="Träna Wushu Sanda i Västerås hos Westeras Tai-Nui Club. Kinesisk fullkontakt kampsport med slag, sparkar, kast och brottningstekniker. Jakobsgatan 97, Västerås." />
-		<meta name="keywords" content="Wushu Sanda Västerås, kinesisk kampsport Västerås, Sanda träning Västerås, fullkontakt kampsport Västerås, kung fu Västerås" />
-		<meta name="geo.region" content="SE-W" />
-		<meta name="geo.placename" content="Västerås" />
-		<meta name="geo.position" content="59.6099;16.5448" />
-		<meta name="ICBM" content="59.6099, 16.5448" />
-		<title>Wushu Sanda Västerås - Westeras Tai-Nui Club | Kinesisk Kampsport i Västerås</title>
+		<title>Wushu Sanda: regler, poäng och träning i Västerås | Tai-Nui</title>
+		<meta name="description" content="Vad är Wushu Sanda? Regler, poäng och skillnaden mot kickboxning och thaiboxning. Träna i Västerås med Luciano Macri, i klubben som startade 1976." />
 		<link rel="canonical" href="https://www.kungfu.nu/wushu-sanda" />
-		
-		<!-- Open Graph Meta Tags -->
 		<meta property="og:type" content="website" />
-		<meta property="og:title" content="Wushu Sanda Västerås - Westeras Tai-Nui Club" />
-		<meta property="og:description" content="Träna Wushu Sanda i Västerås hos Westeras Tai-Nui Club. Kinesisk fullkontakt kampsport med slag, sparkar, kast och brottningstekniker." />
+		<meta property="og:title" content="Wushu Sanda: guide till reglerna, poängen och träningen" />
+		<meta property="og:description" content="Så fungerar kinesisk fullkontakt. Träna i Västerås med Luciano Macri." />
 		<meta property="og:url" content="https://www.kungfu.nu/wushu-sanda" />
-		<meta property="og:image" content="https://www.kungfu.nu/logo.svg" />
+		<meta property="og:image" content="https://www.kungfu.nu/bilder/sandafrontpage-4305022e-1200.webp" />
 		<meta property="og:locale" content="sv_SE" />
 		<meta property="og:site_name" content="Westeras Tai-Nui Club" />
-		
-		<!-- Twitter Card Meta Tags -->
 		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="twitter:title" content="Wushu Sanda Västerås - Westeras Tai-Nui Club" />
-		<meta name="twitter:description" content="Träna Wushu Sanda i Västerås hos Westeras Tai-Nui Club. Kinesisk fullkontakt kampsport." />
-		<meta name="twitter:image" content="https://www.kungfu.nu/logo.svg" />
-		<link rel="dns-prefetch" href="https://www.facebook.com" />
-		<link rel="preload" as="image" type="image/avif" href="/bilder/sandafrontpage-4305022e-1200.avif" media="(max-width: 768px)" fetchpriority="high" />
 		<style>
-			* {
-				margin: 0;
-				padding: 0;
-				box-sizing: border-box;
-			}
-			
-			body {
-				font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-				line-height: 1.6;
-				color: #333;
-				background-color: #fff;
-			}
-			
-			/* Header and Navigation */
-			.header {
-				background: #000;
-				color: white;
-				padding: 1rem 0;
-				position: sticky;
-				top: 0;
-				z-index: 100;
-				box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-			}
-			
-			.nav-container {
-				display: flex;
-				align-items: center;
-				justify-content: space-between;
-				max-width: 1200px;
-				margin: 0 auto;
-				padding: 0 20px;
-			}
-			
-			.logo {
-				display: flex;
-				align-items: center;
-				gap: 1rem;
-				text-decoration: none;
-				color: white;
-			}
-			
-			.logo img {
-				width: 80px;
-				height: 80px;
-				object-fit: contain;
-				display: block;
-				flex-shrink: 0;
-			}
-			
-			.logo-text {
-				font-size: 1.2rem;
-				font-weight: 800;
-				letter-spacing: 1px;
-			}
-			
-			.nav-links {
-				display: flex;
-				gap: 2rem;
-				list-style: none;
-			}
-			
-			.nav-links a {
-				color: white;
-				text-decoration: none;
-				font-weight: 600;
-				transition: color 0.3s ease;
-			}
-			
-			.nav-links a:hover {
-				color: #dc2626;
-			}
-			
-			/* Dropdown Navigation */
-			.dropdown {
-				position: relative;
-			}
-			
-			.dropdown-toggle {
-				display: flex;
-				align-items: center;
-				gap: 0.5rem;
-			}
-			
-			.arrow {
-				font-size: 0.8rem;
-				transition: transform 0.3s ease;
-			}
-			
-			.dropdown:hover .arrow {
-				transform: rotate(180deg);
-			}
-			
-			.dropdown-menu {
-				position: absolute;
-				top: 100%;
-				left: 0;
-				background: #1a1a1a;
-				min-width: 200px;
-				box-shadow: 0 4px 20px rgba(0,0,0,0.3);
-				border-radius: 5px;
-				opacity: 0;
-				visibility: hidden;
-				transform: translateY(-10px);
-				transition: all 0.3s ease;
-				z-index: 1000;
-				list-style: none;
-				padding: 0.5rem 0;
-				margin: 0;
-			}
-			
-			.dropdown:hover .dropdown-menu {
-				opacity: 1;
-				visibility: visible;
-				transform: translateY(0);
-			}
-			
-			.dropdown-menu li {
-				margin: 0;
-			}
-			
-			.dropdown-menu a {
-				display: block;
-				padding: 0.75rem 1.5rem;
-				color: white;
-				text-decoration: none;
-				transition: background 0.3s ease;
-				border-radius: 0;
-			}
-			
-			.dropdown-menu a:hover {
-				background: #dc2626;
-				color: white;
-			}
-			
-			.container {
-				max-width: 1200px;
-				margin: 0 auto;
-				padding: 0 20px;
-			}
-			
-			/* Hero Section */
-			.hero {
-				position: relative;
-				background: linear-gradient(135deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.4) 100%), url('/bilder/sandafrontpage-4305022e-1200.webp');
-				background-image: linear-gradient(135deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.4) 100%), image-set(url('/bilder/sandafrontpage-4305022e-1200.avif') type('image/avif'), url('/bilder/sandafrontpage-4305022e-1200.webp') type('image/webp'));
-				background-size: cover;
-				background-position: center 30%;
-				background-repeat: no-repeat;
-				color: white;
-				padding: 80px 0;
-				text-align: center;
-				display: flex;
-				align-items: center;
-				justify-content: center;
-			}
-			
-			.hero .container {
-				position: relative;
-				z-index: 1;
-			}
-			
-			/* Desktop: Solid black background, no image */
-			@media (min-width: 769px) {
-				.hero {
-					background: #000;
-					background-image: none;
-					min-height: 80vh;
-					padding: 140px 0;
-				}
-			}
-			
-			.hero h1 {
-				font-size: 3rem;
-				font-weight: 800;
-				margin-bottom: 1rem;
-				text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-			}
-			
-			.hero p {
-				font-size: 1.2rem;
-				opacity: 0.9;
-				max-width: 600px;
-				margin: 0 auto;
-			}
-			
-			/* Content Section */
-			.content-section {
-				padding: 80px 0;
-				background: #f8f9fa;
-			}
-			
-			/* Sanda Image - Desktop only */
-			.sanda-image {
-				display: none;
-			}
-			
-			@media (min-width: 769px) {
-				.sanda-image {
-					display: block;
-					width: 100%;
-					max-width: 1200px;
-					margin: 0 auto 3rem;
-					padding: 0 20px;
-				}
-				
-				.sanda-image img {
-					width: 100%;
-					height: auto;
-					object-fit: contain;
-					display: block;
-				}
-			}
-			
-			.content-grid {
-				display: grid;
-				grid-template-columns: 1fr 1fr;
-				gap: 4rem;
-				align-items: start;
-			}
-			
-			.content-info h2 {
-				font-size: 2.5rem;
-				margin-bottom: 2rem;
-				color: #1a1a1a;
-			}
-			
-			.content-info h3 {
-				font-size: 1.5rem;
-				margin-bottom: 1rem;
-				color: #dc2626;
-			}
-			
-			.content-info p {
-				font-size: 1.1rem;
-				margin-bottom: 1.5rem;
-				color: #444;
-			}
-			
-			.benefits {
-				background: white;
-				padding: 2rem;
-				border-radius: 10px;
-				box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-				margin-top: 2rem;
-			}
-			
-			.benefits h4 {
-				font-size: 1.2rem;
-				margin-bottom: 1rem;
-				color: #1a1a1a;
-			}
-			
-			.benefits ul {
-				list-style: none;
-				padding: 0;
-			}
-			
-			.benefits li {
-				padding: 0.5rem 0;
-				color: #444;
-				border-bottom: 1px solid #eee;
-			}
-			
-			.benefits li:last-child {
-				border-bottom: none;
-			}
-			
-			.benefits li:before {
-				content: "🥊";
-				margin-right: 0.5rem;
-			}
-			
-			/* FAQ Section */
-			.faq-section {
-				margin-top: 3rem;
-				background: white;
-				border-radius: 12px;
-				box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-				overflow: hidden;
-			}
-			
-			.faq-section h3 {
-				margin-bottom: 1.5rem;
-			}
-			
-			.faq-item {
-				border-bottom: 1px solid #eee;
-			}
-			
-			.faq-item:last-child {
-				border-bottom: none;
-			}
-			
-			.faq-item summary {
-				cursor: pointer;
-				padding: 1.25rem 1.75rem;
-				font-weight: 600;
-				font-size: 1.1rem;
-				display: flex;
-				align-items: center;
-				justify-content: space-between;
-				list-style: none;
-			}
-			
-			.faq-item summary::-webkit-details-marker {
-				display: none;
-			}
-			
-			.faq-item summary:after {
-				content: "+";
-				font-size: 1.5rem;
-				color: #dc2626;
-				margin-left: 1rem;
-				transition: transform 0.3s ease;
-			}
-			
-			.faq-item[open] summary:after {
-				transform: rotate(45deg);
-			}
-			
-			.faq-item p {
-				padding: 0 1.75rem 1.5rem;
-				color: #555;
-			}
-			
-			/* Contact CTA */
-			.contact-cta {
-				background: #1a1a1a;
-				color: white;
-				padding: 60px 0;
-				text-align: center;
-			}
-			
-			.contact-cta h2 {
-				font-size: 2.5rem;
-				margin-bottom: 1rem;
-				color: white;
-			}
-			
-			.contact-cta p {
-				font-size: 1.2rem;
-				margin-bottom: 2rem;
-				opacity: 0.9;
-			}
-			
-			.cta-buttons {
-				display: flex;
-				gap: 1rem;
-				justify-content: center;
-				flex-wrap: wrap;
-			}
-			
-			.btn {
-				padding: 15px 30px;
-				border: none;
-				border-radius: 5px;
-				font-size: 1.1rem;
-				font-weight: 600;
-				text-decoration: none;
-				display: inline-block;
-				transition: all 0.3s ease;
-				cursor: pointer;
-			}
-			
-			.btn-primary {
-				background: #dc2626;
-				color: white;
-			}
-			
-			.btn-primary:hover {
-				background: #b91c1c;
-				transform: translateY(-2px);
-			}
-			
-			.btn-secondary {
-				background: transparent;
-				color: white;
-				border: 2px solid white;
-			}
-			
-			.btn-secondary:hover {
-				background: white;
-				color: black;
-			}
-			
-			/* Footer */
-			.footer {
-				background: #000;
-				color: white;
-				padding: 3rem 0;
-				text-align: center;
-			}
-			
-			.footer-content {
-				display: grid;
-				grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-				gap: 2rem;
-				margin-bottom: 2rem;
-			}
-			
-			.footer h4 {
-				margin-bottom: 1rem;
-				color: #dc2626;
-			}
-			
-			.footer a {
-				color: #e0e0e0;
-				text-decoration: none;
-			}
-			
-			.footer a:hover {
-				color: white;
-			}
-			
-						/* Mobile Menu Toggle Button */
-			.mobile-menu-toggle {
-				display: none;
-				flex-direction: column;
-				background: transparent;
-				border: none;
-				cursor: pointer;
-				padding: 0;
-				z-index: 1001;
-			}
-			
-			.mobile-menu-toggle span {
-				width: 25px;
-				height: 3px;
-				background: white;
-				margin: 3px 0;
-				transition: all 0.3s ease;
-				border-radius: 3px;
-			}
-			
-			.mobile-menu-toggle.active span:nth-child(1) {
-				transform: rotate(45deg) translate(8px, 8px);
-			}
-			
-			.mobile-menu-toggle.active span:nth-child(2) {
-				opacity: 0;
-			}
-			
-			.mobile-menu-toggle.active span:nth-child(3) {
-				transform: rotate(-45deg) translate(7px, -7px);
-			}
-			
-			/* Responsive Design */
+			* { margin: 0; padding: 0; box-sizing: border-box; }
+			body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background-color: #fff; }
+			.container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+			h1, h2, h3 { color: #1a1a1a; line-height: 1.15; text-wrap: balance; }
+			h2 { font-size: clamp(1.75rem, 3.2vw, 2.4rem); font-weight: 800; }
+			.matta { height: 12px; background: linear-gradient(#1d3fa8 0 4px, #dc2626 4px 8px, #f2c500 8px 12px); }
+			.btn { padding: 14px 28px; border-radius: 5px; font-size: 1.05rem; font-weight: 600; text-decoration: none; display: inline-block; text-align: center; border: 2px solid transparent; transition: background 0.2s ease, color 0.2s ease; }
+			.btn-primary { background: #dc2626; color: white; }
+			.btn-primary:hover { background: #b91c1c; }
+			.btn-secondary { border-color: white; color: white; }
+			.btn-secondary:hover { background: white; color: black; }
+			.knappar { display: flex; gap: 1rem; flex-wrap: wrap; }
+			a:focus-visible, summary:focus-visible { outline: 3px solid #f2c500; outline-offset: 3px; }
+			.del { padding: 80px 0; }
+			.efter { margin-top: 1.75rem; color: #444; }
+			.fragor { padding-top: 0; }
+			.fragor h2 { margin-bottom: 1.25rem; }
+			.fragor details { border-top: 1px solid #ddd; max-width: 800px; }
+			.fragor details:last-child { border-bottom: 1px solid #ddd; }
+			.fragor summary { padding: 1.1rem 0; font-size: 1.1rem; font-weight: 600; cursor: pointer; color: #1a1a1a; }
+			.fragor details p { padding-bottom: 1.2rem; color: #444; max-width: 62ch; }
+			.prova { background: #1a1a1a; color: white; padding: 72px 0; }
+			.prova h2 { color: white; }
+			.prova p { font-size: 1.15rem; margin: 1rem 0 1.75rem; max-width: 52ch; }
+			.footer { background: #000; color: white; padding: 3rem 0; text-align: center; }
+			.footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 2rem; }
+			.footer h4 { margin-bottom: 1rem; color: #dc2626; }
+			.footer a { color: #e0e0e0; text-decoration: none; }
+			.footer a:hover { color: white; }
+
+			.hero { background: #111; color: white; padding: 64px 0; }
+			.hero .container { display: grid; grid-template-columns: 7fr 5fr; gap: 3.5rem; align-items: center; }
+			.hero h1 { color: white; font-size: clamp(2.3rem, 5vw, 3.8rem); font-weight: 800; }
+			.hero p { font-size: 1.2rem; max-width: 44ch; margin: 1.25rem 0 2rem; }
+			.hero-bild { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 12%; border-radius: 8px; display: block; }
+			figcaption { font-size: 0.95rem; margin-top: 0.7rem; color: #555; }
+			.hero figcaption, .luciano figcaption { color: #cfcfcf; }
+			.tva { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center; }
+			.tva p, .luciano p { font-size: 1.1rem; margin-top: 1rem; max-width: 58ch; }
+			.tva p { color: #444; }
+			.bild { width: 100%; height: auto; border-radius: 8px; display: block; }
+			.luciano { background: #1a1a1a; color: white; scroll-margin-top: 60px; }
+			.luciano h2, .luciano h3 { color: white; }
+			.luciano-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 3.5rem; align-items: start; }
+			blockquote { border-left: 4px solid #dc2626; padding-left: 1.4rem; margin: 2rem 0; }
+			.luciano blockquote p { font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 700; line-height: 1.3; margin: 0; }
+			blockquote footer { margin-top: 0.6rem; color: #cfcfcf; }
+			blockquote a { color: white; }
+			.historia { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.25rem 2.5rem; margin-top: 2rem; }
+			.historia li { border-top: 4px solid #dc2626; padding-top: 0.9rem; }
+			.historia strong { font-size: 1.7rem; color: #1a1a1a; line-height: 1.2; }
+			.historia p { color: #444; font-size: 1.05rem; margin-top: 0.35rem; }
+			.topp { align-items: start; }
+			.press { margin-top: 2rem; }
+			.press h3 { font-size: 1.4rem; }
+			.press ul { list-style: none; margin-top: 0.75rem; }
+			.press li { border-top: 1px solid #444; padding: 0.9rem 0; }
+			.press a { color: white; font-weight: 600; font-size: 1.1rem; text-underline-offset: 4px; }
+			.press a:hover { color: #f2c500; }
+			.press span { display: block; color: #cfcfcf; font-size: 0.98rem; margin-top: 0.2rem; }
+			.gra { background: #f5f5f3; }
+			.regel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; margin-top: 2rem; align-items: start; }
+			.regel-grid h3 { font-size: 1.4rem; margin-bottom: 0.6rem; }
+			.regel-grid ul { padding-left: 1.2rem; }
+			.regel-grid li { margin: 0.5rem 0; font-size: 1.05rem; color: #444; }
+			.regel-grid ul + h3 { margin-top: 1.75rem; }
+			.rulla { overflow-x: auto; margin-top: 1.75rem; }
+			table { width: 100%; border-collapse: collapse; font-size: 1.05rem; }
+			th, td { text-align: left; padding: 0.8rem 1rem 0.8rem 0; border-bottom: 1px solid #ddd; vertical-align: top; }
+			thead th { font-size: 0.95rem; color: #555; border-bottom: 2px solid #1a1a1a; }
+			tbody th { font-weight: 600; color: #1a1a1a; }
+			.poang td { font-weight: 800; font-size: 1.25rem; color: #b91c1c; text-align: right; padding-right: 0; }
+			.poang thead th:last-child { text-align: right; padding-right: 0; }
+			.jamfor { min-width: 560px; }
+			.jamfor td:nth-child(2) { font-weight: 600; color: #b91c1c; }
+			.lank, .kalla a { color: #b91c1c; font-weight: 600; }
+			.kalla { margin-top: 1.5rem; color: #444; }
+			.tider { margin: 1.5rem 0; max-width: 420px; }
+			.tider div { display: flex; justify-content: space-between; border-top: 1px solid #ddd; padding: 0.7rem 0; font-size: 1.1rem; }
+			.tider dt { font-weight: 600; color: #1a1a1a; }
+			.tider dd { font-variant-numeric: tabular-nums; }
 			@media (max-width: 768px) {
-				.mobile-menu-toggle {
-					display: flex;
-				}
-				
-				.nav-menu {
-					position: fixed;
-					top: 0;
-					right: -100%;
-					width: 80%;
-					max-width: 400px;
-					height: 100vh;
-					background: #000;
-					padding: 80px 20px 20px;
-					transition: right 0.3s ease;
-					overflow-y: auto;
-					z-index: 1000;
-				}
-				
-				.nav-menu.active {
-					right: 0;
-				}
-				
-				.nav-links {
-					flex-direction: column;
-					gap: 0;
-				}
-				
-				.nav-links > li {
-					border-bottom: 1px solid #333;
-				}
-				
-				.nav-links > li > a {
-					display: block;
-					padding: 1rem 0;
-				}
-				
-				/* Mobile Dropdown */
-				.dropdown-menu {
-					position: static;
-					opacity: 1;
-					visibility: visible;
-					transform: none;
-					background: #1a1a1a;
-					max-height: 0;
-					overflow: hidden;
-					transition: max-height 0.3s ease;
-					box-shadow: none;
-					border-radius: 0;
-					margin: 0;
-					padding: 0;
-				}
-				
-				.dropdown.active .dropdown-menu {
-					max-height: 500px;
-					padding: 0.5rem 0;
-				}
-				
-				.dropdown-toggle {
-					justify-content: space-between;
-					width: 100%;
-				}
-				
-				.dropdown .arrow {
-					transition: transform 0.3s ease;
-				}
-				
-				.dropdown.active .arrow {
-					transform: rotate(180deg);
-				}
-				.nav-container {
-					flex-direction: column;
-					gap: 1rem;
-				}
-				
-				.nav-links {
-					gap: 1rem;
-				}
-				
-				.hero h1 {
-					font-size: 2.5rem;
-				}
-				
-				.content-grid {
-					grid-template-columns: 1fr;
-					gap: 2rem;
-				}
-				
-				.cta-buttons {
-					flex-direction: column;
-					align-items: center;
-				}
-				
-				.btn {
-					width: 100%;
-					max-width: 300px;
-				}
+				.hero { padding: 40px 0; }
+				.hero .container, .tva, .luciano-grid, .regel-grid, .historia { grid-template-columns: 1fr; gap: 2rem; }
+				.hero p { font-size: 1.1rem; margin: 0.9rem 0 1.5rem; }
+				.btn { width: 100%; }
+				.knappar { width: 100%; }
+				.del { padding: 56px 0; }
+				.fragor { padding-top: 0; }
 			}
 		</style>
 	</head>
 	<body>
-		<!-- Header -->
 		<Meny />
 
 		<main>
-		<!-- Hero Section -->
-		<section class="hero">
-			<div class="container">
-				<h1>Wushu Sanda</h1>
-				<p>Kinesisk full-contact kampsport som kombinerar slag, sparkar och brottningstekniker för den ultimata helkroppsträningen.</p>
-			</div>
-		</section>
-
-		<!-- Content Section -->
-		<section class="content-section">
-			<div class="container">
-				<div class="sanda-image">
-					<Bild src="/hero/Sandafrontpage.jpg" alt="Wushu Sanda träning hos Westeras Tai-Nui Club" loading="lazy" sizes="(min-width: 1200px) 1160px, 100vw" />
-				</div>
-				<div class="content-info" style="max-width: 900px; margin: 0 auto; text-align: left;">
-					<h2>Vad är Wushu Sanda?</h2>
-					<p>Wushu Sanda, även känt som Sanshou, är den moderna fullkontaktgrenen inom wushu där slag, sparkar, knän, svep, kast och nedtagningar möts i ett dynamiskt regelsystem. Sporten togs fram av den kinesiska militären på 1950-talet som ett effektivt självförsvar, och vidareutvecklades av Kinas nationella wushuförbund till en internationell tävlingssport under 1980- och 1990-talet. I dag regleras sporten av International Wushu Federation (IWUF) och används både för traditionell kampkonst, professionell tävling och funktionell självförsvarsträning.</p>
-
-					<h3>Regler och tävlingsformat</h3>
-					<p>En tävlingsmatch i Wushu Sanda avgörs vanligtvis över två ronder på två minuter. Poäng delas ut för tydliga träffar, kast där motståndaren landar på mattan och för att driva motståndaren av plattformen (leitai). Full kontakt till huvud och kropp är tillåten, men armbågar och knän mot huvudet är begränsade i det internationella amateursystemet. Utövare bär hjälm, tand- och suspensoarskydd, väst, ben- och benskydd samt godkända handskar för att kunna tävla hårt men säkert.</p>
-
-					<h3>Tekniker som skiljer Sanda från kickboxning</h3>
-					<p>Det som gör Wushu Sanda unik i jämförelse med traditionell kickboxning är kombinationen av stående slag och sparkar med brottningstekniker. Snabba nedtagningar, höftkast, svep och clinchkontroll är integrerade i systemet och ger utövaren möjlighet att avgöra matcher genom explosiva kast eller genom att bryta motståndarens balans. Förmågan att växla mellan distanser – från långdistanssparkar till närkamp och kast – gör Sanda till ett komplett stridssystem.</p>
-
-					<h3>Historisk och kulturell förankring</h3>
-					<p>Wushu Sanda bygger på de traditionella kinesiska kampkonsterna, men destillerades fram till en standardiserad tävlingsform för att kunna mäta modern effektivitet. Disciplinen kombinerar influenser från Shaolin-kungfu, shuai jiao (kinesisk brottning) och andra regionala stilar. Den militära bakgrunden märks i den taktiska fotarbetsträningen, den explosiva fysiken och betoningen på kontroll i varje moment. Under de senaste decennierna har sporten spritts globalt, och internationella mästerskap lockar deltagare från Europa, Amerika, Asien och Afrika.</p>
-
-					<h3>Wushu Sanda i Västerås och Mälardalen</h3>
-					<p>Westeras Tai-Nui Club i Västerås var en av de första klubbarna i Sverige som tog fasta på den kinesiska fullkontakttraditionen. Klubben grundades redan 1976 och har sedan dess utbildat generationer av utövare inom Sanda, MMA och traditionell kung-fu. Hos oss i Västerås tränar medlemmar från hela Västmanland och Mälardalen – nybörjare, motionärer och tävlingsfighters – sida vid sida under ledning av licensierade instruktörer med lång erfarenhet från svenska och internationella mästerskap.</p>
-
-					<h3>Så bygger vi dina färdigheter</h3>
-					<p>Varje träningspass på klubben i Västerås är strukturerat för att utveckla teknik, styrka och strategi. Vi inleder med uppvärmning och rörlighet för att förbereda kroppen, arbetar vidare med tekniska kombinationer i slag och sparkar, och går därefter in i kastmoment och clincharbete. Drills i par, säkra sparringsektioner och fysblock med fokus på explosivitet och uthållighet gör att du både bygger kondition och taktisk förmåga. Du lär dig också hur du använder skyddsutrustning korrekt och hur du analyserar motståndare i verkliga matchscenarier.</p>
-
-					<h3>För vem passar Sanda?</h3>
-					<p>Wushu Sanda passar alla som vill ha en komplett kampsportsträning med tydliga resultat. Många börjar för att få helkroppsträning och bli säkrare i självförsvar; andra siktar på att tävla nationellt eller internationellt. Vi tar emot dig oavsett tidigare erfarenhet – du behöver inte ha tränat kamp tidigare. Våra tränare anpassar upplägget så att nybörjare får trygga introduktioner, medan mer erfarna fighters får utmanas med avancerade sekvenser och sparring på hög nivå.</p>
-
-					<h3>Varför välja Westeras Tai-Nui Club?</h3>
-					<div class="benefits">
-						<h4>Starka skäl att träna Wushu Sanda hos oss</h4>
-						<ul>
-							<li>Mer än fyra decenniers erfarenhet av kinesisk fullkontakt i Västerås.</li>
-							<li>Tränare med tävlingsmeriter på svensk och internationell nivå.</li>
-							<li>Strukturerad teknikträning, funktionell fys och säker sparring i varje pass.</li>
-							<li>Familjär klubbmiljö där juniorer, vuxna och elit delar mattan.</li>
-							<li>Nära pendelavstånd från hela Mälardalen – perfekt för dig som bor i Västerås, Köping, Enköping eller Eskilstuna.</li>
-						</ul>
-					</div>
-
-					<h3>Framsteg via tydliga mål</h3>
-					<p>Som medlem får du hjälp att sätta upp personliga mål – oavsett om det handlar om att förbättra konditionen, gå sin första match eller kvala till SM i Sanda. Vi erbjuder sparringläger, coachning på tävlingar och samarbete med klubbens MMA- och submission wrestling-grupper för att du ska få en heltäckande kampsportsutbildning. Året runt arrangerar vi även seminarier och gästträningar med internationella coacher för att hålla tekniken aktuell.</p>
-
-					<div class="faq-section">
-						<h3>Vanliga frågor om Wushu Sanda</h3>
-						<details class="faq-item">
-							<summary>Vad är skillnaden mellan Wushu Sanda och Sanshou?</summary>
-							<p>Sanshou betyder ”fria händer” och var det ursprungliga namnet för sportens militära träningsprogram. Wushu Sanda är den moderna tävlingsstandarden med regler och viktklasser fastställda av International Wushu Federation. I praktiken används båda begreppen, men när vi pratar tävling i Västerås och internationellt är Wushu Sanda det officiella namnet.</p>
-						</details>
-						<details class="faq-item">
-							<summary>Vilken skyddsutrustning behöver jag för att träna i Västerås?</summary>
-					<p>För nybörjare räcker det med tandskydd, suspensoar och träningskläder. Klubben har låneutrustning såsom handskar, benskydd och hjälmar. När du går vidare till sparring och tävling rekommenderar vi egna 10–12 oz handskar, benskydd, hjälm och kroppsskydd. Vi tränar alltid barfota på mattan.</p>
-						</details>
-						<details class="faq-item">
-							<summary>Kan Wushu Sanda kombineras med MMA eller andra kampsporter?</summary>
-							<p>Ja. Många fighters använder Wushu Sanda som en grund för att bli kompletta i stående fighting. De explosiva kasten, sparkarna och clinchkontrollen överförs direkt till MMA. Westeras Tai-Nui Club har gemensamma pass och utbyten mellan Sanda-, MMA- och submission wrestling-grupperna för att skapa välbalanserade fighters.</p>
-						</details>
-						<details class="faq-item">
-							<summary>Hur lång tid tar det innan jag kan tävla?</summary>
-							<p>Det beror på din träningsbakgrund, men de flesta nybörjare som tränar regelbundet kan debutera i amatörtävling efter sex till tolv månader. Våra instruktörer hjälper dig att bedöma när du är redo, ser till att du har rätt tekniknivå, kondition och matchstrategi samt följer med som coach på tävlingsplatsen.</p>
-						</details>
-						<details class="faq-item">
-							<summary>Finns det junior- och damgrupper i Westeras Tai-Nui Club?</summary>
-							<p>Ja. Klubben erbjuder anpassade pass för ungdomar, motionärer och elitutövare. Vi har en växande grupp kvinnliga fighters samt juniorer från hela Mälardalen som tävlar på nationell nivå. Alla får individuell coachning efter sin erfarenhet och sina mål.</p>
-						</details>
-					</div>
-
-					<h3>Börja träna idag</h3>
-					<p>Wushu Sanda i Västerås ger dig disciplin, explosivitet och självförtroende. Din första provträning hos Westeras Tai-Nui Club är alltid kostnadsfri – ta steget och upplev varför vår klubb är en självklar destination för kinesisk fullkontakt i Sverige.</p>
-				</div>
-			</div>
-		</section>
-
-		<!-- Contact CTA Section -->
-		<section class="contact-cta">
-			<div class="container">
-				<h2>Redo att Börja Träna Wushu Sanda?</h2>
-				<p>Kontakta oss för att boka din provlektion eller ställ frågor om vår Wushu Sanda-träning!</p>
-				<div class="cta-buttons">
-					<a href="/contact" class="btn btn-primary">Boka Provlektion</a>
-					<a href="tel:070-565-35-88" class="btn btn-secondary">Ring: 070-565 35 88</a>
-				</div>
-			</div>
-		</section>
-
-		<!-- Footer -->
-		<footer class="footer">
-			<div class="container">
-				<div class="footer-logo">
-					<Bild src="/logo.svg" alt="Västerås Tai-Nui Club Logo" style="width: 100px; height: 100px; object-fit: contain; margin: 0 auto 1rem; display: block;" />
-					<h3 style="text-align: center; margin-bottom: 2rem; color: #dc2626;">WESTERAS TAI-NUI CLUB</h3>
-				</div>
-				<div class="footer-content">
+			<section class="hero">
+				<div class="container">
 					<div>
-						<h4>Adress</h4>
-						<p>Jakobsgatan 97<br>724 64 Västerås</p>
+						<h1>Wushu Sanda</h1>
+						<p>Kinesisk fullkontakt med slag, sparkar och kast. Här får du veta hur sporten fungerar. Hos oss i Västerås tränar du den med Luciano Macri, som har hållit på med kampsport i över 50 år.</p>
+						<div class="knappar">
+							<a href="tel:070-565-35-88" class="btn btn-primary">Prova gratis: 070-565 35 88</a>
+							<a href="#luciano" class="btn btn-secondary">Läs om Luciano</a>
+						</div>
 					</div>
+					<figure>
+						<Bild src="/hero/TraditionellLucianotainui.JPG" alt="Luciano Macri i kung fu-ställning framför klubbmärket med texten Anno 1976" class="hero-bild" width="1077" height="1346" loading="eager" fetchpriority="high" sizes="(max-width: 768px) 90vw, 440px" />
+						<figcaption>Luciano Macri, sifu och huvudtränare. Foto: Hervé Photographer</figcaption>
+					</figure>
+				</div>
+			</section>
+			<div class="matta" aria-hidden="true"></div>
+
+			<section class="del">
+				<div class="container tva">
 					<div>
-						<h4>Kontakt</h4>
-						<p>Telefon: 070-565 35 88<br>E-post: luciano@kungfu.nu</p>
+						<h2>Vad är Wushu Sanda?</h2>
+						<p><strong>Wushu Sanda är en kinesisk kampsport där två personer möts med slag, sparkar och kast.</strong> Den kallas också Sanshou, som är det äldre namnet.</p>
+						<p>Det som gör Sanda speciellt är kasten. Du kan fånga en spark och fälla motståndaren, och det ger lika många poäng som en spark mot huvudet. När någon faller stoppas matchen, så det finns ingen kamp på marken.</p>
+						<p>Sporten växte fram i den kinesiska militären på 1900-talet. På stora tävlingar möts man på en upphöjd plattform utan rep, som kallas lei tai.</p>
 					</div>
+					<figure>
+						<Bild src="/hero/Sandafrontpage.jpg" alt="Två utövare i röda och blå skydd övar ett Sanda-kast i klubbens lokal i Västerås" class="bild" width="1200" height="1200" loading="lazy" decoding="async" sizes="(max-width: 768px) 100vw, 530px" />
+						<figcaption>Ett kast i vår lokal på Jakobsgatan. Foto: Hervé Photographer</figcaption>
+					</figure>
+				</div>
+			</section>
+
+			<section class="del luciano" id="luciano">
+				<div class="container luciano-grid">
+					<figure>
+						<Bild src="/hero/LucianoColloseum.JPG" alt="Luciano Macri med två träningsstavar framför en bild av Colosseum" class="bild" width="1256" height="1600" loading="lazy" decoding="async" sizes="(max-width: 768px) 100vw, 440px" />
+						<figcaption>Foto: Hervé Photographer</figcaption>
+					</figure>
 					<div>
-						<h4>Sociala Medier</h4>
-						<p><a href="https://www.facebook.com/westeras.tainui" target="_blank" rel="noopener noreferrer" aria-label="Besök vår Facebook-sida">Facebook</a></p>
-					</div>
-					<div>
-						<h4>Träningstider</h4>
-						<p><a href="/schedule">Se Schema</a><br><a href="/kampsport-barn">Barn 6–13 år</a></p>
+						<h2>Luciano Macri, över 50 år med kampsport</h2>
+						<p>Allt började framför en svartvit teve i Italien. Luciano var liten, såg ett program om karate och gick ut för att slå på gamla trädörrar. Sedan dess har kampsporten följt honom.</p>
+						<p>I dag är han klubbens sifu, det kinesiska ordet för lärare och mästare. Han är landslagschef och coach för Sandalandslaget och utbildad internationell domare, så han vet precis vad som ger poäng i en match.</p>
+						<blockquote>
+							<p>”Vaddå flytta? Man kan bo kvar här och ändå vinna VM.”</p>
+							<footer>Luciano Macri i <a href={KALLARE} target="_blank" rel="noopener">VLT, mars 2023</a></footer>
+						</blockquote>
+						<p>När VLT frågade om framtiden jämförde han sig med ett olivträd. Det behöver inte mycket, men fortsätter att ge år efter år.</p>
+						<div class="press">
+							<h3>Luciano och klubben i VLT</h3>
+							<ul>
+								{press.map(([rubrik, url, om]) => <li><a href={url} target="_blank" rel="noopener">{rubrik}</a><span>{om}</span></li>)}
+							</ul>
+						</div>
 					</div>
 				</div>
-				<div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #555; opacity: 0.9;">
-					<p style="margin-bottom: 1rem;">© 2027 Westeras Tai-Nui Club. Alla rättigheter förbehållna. <a href="/cookies">Cookies</a></p>
-					<p style="font-size: 0.9rem; line-height: 1.8; max-width: 900px; margin: 0 auto;">
-						<strong>Westeras Tai-Nui Club</strong> är Västerås äldsta kampsportsklubb, grundad 1976. Vi erbjuder professionell träning i <strong>Wushu Sanda</strong>, <strong>MMA</strong> och <strong>Submission Wrestling</strong> i hjärtat av Västerås. Vår klubb på Jakobsgatan 97 är lätt att nå från hela Västeråsområdet och erbjuder träning för alla nivåer - från nybörjare till tävlingsutövare. Vi är specialiserade på kinesisk kampsport, mixed martial arts och brottningstekniker. Välkommen att prova på gratis! Hitta oss i Västerås för bästa kampsportsträningen i Västmanland.
-					</p>
+			</section>
+
+			<section class="del">
+				<div class="container">
+					<h2>Från Pettersberg till EM-medaljer</h2>
+					<ol class="historia">
+						{historia.map(([ar, text]) => <li><strong>{ar}</strong><p>{text}</p></li>)}
+					</ol>
+					<p class="kalla">Källor: klubben och VLT:s artiklar från december 2014, <a href={PORTRATT} target="_blank" rel="noopener">juli 2023</a>, <a href={KALLARE} target="_blank" rel="noopener">mars 2023</a> och <a href={EM} target="_blank" rel="noopener">maj 2024</a>. Se fler bilder i <a href="/historik-media">klubbens historia</a>.</p>
 				</div>
-			</div>
-		</footer>
-		
-		<script type="application/ld+json">
-		{
-			"@context": "https://schema.org",
-			"@type": "SportsActivityLocation",
-			"name": "Westeras Tai-Nui Club",
-			"address": {
-				"@type": "PostalAddress",
-				"streetAddress": "Jakobsgatan 97",
-				"addressLocality": "Västerås",
-				"postalCode": "724 64",
-				"addressRegion": "Västmanland",
-				"addressCountry": "SE"
-			},
-			"geo": {
-				"@type": "GeoCoordinates",
-				"latitude": "59.6099",
-				"longitude": "16.5448"
-			},
-			"telephone": "+46705653588",
-			"email": "luciano@kungfu.nu",
-			"url": "https://www.kungfu.nu/wushu-sanda",
-			"sport": ["Wushu Sanda", "MMA", "Submission Wrestling", "Kung-Fu"]
-		}
-		</script>
-		
-		<script type="application/ld+json">
-		{
-			"@context": "https://schema.org",
-			"@type": "BreadcrumbList",
-			"itemListElement": [
-				{
-					"@type": "ListItem",
-					"position": 1,
-					"name": "Hem",
-					"item": "https://www.kungfu.nu/"
-				},
-				{
-					"@type": "ListItem",
-					"position": 2,
-					"name": "Wushu Sanda",
-					"item": "https://www.kungfu.nu/wushu-sanda"
-				}
-			]
-		}
-		</script>
-		
-		<script type="application/ld+json">
-			{
-				"@context": "https://schema.org",
-				"@type": "FAQPage",
-				"mainEntity": [
-					{
-						"@type": "Question",
-						"name": "Vad är skillnaden mellan Wushu Sanda och Sanshou?",
-						"acceptedAnswer": {
-							"@type": "Answer",
-							"text": "Sanshou var det ursprungliga namnet på den kinesiska militära träningsformen. Wushu Sanda är den moderniserade tävlingsversionen med tydliga regler och viktklasser som används internationellt av International Wushu Federation."
-						}
-					},
-					{
-						"@type": "Question",
-						"name": "Vilken skyddsutrustning behöver jag för att träna Wushu Sanda i Västerås?",
-						"acceptedAnswer": {
-							"@type": "Answer",
-							"text": "Nybörjare behöver tandskydd, suspensoar och träningskläder. Klubben har låneutrustning som handskar, benskydd och hjälmar. Inför sparring och tävling rekommenderas egna 10–12 oz handskar, benskydd, hjälm och kroppsskydd. All träning sker barfota på mattan."
-						}
-					},
-					{
-						"@type": "Question",
-						"name": "Kan Wushu Sanda kombineras med MMA eller andra kampsporter?",
-						"acceptedAnswer": {
-							"@type": "Answer",
-							"text": "Ja. De kast, sparkar och clinchtekniker som lärs ut i Wushu Sanda kompletterar MMA och andra kampsporter. Westeras Tai-Nui Club har gemensamma pass med klubbens MMA- och submission wrestling-grupper."
-						}
-					},
-					{
-						"@type": "Question",
-						"name": "Hur lång tid tar det innan jag kan tävla i Wushu Sanda?",
-						"acceptedAnswer": {
-							"@type": "Answer",
-							"text": "Med regelbunden träning kan en nybörjare i Västerås ofta göra tävlingsdebut inom sex till tolv månader. Tränarna hjälper dig att bedöma när du är redo och coachar dig under tävlingar."
-						}
-					},
-					{
-						"@type": "Question",
-						"name": "Finns det junior- och damgrupper i Westeras Tai-Nui Club?",
-						"acceptedAnswer": {
-							"@type": "Answer",
-							"text": "Klubben har anpassad verksamhet för juniorer, kvinnor och elitutövare. Utövare från hela Mälardalen tränar tillsammans och får individuellt anpassad coachning."
-						}
-					}
-				]
-			}
-		</script>
+			</section>
+
+			<section class="del gra">
+				<div class="container">
+					<h2>Regler och poäng i Wushu Sanda</h2>
+					<div class="regel-grid">
+						<div>
+							<h3>Så får du poäng</h3>
+							<table class="poang">
+								<thead><tr><th scope="col">Det här händer</th><th scope="col">Poäng</th></tr></thead>
+								<tbody>{poang.map(([a, b]) => <tr><th scope="row">{a}</th><td>{b}</td></tr>)}</tbody>
+							</table>
+						</div>
+						<div>
+							<h3>Så går en match till</h3>
+							<ul>
+								<li>Bäst av tre ronder vinner.</li>
+								<li>Varje rond är 2 minuter, med 1 minuts vila emellan.</li>
+								<li>Den som faller av plattformen två gånger i samma rond förlorar ronden.</li>
+								<li>I Sverige finns två klasser: fullkontakt och lättkontakt.</li>
+							</ul>
+							<h3>Det här är förbjudet</h3>
+							<ul>
+								<li>Armbågar, knän och att skalla.</li>
+								<li>Att bryta leder.</li>
+								<li>Träffar mot bakhuvudet, nacken, strupen eller skrevet.</li>
+								<li>Kast där motståndaren landar på huvudet.</li>
+							</ul>
+						</div>
+					</div>
+					<p class="kalla">Källor: <a href={REGLER} target="_blank" rel="noopener">Svenska Kung fu &amp; Wushu Förbundets regler (PDF)</a> och <a href="https://www.iwuf.org/en/sport-wushu/competitive-wushu/sanda" target="_blank" rel="noopener">International Wushu Federation</a>.</p>
+				</div>
+			</section>
+
+			<section class="del">
+				<div class="container">
+					<h2>Sanda, kickboxning eller thaiboxning?</h2>
+					<div class="rulla" tabindex="0" role="region" aria-label="Jämförelse mellan Sanda, kickboxning och thaiboxning">
+						<table class="jamfor">
+							<thead><tr><th scope="col">På tävling</th><th scope="col">Wushu Sanda</th><th scope="col">Kickboxning</th><th scope="col">Thaiboxning</th></tr></thead>
+							<tbody>{jamfor.map(([a, ...r]) => <tr><th scope="row">{a}</th>{r.map((x) => <td>{x}</td>)}</tr>)}</tbody>
+						</table>
+					</div>
+					<p class="kalla">Reglerna i kickboxning och thaiboxning skiljer sig lite mellan olika förbund. Vill du kämpa på marken också? Titta på vår <a href="/mma">MMA</a> eller <a href="/submission-wrestling">submission wrestling</a>.</p>
+				</div>
+			</section>
+
+			<section class="del gra">
+				<div class="container tva topp">
+					<div>
+						<h2>Träna Sanda i Västerås</h2>
+						<p>Gruppen är för dig från 14 år, både nybörjare och tävlande. Vi tränar på Jakobsgatan 97.</p>
+						<dl class="tider">
+							<div><dt>Måndag</dt><dd>18:30–20:30</dd></div>
+							<div><dt>Onsdag</dt><dd>18:30–20:30</dd></div>
+							<div><dt>Torsdag</dt><dd>18:30–20:30</dd></div>
+							<div><dt>Lördag</dt><dd>14:00–16:00</dd></div>
+						</dl>
+						<a href="/schedule" class="btn btn-primary">Se schema och priser</a>
+					</div>
+					<div>
+						<h2>För barn 6–13 år</h2>
+						<p>Barnen tränar lätt Sanda, en lättare form med slag, sparkar och kast som är anpassad för deras ålder.</p>
+						<p><a href="/kampsport-barn" class="lank">Se barnens grupper, tider och priser</a></p>
+					</div>
+				</div>
+			</section>
+
+			<section class="del fragor" style="padding-top: 80px;">
+				<div class="container">
+					<h2>Vanliga frågor om Wushu Sanda</h2>
+					{fragor.map(([f, s]) => <details><summary>{f}</summary><p>{s}</p></details>)}
+				</div>
+			</section>
+
+			<section class="prova">
+				<div class="container">
+					<h2>Prova Wushu Sanda gratis</h2>
+					<p>Ring Luciano så bestämmer ni en dag. Du behöver bara träningskläder och en vattenflaska.</p>
+					<div class="knappar">
+						<a href="tel:070-565-35-88" class="btn btn-primary">Ring 070-565 35 88</a>
+						<a href="/contact" class="btn btn-secondary">Karta och kontakt</a>
+					</div>
+				</div>
+			</section>
+
+			<footer class="footer">
+				<div class="container">
+					<div class="footer-logo">
+						<Bild src="/logo.svg" alt="Westeras Tai-Nui Club Logo" style="width: 100px; height: 100px; object-fit: contain; margin: 0 auto 1rem; display: block;" />
+						<h3 style="text-align: center; margin-bottom: 2rem; color: #dc2626;">WESTERAS TAI-NUI CLUB</h3>
+					</div>
+					<div class="footer-content">
+						<div>
+							<h4>Adress</h4>
+							<p>Jakobsgatan 97<br>724 64 Västerås</p>
+						</div>
+						<div>
+							<h4>Kontakt</h4>
+							<p>Telefon: 070-565 35 88<br>E-post: luciano@kungfu.nu</p>
+						</div>
+						<div>
+							<h4>Sociala Medier</h4>
+							<p><a href="https://www.facebook.com/westeras.tainui" target="_blank" rel="noopener noreferrer" aria-label="Facebook">Facebook</a></p>
+						</div>
+						<div>
+							<h4>Träningstider</h4>
+							<p><a href="/schedule">Se Schema</a><br><a href="/kampsport-barn">Barn 6–13 år</a></p>
+						</div>
+					</div>
+					<div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #555; opacity: 0.9;">
+						<p style="margin-bottom: 1rem;">© 2027 Westeras Tai-Nui Club. Alla rättigheter förbehållna. <a href="/cookies">Cookies</a></p>
+						<p style="font-size: 0.9rem; line-height: 1.8; max-width: 900px; margin: 0 auto;">
+							<strong>Westeras Tai-Nui Club</strong> är Västerås äldsta kampsportsklubb, grundad 1976. Vi erbjuder professionell träning i <strong>Wushu Sanda</strong>, <strong>MMA</strong> och <strong>Submission Wrestling</strong> i hjärtat av Västerås. Vår klubb på Jakobsgatan 97 är lätt att nå från hela Västeråsområdet och erbjuder träning för alla nivåer - från nybörjare till tävlingsutövare. Vi är specialiserade på kinesisk kampsport, mixed martial arts och brottningstekniker. Välkommen att prova på gratis! Hitta oss i Västerås för bästa kampsportsträningen i Västmanland.
+						</p>
+					</div>
+				</div>
+			</footer>
+		</main>
+
 		<script defer>
-			// Mobile menu toggle
-			const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
-			const navMenu = document.querySelector('.nav-menu');
-			
-			mobileMenuToggle.addEventListener('click', () => {
-				mobileMenuToggle.classList.toggle('active');
-				navMenu.classList.toggle('active');
-			});
-			
-			// Mobile dropdown toggle
-			const dropdownToggles = document.querySelectorAll('.dropdown-toggle');
-			dropdownToggles.forEach(toggle => {
-				toggle.addEventListener('click', (e) => {
-					// Only prevent default on mobile
-					if (window.innerWidth <= 768) {
-						e.preventDefault();
-						const dropdown = toggle.parentElement;
-						dropdown.classList.toggle('active');
-					}
+			const m = document.querySelector('.mobile-menu-toggle'), n = document.querySelector('.nav-menu');
+			m.addEventListener('click', () => { m.classList.toggle('active'); n.classList.toggle('active'); });
+			document.querySelectorAll('.dropdown-toggle').forEach(t => {
+				t.addEventListener('click', (e) => {
+					if (window.innerWidth <= 768) { e.preventDefault(); t.parentElement.classList.toggle('active'); }
 				});
 			});
-			
-			// Close mobile menu when clicking outside
 			document.addEventListener('click', (e) => {
-				if (!e.target.closest('.nav-container')) {
-					mobileMenuToggle.classList.remove('active');
-					navMenu.classList.remove('active');
-				}
+				if (!e.target.closest('.nav-container')) { m.classList.remove('active'); n.classList.remove('active'); }
 			});
-			
-			// Close mobile menu when clicking a link (except dropdown toggle)
-			const navLinks = document.querySelectorAll('.nav-links a:not(.dropdown-toggle)');
-			navLinks.forEach(link => {
-				link.addEventListener('click', () => {
-					mobileMenuToggle.classList.remove('active');
-					navMenu.classList.remove('active');
-				});
+			document.querySelectorAll('.nav-links a:not(.dropdown-toggle)').forEach(l => {
+				l.addEventListener('click', () => { m.classList.remove('active'); n.classList.remove('active'); });
 			});
 		</script>
+
+		<script type="application/ld+json" set:html={JSON.stringify(data)} />
 	</body>
 </html>
